@@ -1,12 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
+import { useRef, Suspense, lazy } from "react";
 import { Aperture, Cpu, Eye, ArrowRight, ChevronDown } from "lucide-react";
 import { BlurFade } from "@/components/ui/blur-fade";
 import { BorderBeam } from "@/components/ui/border-beam";
 import { AnimatedCounter } from "@/components/animated-counter";
 import { GlowCard } from "@/components/glow-card";
-import { ParticleFormation } from "@/components/particle-formation";
+
+const ParticleFormation = lazy(() =>
+  import("@/components/particle-formation").then((m) => ({ default: m.ParticleFormation }))
+);
 import { milestones, provenResults } from "@/data/models";
 
 export const Route = createFileRoute("/")({
@@ -41,7 +44,7 @@ function Landing() {
               </BlurFade>
 
               <motion.h1
-                className="text-7xl font-bold tracking-tighter text-white sm:text-8xl lg:text-9xl"
+                className="text-5xl font-bold tracking-tighter text-white sm:text-7xl lg:text-8xl xl:text-9xl"
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
@@ -80,7 +83,9 @@ function Landing() {
 
             {/* Right — Particle Formation */}
             <div className="hidden lg:col-span-5 lg:block">
-              <ParticleFormation />
+              <Suspense fallback={<div className="h-[320px]" />}>
+                <ParticleFormation />
+              </Suspense>
             </div>
           </div>
         </motion.div>
