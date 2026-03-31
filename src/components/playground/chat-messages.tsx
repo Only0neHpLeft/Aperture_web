@@ -1,6 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useCallback } from "react";
 import { motion } from "motion/react";
-import { Aperture, Cpu, Eye } from "lucide-react";
+import { Aperture, Cpu, Eye, Copy, Check } from "lucide-react";
 import type { Message, ModelId } from "@/lib/playground-types";
 import { ThinkingBlock } from "./thinking-block";
 import { ToolCallGroup } from "./tool-call-block";
@@ -27,6 +27,30 @@ function formatTime(ts: number): string {
 function formatDuration(ms: number): string {
   if (ms < 1000) return `${Math.round(ms)}ms`;
   return `${(ms / 1000).toFixed(1)}s`;
+}
+
+function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = useCallback(() => {
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  }, [text]);
+
+  return (
+    <button
+      type="button"
+      onClick={handleCopy}
+      className="rounded-md p-1 text-foreground/15 opacity-0 transition-all hover:bg-foreground/[0.04] hover:text-foreground/40 group-hover/msg:opacity-100"
+      aria-label="Copy message"
+    >
+      {copied
+        ? <Check className="h-3 w-3 text-green-400/60" />
+        : <Copy className="h-3 w-3" />
+      }
+    </button>
+  );
 }
 
 function EmptyState() {
@@ -74,6 +98,7 @@ function ModelMessage({ message, durationMs }: { message: Message; durationMs?: 
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.15 }}
+      className="group/msg"
     >
       {/* Response content */}
       <div className="max-w-2xl">
@@ -90,8 +115,8 @@ function ModelMessage({ message, durationMs }: { message: Message; durationMs?: 
         )}
       </div>
 
-      {/* Timestamp + duration */}
-      <div className="mt-1.5 flex items-center gap-1.5">
+      {/* Timestamp + copy */}
+      <div className="mt-1.5 flex items-center gap-1">
         <Icon className="h-3 w-3 text-foreground/15" />
         <span className="font-mono text-[10px] text-foreground/20">
           {formatTime(message.timestamp)}
@@ -99,6 +124,7 @@ function ModelMessage({ message, durationMs }: { message: Message; durationMs?: 
             <> &middot; {formatDuration(durationMs)}</>
           )}
         </span>
+        {message.content.length > 0 && <CopyButton text={message.content} />}
       </div>
     </motion.div>
   );

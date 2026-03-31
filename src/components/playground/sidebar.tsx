@@ -1,12 +1,12 @@
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import {
   Plus, ArrowLeft, Trash2, Sun, Moon,
   Search, Aperture, MessageSquare, Settings,
-  PanelLeftClose, PanelLeft,
+  PanelLeftClose, PanelLeft, LogOut, UserCog,
 } from "lucide-react";
-import { useUser } from "@clerk/clerk-react";
+import { useUser, useClerk } from "@clerk/clerk-react";
 import { usePlayground } from "@/lib/playground-store";
 import { useTheme } from "@/lib/theme";
 import type { Conversation } from "@/lib/playground-types";
@@ -222,31 +222,77 @@ function SidebarContent({
         </div>
 
         {/* User profile */}
-        {user && (
-          <div className="flex items-center gap-2.5 rounded-lg px-1 py-1">
-            <img
-              src={user.imageUrl}
-              alt=""
-              className="h-7 w-7 shrink-0 rounded-full"
-            />
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-medium text-foreground/60">
-                {user.fullName ?? user.username ?? "User"}
-              </p>
-              <p className="truncate text-[10px] text-foreground/25">
-                {user.primaryEmailAddress?.emailAddress ?? ""}
-              </p>
-            </div>
+        {user && <UserProfile user={user} />}
+      </div>
+    </div>
+  );
+}
+
+function UserProfile({ user: u }: { user: ReturnType<typeof useUser>["user"] }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const { signOut, openUserProfile } = useClerk();
+
+  useEffect(() => {
+    function handleClick(e: MouseEvent) {
+      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
+    }
+    document.addEventListener("mousedown", handleClick);
+    return () => document.removeEventListener("mousedown", handleClick);
+  }, []);
+
+  if (!u) return null;
+
+  return (
+    <div ref={menuRef} className="relative">
+      <div className="flex items-center gap-2.5 rounded-lg px-1 py-1">
+        <img src={u.imageUrl} alt="" className="h-7 w-7 shrink-0 rounded-full" />
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-xs font-medium text-foreground/60">
+            {u.fullName ?? u.username ?? "User"}
+          </p>
+          <p className="truncate text-[10px] text-foreground/25">
+            {u.primaryEmailAddress?.emailAddress ?? ""}
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setMenuOpen((v) => !v)}
+          className="shrink-0 rounded-lg p-1 text-foreground/20 transition-colors hover:bg-foreground/[0.06] hover:text-foreground/40"
+          aria-label="Settings"
+        >
+          <Settings className="h-3.5 w-3.5" />
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: 4, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 4, scale: 0.95 }}
+            transition={{ duration: 0.12 }}
+            className="absolute bottom-full left-0 right-0 mb-1 overflow-hidden rounded-lg border border-foreground/[0.06] bg-background shadow-xl"
+          >
             <button
               type="button"
-              className="shrink-0 rounded-lg p-1 text-foreground/20 transition-colors hover:bg-foreground/[0.06] hover:text-foreground/40"
-              aria-label="Settings"
+              onClick={() => { openUserProfile(); setMenuOpen(false); }}
+              className="flex w-full items-center gap-2.5 px-3 py-2 text-left text-xs text-foreground/50 transition-colors hover:bg-foreground/[0.04] hover:text-foreground/70"
             >
-              <Settings className="h-3.5 w-3.5" />
+              <UserCog className="h-3.5 w-3.5" />
+              Manage account
             </button>
-          </div>
+            <button
+              type="button"
+              onClick={() => { signOut({ redirectUrl: "/" }); setMenuOpen(false); }}
+              className="flex w-full items-center gap-2.5 border-t border-foreground/[0.04] px-3 py-2 text-left text-xs text-red-400/70 transition-colors hover:bg-foreground/[0.04] hover:text-red-400"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Sign out
+            </button>
+          </motion.div>
         )}
-      </div>
+      </AnimatePresence>
     </div>
   );
 }
