@@ -2,50 +2,34 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  Plus, ArrowLeft, Trash2, Menu, X, Sun, Moon,
-  Search, Aperture, MessageSquare,
+  Plus, ArrowLeft, Trash2, Sun, Moon,
+  Search, Aperture, MessageSquare, Settings,
+  PanelLeftClose, PanelLeft,
 } from "lucide-react";
-import { UserButton } from "@clerk/clerk-react";
+import { useUser } from "@clerk/clerk-react";
 import { usePlayground } from "@/lib/playground-store";
 import { useTheme } from "@/lib/theme";
 import type { Conversation } from "@/lib/playground-types";
 
-function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
-  return (
-    <button
-      onClick={toggleTheme}
-      className="rounded-lg p-1.5 text-foreground/30 transition-colors hover:bg-foreground/[0.06] hover:text-foreground/60"
-      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-    >
-      {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-    </button>
-  );
-}
-
 interface SidebarProps {
+  readonly collapsed: boolean;
+  readonly onToggleCollapse: () => void;
   readonly mobileOpen: boolean;
   readonly onMobileToggle: () => void;
 }
 
-interface DateGroups {
-  readonly today: readonly Conversation[];
-  readonly yesterday: readonly Conversation[];
-  readonly older: readonly Conversation[];
-}
-
-function groupByDate(conversations: readonly Conversation[]): DateGroups {
+function groupByDate(conversations: readonly Conversation[]) {
   const now = Date.now();
-  const oneDayMs = 86400000;
+  const day = 86400000;
   const today: Conversation[] = [];
   const yesterday: Conversation[] = [];
   const older: Conversation[] = [];
 
-  for (const convo of conversations) {
-    const age = now - convo.updatedAt;
-    if (age < oneDayMs) today.push(convo);
-    else if (age < oneDayMs * 2) yesterday.push(convo);
-    else older.push(convo);
+  for (const c of conversations) {
+    const age = now - c.updatedAt;
+    if (age < day) today.push(c);
+    else if (age < day * 2) yesterday.push(c);
+    else older.push(c);
   }
   return { today, yesterday, older };
 }
@@ -82,11 +66,11 @@ function ConversationItem({
 }
 
 function ConversationGroup({
-  label, items, activeConversationId, onSelect, onDelete,
+  label, items, activeId, onSelect, onDelete,
 }: {
   label: string;
   items: readonly Conversation[];
-  activeConversationId: string | null;
+  activeId: string | null;
   onSelect: (id: string) => void;
   onDelete: (id: string) => void;
 }) {
@@ -101,7 +85,7 @@ function ConversationGroup({
           <ConversationItem
             key={c.id}
             conversation={c}
-            isActive={c.id === activeConversationId}
+            isActive={c.id === activeId}
             onSelect={onSelect}
             onDelete={onDelete}
           />
@@ -111,22 +95,31 @@ function ConversationGroup({
   );
 }
 
-function SidebarContent({ onClose }: { onClose?: () => void }) {
+function SidebarContent({
+  onClose, onCollapse,
+}: {
+  onClose?: () => void;
+  onCollapse?: () => void;
+}) {
   const {
     conversations, activeConversationId,
     createConversation, setActiveConversation, deleteConversation,
   } = usePlayground();
+  const { theme, toggleTheme } = useTheme();
+  const { user } = useUser();
   const [searchQuery, setSearchQuery] = useState("");
 
   const groups = groupByDate(conversations);
-
-  const filtered = searchQuery.trim()
+  const q = searchQuery.toLowerCase();
+  const filtered = q
     ? {
-        today: groups.today.filter((c) => c.title.toLowerCase().includes(searchQuery.toLowerCase())),
-        yesterday: groups.yesterday.filter((c) => c.title.toLowerCase().includes(searchQuery.toLowerCase())),
-        older: groups.older.filter((c) => c.title.toLowerCase().includes(searchQuery.toLowerCase())),
+        today: groups.today.filter((c) => c.title.toLowerCase().includes(q)),
+        yesterday: groups.yesterday.filter((c) => c.title.toLowerCase().includes(q)),
+        older: groups.older.filter((c) => c.title.toLowerCase().includes(q)),
       }
     : groups;
+
+  const totalFiltered = filtered.today.length + filtered.yesterday.length + filtered.older.length;
 
   function handleNewChat() {
     createConversation();
@@ -138,29 +131,39 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
     onClose?.();
   }
 
-  const totalFiltered = filtered.today.length + filtered.yesterday.length + filtered.older.length;
-
   return (
     <div className="flex h-full flex-col">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-foreground/[0.04] px-4 py-3">
+      <div className="flex items-center justify-between border-b border-foreground/[0.04] px-3 py-2.5">
         <div className="flex items-center gap-2">
           <Aperture className="h-4 w-4 text-foreground/30" />
           <span className="text-sm font-semibold text-foreground/60">Aperture</span>
         </div>
-        <button
-          type="button"
-          onClick={handleNewChat}
-          className="rounded-lg p-1.5 text-foreground/30 transition-colors hover:bg-foreground/[0.06] hover:text-foreground/60"
-          aria-label="New chat"
-        >
-          <Plus className="h-4 w-4" />
-        </button>
+        <div className="flex items-center gap-0.5">
+          <button
+            type="button"
+            onClick={handleNewChat}
+            className="rounded-lg p-1.5 text-foreground/30 transition-colors hover:bg-foreground/[0.06] hover:text-foreground/60"
+            aria-label="New chat"
+          >
+            <Plus className="h-4 w-4" />
+          </button>
+          {onCollapse && (
+            <button
+              type="button"
+              onClick={onCollapse}
+              className="rounded-lg p-1.5 text-foreground/20 transition-colors hover:bg-foreground/[0.06] hover:text-foreground/50"
+              aria-label="Collapse sidebar"
+            >
+              <PanelLeftClose className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Search */}
       {conversations.length > 2 && (
-        <div className="px-3 pt-3">
+        <div className="px-3 pt-2.5">
           <div className="relative">
             <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-foreground/15" />
             <input
@@ -175,7 +178,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
       )}
 
       {/* Conversations */}
-      <div className="flex-1 overflow-y-auto px-2 py-3">
+      <div className="flex-1 overflow-y-auto px-2 py-2.5">
         {conversations.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-12 text-center">
             <MessageSquare className="mb-2 h-6 w-6 text-foreground/10" />
@@ -191,15 +194,16 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
           <p className="px-3 py-4 text-center text-xs text-foreground/25">No matches</p>
         ) : (
           <>
-            <ConversationGroup label="Today" items={filtered.today} activeConversationId={activeConversationId} onSelect={handleSelect} onDelete={deleteConversation} />
-            <ConversationGroup label="Yesterday" items={filtered.yesterday} activeConversationId={activeConversationId} onSelect={handleSelect} onDelete={deleteConversation} />
-            <ConversationGroup label="Older" items={filtered.older} activeConversationId={activeConversationId} onSelect={handleSelect} onDelete={deleteConversation} />
+            <ConversationGroup label="Today" items={filtered.today} activeId={activeConversationId} onSelect={handleSelect} onDelete={deleteConversation} />
+            <ConversationGroup label="Yesterday" items={filtered.yesterday} activeId={activeConversationId} onSelect={handleSelect} onDelete={deleteConversation} />
+            <ConversationGroup label="Older" items={filtered.older} activeId={activeConversationId} onSelect={handleSelect} onDelete={deleteConversation} />
           </>
         )}
       </div>
 
       {/* Footer */}
-      <div className="border-t border-foreground/[0.04] px-4 py-3 space-y-2">
+      <div className="border-t border-foreground/[0.04] px-3 py-3 space-y-2.5">
+        {/* Back + theme */}
         <div className="flex items-center justify-between">
           <Link
             to="/"
@@ -208,17 +212,71 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
             <ArrowLeft className="h-3.5 w-3.5" />
             Back to site
           </Link>
-          <ThemeToggle />
+          <button
+            onClick={toggleTheme}
+            className="rounded-lg p-1.5 text-foreground/25 transition-colors hover:bg-foreground/[0.06] hover:text-foreground/50"
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+          </button>
         </div>
-        <div className="flex items-center gap-2">
-          <UserButton afterSignOutUrl="/" />
-        </div>
+
+        {/* User profile */}
+        {user && (
+          <div className="flex items-center gap-2.5 rounded-lg px-1 py-1">
+            <img
+              src={user.imageUrl}
+              alt=""
+              className="h-7 w-7 shrink-0 rounded-full"
+            />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-xs font-medium text-foreground/60">
+                {user.fullName ?? user.username ?? "User"}
+              </p>
+              <p className="truncate text-[10px] text-foreground/25">
+                {user.primaryEmailAddress?.emailAddress ?? ""}
+              </p>
+            </div>
+            <button
+              type="button"
+              className="shrink-0 rounded-lg p-1 text-foreground/20 transition-colors hover:bg-foreground/[0.06] hover:text-foreground/40"
+              aria-label="Settings"
+            >
+              <Settings className="h-3.5 w-3.5" />
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );
 }
 
-export function Sidebar({ mobileOpen, onMobileToggle }: SidebarProps) {
+function CollapsedSidebar({ onExpand }: { onExpand: () => void }) {
+  const { createConversation } = usePlayground();
+
+  return (
+    <div className="hidden h-full w-12 shrink-0 flex-col items-center border-r border-foreground/[0.04] bg-foreground/[0.01] py-3 gap-1 md:flex">
+      <button
+        type="button"
+        onClick={onExpand}
+        className="rounded-lg p-2 text-foreground/30 transition-colors hover:bg-foreground/[0.06] hover:text-foreground/60"
+        aria-label="Expand sidebar"
+      >
+        <PanelLeft className="h-4 w-4" />
+      </button>
+      <button
+        type="button"
+        onClick={() => createConversation()}
+        className="rounded-lg p-2 text-foreground/25 transition-colors hover:bg-foreground/[0.06] hover:text-foreground/50"
+        aria-label="New chat"
+      >
+        <Plus className="h-4 w-4" />
+      </button>
+    </div>
+  );
+}
+
+export function Sidebar({ collapsed, onToggleCollapse, mobileOpen, onMobileToggle }: SidebarProps) {
   return (
     <>
       {/* Mobile toggle */}
@@ -228,13 +286,25 @@ export function Sidebar({ mobileOpen, onMobileToggle }: SidebarProps) {
         className="fixed left-3 top-3 z-50 rounded-lg border border-foreground/[0.06] bg-background/80 p-2 text-foreground/40 backdrop-blur-sm transition-colors hover:text-foreground/70 md:hidden"
         aria-label={mobileOpen ? "Close sidebar" : "Open sidebar"}
       >
-        {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+        <PanelLeft className="h-4 w-4" />
       </button>
 
-      {/* Desktop */}
-      <aside className="hidden h-full w-64 shrink-0 flex-col border-r border-foreground/[0.04] bg-foreground/[0.01] md:flex">
-        <SidebarContent />
-      </aside>
+      {/* Desktop — collapsed */}
+      {collapsed && (
+        <CollapsedSidebar onExpand={onToggleCollapse} />
+      )}
+
+      {/* Desktop — expanded */}
+      {!collapsed && (
+        <motion.aside
+          initial={{ width: 0, opacity: 0 }}
+          animate={{ width: 256, opacity: 1 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="hidden h-full shrink-0 overflow-hidden border-r border-foreground/[0.04] bg-foreground/[0.01] md:block"
+        >
+          <SidebarContent onCollapse={onToggleCollapse} />
+        </motion.aside>
+      )}
 
       {/* Mobile overlay */}
       <AnimatePresence>

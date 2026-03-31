@@ -49,6 +49,7 @@ function PlaygroundPage() {
 function PlaygroundProvider() {
   const [state, setState] = useState<PlaygroundState>(INITIAL_STATE);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   const createConversation = useCallback((): string => {
     const id = uid();
@@ -272,7 +273,12 @@ function PlaygroundProvider() {
   return (
     <PlaygroundContext value={contextValue}>
       <div className="flex h-screen bg-background">
-        <Sidebar mobileOpen={mobileOpen} onMobileToggle={() => setMobileOpen((v) => !v)} />
+        <Sidebar
+          collapsed={sidebarCollapsed}
+          onToggleCollapse={() => setSidebarCollapsed((v) => !v)}
+          mobileOpen={mobileOpen}
+          onMobileToggle={() => setMobileOpen((v) => !v)}
+        />
         <div className="flex flex-1 flex-col">
           <ChatMessages
             messages={activeConvo?.messages ?? []}
