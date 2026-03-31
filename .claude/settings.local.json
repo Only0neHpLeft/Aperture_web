@@ -1,8 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Bash(curl -s \"https://api.iconify.design/search?query=meditation&limit=50\")",
-      "Bash(curl:*)"
-    ]
-  }
-}

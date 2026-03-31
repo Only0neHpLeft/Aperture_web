@@ -279,7 +279,9 @@ function PlaygroundProvider() {
             generationStep={state.generationStep}
             generationTotal={state.generationTotal}
           />
-          <ChatInput onSend={handleSend} />
+          <div className="mx-auto w-full max-w-2xl px-4 pb-4">
+            <ChatInput onSend={handleSend} />
+          </div>
         </div>
       </div>
     </PlaygroundContext>
