@@ -283,11 +283,12 @@ function PlaygroundProvider() {
           onMobileToggle={() => setMobileOpen((v) => !v)}
         />
         <div className="relative flex flex-1 flex-col">
-          {/* Radial gradient background */}
+          {/* Dot grid background */}
           <div
             className="pointer-events-none absolute inset-0"
             style={{
-              background: "radial-gradient(ellipse 100% 80% at 50% 30%, var(--playground-glow) 0%, transparent 60%)",
+              backgroundImage: "radial-gradient(circle, var(--playground-dot) 1px, transparent 1px)",
+              backgroundSize: "24px 24px",
             }}
           />
           <ChatMessages
