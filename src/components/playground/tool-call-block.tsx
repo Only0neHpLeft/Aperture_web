@@ -1,22 +1,10 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  Search,
-  Code,
-  Database,
-  BookOpen,
-  Brain,
-  ChevronDown,
-  ChevronRight,
-  Loader2,
-  Check,
-  AlertCircle,
+  Search, Code, Database, BookOpen, Brain,
+  ChevronDown, Loader2, Check, AlertCircle,
 } from "lucide-react";
 import type { ToolCall } from "@/lib/playground-types";
-
-interface ToolCallBlockProps {
-  readonly toolCall: ToolCall;
-}
 
 const TOOL_CONFIG = {
   search: { icon: Search, color: "text-green-400/70", label: "Search" },
@@ -26,80 +14,57 @@ const TOOL_CONFIG = {
   recurse: { icon: Brain, color: "text-cyan-400/70", label: "Recurse" },
 } as const;
 
-function StatusIcon({ status }: { readonly status: ToolCall["status"] }) {
-  if (status === "running") {
-    return <Loader2 className="size-3.5 animate-spin text-foreground/40" />;
-  }
-  if (status === "done") {
-    return <Check className="size-3.5 text-green-400/70" />;
-  }
-  return <AlertCircle className="size-3.5 text-red-400/70" />;
+function StatusDot({ status }: { status: ToolCall["status"] }) {
+  if (status === "running") return <Loader2 className="h-3 w-3 animate-spin text-foreground/30" />;
+  if (status === "done") return <Check className="h-3 w-3 text-green-400/60" />;
+  return <AlertCircle className="h-3 w-3 text-red-400/60" />;
 }
 
-export function ToolCallBlock({ toolCall }: ToolCallBlockProps) {
+function ToolCallItem({ toolCall }: { toolCall: ToolCall }) {
   const [expanded, setExpanded] = useState(false);
   const config = TOOL_CONFIG[toolCall.tool];
-  const ToolIcon = config.icon;
-  const truncatedInput =
-    toolCall.input.length > 60
-      ? `${toolCall.input.slice(0, 60)}…`
-      : toolCall.input;
 
   return (
-    <div className="rounded-md border border-foreground/8 bg-foreground/3 text-sm">
+    <div>
       <button
         type="button"
-        onClick={() => setExpanded((prev) => !prev)}
-        className="flex w-full items-center gap-2 px-3 py-2 text-left"
+        onClick={() => setExpanded((v) => !v)}
+        className="flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left transition-colors hover:bg-foreground/[0.03]"
       >
-        <ToolIcon className={`size-3.5 shrink-0 ${config.color}`} />
-        <span className={`font-mono text-xs font-medium ${config.color}`}>
+        <StatusDot status={toolCall.status} />
+        <span className={`text-xs font-medium ${config.color}`}>
           {config.label}
         </span>
-        <span className="min-w-0 flex-1 truncate text-xs text-foreground/50">
-          {truncatedInput}
+        <span className="flex-1 truncate font-mono text-xs text-foreground/35">
+          {toolCall.input}
         </span>
-        <StatusIcon status={toolCall.status} />
-        {toolCall.duration !== undefined && (
-          <span className="font-mono text-xs text-foreground/30">
-            {toolCall.duration}ms
+        {toolCall.duration != null && (
+          <span className="font-mono text-[10px] text-foreground/20">
+            {toolCall.duration < 1 ? `${Math.round(toolCall.duration * 1000)}ms` : `${toolCall.duration.toFixed(1)}s`}
           </span>
         )}
-        {expanded ? (
-          <ChevronDown className="size-3.5 shrink-0 text-foreground/40" />
-        ) : (
-          <ChevronRight className="size-3.5 shrink-0 text-foreground/40" />
-        )}
+        <motion.div animate={{ rotate: expanded ? 180 : 0 }} transition={{ duration: 0.1 }}>
+          <ChevronDown className="h-3 w-3 text-foreground/20" />
+        </motion.div>
       </button>
 
-      <AnimatePresence initial={false}>
+      <AnimatePresence>
         {expanded && (
           <motion.div
-            key="content"
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.15, ease: "easeInOut" }}
+            transition={{ duration: 0.15 }}
             className="overflow-hidden"
           >
-            <div className="space-y-2 border-t border-foreground/8 px-3 py-2">
-              <div>
-                <p className="mb-1 text-xs font-medium text-foreground/40 uppercase tracking-wide">
-                  Input
-                </p>
-                <pre className="overflow-x-auto rounded bg-foreground/5 px-2 py-1.5 text-xs text-foreground/70 whitespace-pre-wrap break-words">
-                  {toolCall.input}
+            <div className="space-y-1.5 px-2.5 pb-2 pt-1">
+              <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded bg-foreground/[0.03] px-2.5 py-2 font-mono text-[11px] leading-relaxed text-foreground/40">
+                {toolCall.input}
+              </pre>
+              {toolCall.output != null && (
+                <pre className="overflow-x-auto whitespace-pre-wrap break-words rounded bg-foreground/[0.03] px-2.5 py-2 font-mono text-[11px] leading-relaxed text-foreground/40">
+                  {toolCall.output}
                 </pre>
-              </div>
-              {toolCall.output !== undefined && (
-                <div>
-                  <p className="mb-1 text-xs font-medium text-foreground/40 uppercase tracking-wide">
-                    Result
-                  </p>
-                  <pre className="overflow-x-auto rounded bg-foreground/5 px-2 py-1.5 text-xs text-foreground/70 whitespace-pre-wrap break-words">
-                    {toolCall.output}
-                  </pre>
-                </div>
               )}
             </div>
           </motion.div>
@@ -107,4 +72,32 @@ export function ToolCallBlock({ toolCall }: ToolCallBlockProps) {
       </AnimatePresence>
     </div>
   );
+}
+
+interface ToolCallGroupProps {
+  readonly toolCalls: readonly ToolCall[];
+}
+
+export function ToolCallGroup({ toolCalls }: ToolCallGroupProps) {
+  if (toolCalls.length === 0) return null;
+
+  return (
+    <div className="my-2 rounded-lg border border-foreground/[0.06] bg-foreground/[0.015]">
+      <div className="px-3 py-2">
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-foreground/25">
+          Tool calls ({toolCalls.length})
+        </p>
+      </div>
+      <div className="border-t border-foreground/[0.04]">
+        {toolCalls.map((tc) => (
+          <ToolCallItem key={tc.id} toolCall={tc} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// Keep individual export for backwards compat
+export function ToolCallBlock({ toolCall }: { toolCall: ToolCall }) {
+  return <ToolCallItem toolCall={toolCall} />;
 }
