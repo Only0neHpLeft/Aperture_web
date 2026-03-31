@@ -38,13 +38,13 @@ function Landing() {
             {/* Left — Title + Copy */}
             <div className="lg:col-span-7">
               <BlurFade delay={0.1}>
-                <p className="mb-6 text-sm font-medium uppercase tracking-widest text-white/30">
+                <p className="mb-6 text-sm font-medium uppercase tracking-widest text-foreground/30">
                   One architecture. Every scale.
                 </p>
               </BlurFade>
 
               <motion.h1
-                className="text-5xl font-bold tracking-tighter text-white sm:text-7xl lg:text-8xl xl:text-9xl"
+                className="text-5xl font-bold tracking-tighter text-foreground sm:text-7xl lg:text-8xl xl:text-9xl"
                 initial={{ opacity: 0, y: 50 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
@@ -53,7 +53,7 @@ function Landing() {
               </motion.h1>
 
               <BlurFade delay={0.5}>
-                <p className="mt-6 max-w-md text-lg leading-relaxed text-white/35">
+                <p className="mt-6 max-w-md text-lg leading-relaxed text-foreground/35">
                   We trained a 1B-parameter model for $237 on a single GPU.
                   The same code runs on a MacBook. The same architecture
                   generates faces.
@@ -64,7 +64,7 @@ function Landing() {
                 <div className="mt-8 flex gap-4">
                   <a
                     href="#models"
-                    className="group relative flex items-center gap-2 overflow-hidden rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-all hover:shadow-lg hover:shadow-white/10"
+                    className="group relative flex items-center gap-2 overflow-hidden rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-all hover:shadow-lg hover:shadow-foreground/10"
                   >
                     <span className="relative z-10 flex items-center gap-2">
                       View models
@@ -73,7 +73,7 @@ function Landing() {
                   </a>
                   <a
                     href="#comparison"
-                    className="flex items-center gap-2 rounded-full border border-white/10 px-6 py-3 text-sm text-white/60 transition-all hover:border-white/20 hover:bg-white/[0.03] hover:text-white/80"
+                    className="flex items-center gap-2 rounded-full border border-foreground/10 px-6 py-3 text-sm text-foreground/60 transition-all hover:border-foreground/20 hover:bg-foreground/[0.03] hover:text-foreground/80"
                   >
                     Why it matters
                   </a>
@@ -100,7 +100,7 @@ function Landing() {
             animate={{ y: [0, 6, 0] }}
             transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
           >
-            <ChevronDown className="h-5 w-5 text-white/20" />
+            <ChevronDown className="h-5 w-5 text-foreground/20" />
           </motion.div>
         </motion.div>
       </section>
@@ -110,7 +110,7 @@ function Landing() {
         <div className="mx-auto max-w-6xl">
           <BlurFade delay={0.1} inView>
             <motion.p
-              className="mb-3 text-sm font-medium uppercase tracking-widest text-white/30"
+              className="mb-3 text-sm font-medium uppercase tracking-widest text-foreground/30"
               initial={{ x: -20 }}
               whileInView={{ x: 0 }}
               viewport={{ once: true }}
@@ -118,7 +118,7 @@ function Landing() {
             >
               Three models, one architecture
             </motion.p>
-            <h2 className="mb-16 text-5xl font-bold tracking-tight text-white">
+            <h2 className="mb-16 text-5xl font-bold tracking-tight text-foreground">
               Models
             </h2>
           </BlurFade>
@@ -127,7 +127,7 @@ function Landing() {
           <BlurFade delay={0.15} inView className="mb-4">
             <GlowCard>
               <div className="relative p-8 lg:p-12">
-                <BorderBeam size={250} duration={15} colorFrom="rgba(255,255,255,0.12)" colorTo="rgba(255,255,255,0)" />
+                <BorderBeam size={250} duration={15} colorFrom="rgba(var(--canvas-r),var(--canvas-g),var(--canvas-b),0.12)" colorTo="rgba(var(--canvas-r),var(--canvas-g),var(--canvas-b),0)" />
 
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
                   {/* Left — identity */}
@@ -135,16 +135,16 @@ function Landing() {
                     <div>
                       <div className="mb-4 flex items-center gap-3">
                         <motion.div whileHover={{ rotate: 90 }} transition={{ duration: 0.3 }}>
-                          <Aperture className="h-6 w-6 text-white/40" />
+                          <Aperture className="h-6 w-6 text-foreground/40" />
                         </motion.div>
-                        <span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-white/40">
+                        <span className="rounded-full border border-foreground/[0.08] bg-foreground/[0.04] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-foreground/40">
                           Complete
                         </span>
                       </div>
-                      <h3 className="text-3xl font-bold text-white">Aperture</h3>
-                      <p className="mt-1 font-mono text-sm text-white/25">1B+ parameters</p>
+                      <h3 className="text-3xl font-bold text-foreground">Aperture</h3>
+                      <p className="mt-1 font-mono text-sm text-foreground/25">1B+ parameters</p>
                     </div>
-                    <p className="mt-6 text-sm leading-relaxed text-white/35">
+                    <p className="mt-6 text-sm leading-relaxed text-foreground/35">
                       Language model. Three training phases complete — structure, tool-use,
                       recursive reasoning. $237 total on a single B300. The model learned to
                       combine skills it was never shown together.
@@ -162,12 +162,12 @@ function Landing() {
                       ].map((s) => (
                         <div
                           key={s.l}
-                          className="flex flex-col items-center justify-center rounded-xl border border-white/[0.04] bg-white/[0.02] p-5"
+                          className="flex flex-col items-center justify-center rounded-xl border border-foreground/[0.04] bg-foreground/[0.02] p-5"
                         >
-                          <p className={`font-mono font-bold text-white ${s.big ? "text-2xl" : "text-lg"}`}>
+                          <p className={`font-mono font-bold text-foreground ${s.big ? "text-2xl" : "text-lg"}`}>
                             {s.v}
                           </p>
-                          <p className="mt-1.5 text-[11px] text-white/30">{s.l}</p>
+                          <p className="mt-1.5 text-[11px] text-foreground/30">{s.l}</p>
                         </div>
                       ))}
                     </div>
@@ -180,10 +180,10 @@ function Landing() {
                       ].map((s) => (
                         <div
                           key={s.l}
-                          className="flex flex-col items-center justify-center rounded-xl border border-white/[0.04] bg-white/[0.02] p-4"
+                          className="flex flex-col items-center justify-center rounded-xl border border-foreground/[0.04] bg-foreground/[0.02] p-4"
                         >
-                          <p className="font-mono text-sm font-bold text-white">{s.v}</p>
-                          <p className="mt-1 text-[10px] text-white/25">{s.l}</p>
+                          <p className="font-mono text-sm font-bold text-foreground">{s.v}</p>
+                          <p className="mt-1 text-[10px] text-foreground/25">{s.l}</p>
                         </div>
                       ))}
                     </div>
@@ -200,15 +200,15 @@ function Landing() {
                 <div className="flex h-full flex-col p-8">
                   <div className="mb-4 flex items-center gap-3">
                     <motion.div whileHover={{ rotate: 90 }} transition={{ duration: 0.3 }}>
-                      <Cpu className="h-5 w-5 text-white/30" />
+                      <Cpu className="h-5 w-5 text-foreground/30" />
                     </motion.div>
-                    <span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-white/40">
+                    <span className="rounded-full border border-foreground/[0.08] bg-foreground/[0.04] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-foreground/40">
                       Proven
                     </span>
                   </div>
-                  <h3 className="text-2xl font-semibold text-white">Meridian</h3>
-                  <p className="mt-1 font-mono text-sm text-white/25">50M — 1B</p>
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-white/35">
+                  <h3 className="text-2xl font-semibold text-foreground">Meridian</h3>
+                  <p className="mt-1 font-mono text-sm text-foreground/25">50M — 1B</p>
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-foreground/35">
                     Same architecture on Apple Silicon. No cloud. No GPU rental. Trains on a MacBook
                     and beats zeroth-order methods by 70% across 21 controlled experiments.
                   </p>
@@ -218,9 +218,9 @@ function Landing() {
                       { v: "4.12", l: "Val loss (50M)" },
                       { v: "M4 Pro", l: "Hardware" },
                     ].map((s) => (
-                      <div key={s.l} className="rounded-lg border border-white/[0.04] bg-white/[0.02] px-3 py-2.5 text-center">
-                        <p className="font-mono text-sm font-bold text-white">{s.v}</p>
-                        <p className="mt-0.5 text-[10px] text-white/25">{s.l}</p>
+                      <div key={s.l} className="rounded-lg border border-foreground/[0.04] bg-foreground/[0.02] px-3 py-2.5 text-center">
+                        <p className="font-mono text-sm font-bold text-foreground">{s.v}</p>
+                        <p className="mt-0.5 text-[10px] text-foreground/25">{s.l}</p>
                       </div>
                     ))}
                   </div>
@@ -233,28 +233,28 @@ function Landing() {
                 <div className="flex h-full flex-col p-8">
                   <div className="mb-4 flex items-center gap-3">
                     <motion.div whileHover={{ rotate: 90 }} transition={{ duration: 0.3 }}>
-                      <Eye className="h-5 w-5 text-white/30" />
+                      <Eye className="h-5 w-5 text-foreground/30" />
                     </motion.div>
-                    <span className="rounded-full border border-white/[0.08] bg-white/[0.04] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-white/40">
+                    <span className="rounded-full border border-foreground/[0.08] bg-foreground/[0.04] px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-foreground/40">
                       Research
                     </span>
                   </div>
-                  <h3 className="text-2xl font-semibold text-white">Dantian</h3>
-                  <p className="mt-1 font-mono text-sm text-white/25">80M — 1.19B</p>
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-white/35">
+                  <h3 className="text-2xl font-semibold text-foreground">Dantian</h3>
+                  <p className="mt-1 font-mono text-sm text-foreground/25">80M — 1.19B</p>
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-foreground/35">
                     Vision generation. Face synthesis overnight on a laptop. 5,000x memory
                     reduction over language training. Architecture transfers from text to image
                     without a single line changed.
                   </p>
                   <div className="mt-6 grid grid-cols-3 gap-2">
                     {[
-                      { v: "5,000×", l: "Memory saved" },
+                      { v: "5,000x", l: "Memory saved" },
                       { v: "14h", l: "Overnight train" },
                       { v: "0", l: "Code changes" },
                     ].map((s) => (
-                      <div key={s.l} className="rounded-lg border border-white/[0.04] bg-white/[0.02] px-3 py-2.5 text-center">
-                        <p className="font-mono text-sm font-bold text-white">{s.v}</p>
-                        <p className="mt-0.5 text-[10px] text-white/25">{s.l}</p>
+                      <div key={s.l} className="rounded-lg border border-foreground/[0.04] bg-foreground/[0.02] px-3 py-2.5 text-center">
+                        <p className="font-mono text-sm font-bold text-foreground">{s.v}</p>
+                        <p className="mt-0.5 text-[10px] text-foreground/25">{s.l}</p>
                       </div>
                     ))}
                   </div>
@@ -268,7 +268,7 @@ function Landing() {
       {/* ── Divider ── */}
       <div className="mx-auto max-w-6xl px-6">
         <motion.div
-          className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
+          className="h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
@@ -281,7 +281,7 @@ function Landing() {
         <div className="mx-auto max-w-6xl">
           <BlurFade delay={0.1} inView>
             <motion.p
-              className="mb-3 text-sm font-medium uppercase tracking-widest text-white/30"
+              className="mb-3 text-sm font-medium uppercase tracking-widest text-foreground/30"
               initial={{ x: -20 }}
               whileInView={{ x: 0 }}
               viewport={{ once: true }}
@@ -289,7 +289,7 @@ function Landing() {
             >
               The cost question
             </motion.p>
-            <h2 className="mb-16 text-5xl font-bold tracking-tight text-white">
+            <h2 className="mb-16 text-5xl font-bold tracking-tight text-foreground">
               What $237 buys
             </h2>
           </BlurFade>
@@ -299,14 +299,14 @@ function Landing() {
             <BlurFade delay={0.15} inView>
               <GlowCard>
                 <div className="relative flex h-full flex-col p-8 lg:p-10">
-                  <BorderBeam size={200} duration={15} colorFrom="rgba(255,255,255,0.1)" colorTo="rgba(255,255,255,0)" />
-                  <p className="mb-6 text-xs font-semibold uppercase tracking-widest text-white/40">
+                  <BorderBeam size={200} duration={15} colorFrom="rgba(var(--canvas-r),var(--canvas-g),var(--canvas-b),0.1)" colorTo="rgba(var(--canvas-r),var(--canvas-g),var(--canvas-b),0)" />
+                  <p className="mb-6 text-xs font-semibold uppercase tracking-widest text-foreground/40">
                     Aperture
                   </p>
                   <div className="mb-8">
                     <AnimatedCounter
                       value="$237"
-                      className="text-6xl font-bold tracking-tighter text-white"
+                      className="text-6xl font-bold tracking-tighter text-foreground"
                     />
                   </div>
                   <div className="flex flex-1 flex-col gap-3">
@@ -327,8 +327,8 @@ function Landing() {
                         viewport={{ once: true }}
                         transition={{ delay: 0.2 + i * 0.04, duration: 0.3 }}
                       >
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-white/30" />
-                        <span className="text-sm text-white/40">{item}</span>
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-foreground/30" />
+                        <span className="text-sm text-foreground/40">{item}</span>
                       </motion.div>
                     ))}
                   </div>
@@ -340,11 +340,11 @@ function Landing() {
             <BlurFade delay={0.2} inView>
               <GlowCard>
                 <div className="flex h-full flex-col p-8 lg:p-10">
-                  <p className="mb-6 text-xs font-semibold uppercase tracking-widest text-white/40">
+                  <p className="mb-6 text-xs font-semibold uppercase tracking-widest text-foreground/40">
                     Typical 1B training
                   </p>
                   <div className="mb-8">
-                    <p className="text-6xl font-bold tracking-tighter text-white/20">
+                    <p className="text-6xl font-bold tracking-tighter text-foreground/20">
                       $10K+
                     </p>
                   </div>
@@ -366,8 +366,8 @@ function Landing() {
                         viewport={{ once: true }}
                         transition={{ delay: 0.25 + i * 0.04, duration: 0.3 }}
                       >
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-white/15" />
-                        <span className="text-sm text-white/20">{item}</span>
+                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-foreground/15" />
+                        <span className="text-sm text-foreground/20">{item}</span>
                       </motion.div>
                     ))}
                   </div>
@@ -381,7 +381,7 @@ function Landing() {
       {/* ── Divider ── */}
       <div className="mx-auto max-w-6xl px-6">
         <motion.div
-          className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
+          className="h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
@@ -394,7 +394,7 @@ function Landing() {
         <div className="mx-auto max-w-6xl">
           <BlurFade delay={0.1} inView>
             <motion.p
-              className="mb-3 text-sm font-medium uppercase tracking-widest text-white/30"
+              className="mb-3 text-sm font-medium uppercase tracking-widest text-foreground/30"
               initial={{ x: -20 }}
               whileInView={{ x: 0 }}
               viewport={{ once: true }}
@@ -402,7 +402,7 @@ function Landing() {
             >
               From laptop to frontier
             </motion.p>
-            <h2 className="mb-16 text-5xl font-bold tracking-tight text-white">
+            <h2 className="mb-16 text-5xl font-bold tracking-tight text-foreground">
               Roadmap
             </h2>
           </BlurFade>
@@ -410,7 +410,7 @@ function Landing() {
           <div className="relative">
             {/* Connecting line */}
             <motion.div
-              className="absolute top-6 left-0 right-0 h-px bg-gradient-to-r from-white/20 via-white/10 to-white/5"
+              className="absolute top-6 left-0 right-0 h-px bg-gradient-to-r from-foreground/20 via-foreground/10 to-foreground/5"
               initial={{ scaleX: 0, transformOrigin: "left" }}
               whileInView={{ scaleX: 1 }}
               viewport={{ once: true }}
@@ -429,37 +429,37 @@ function Landing() {
                       <motion.div
                         className={`relative z-10 mb-4 flex h-12 w-12 items-center justify-center rounded-full border ${
                           isDone
-                            ? "border-white/20 bg-white/10"
+                            ? "border-foreground/20 bg-foreground/10"
                             : isActive
-                              ? "border-white/15 bg-white/[0.06]"
-                              : "border-white/[0.06] bg-white/[0.02]"
+                              ? "border-foreground/15 bg-foreground/[0.06]"
+                              : "border-foreground/[0.06] bg-foreground/[0.02]"
                         }`}
                         whileHover={{ scale: 1.1 }}
                         transition={{ duration: 0.2 }}
                       >
-                        {isDone && <span className="h-2.5 w-2.5 rounded-full bg-white/60" />}
-                        {isActive && <span className="h-2.5 w-2.5 rounded-full bg-white/40 animate-pulse" />}
-                        {isPlanned && <span className="h-2 w-2 rounded-full bg-white/15" />}
+                        {isDone && <span className="h-2.5 w-2.5 rounded-full bg-foreground/60" />}
+                        {isActive && <span className="h-2.5 w-2.5 rounded-full bg-foreground/40 animate-pulse" />}
+                        {isPlanned && <span className="h-2 w-2 rounded-full bg-foreground/15" />}
                       </motion.div>
 
-                      <h4 className={`text-sm font-semibold ${isPlanned ? "text-white/25" : "text-white"}`}>
+                      <h4 className={`text-sm font-semibold ${isPlanned ? "text-foreground/25" : "text-foreground"}`}>
                         {m.name}
-                        <span className={`ml-1 font-mono text-xs ${isPlanned ? "text-white/15" : "text-white/25"}`}>
+                        <span className={`ml-1 font-mono text-xs ${isPlanned ? "text-foreground/15" : "text-foreground/25"}`}>
                           {m.version}
                         </span>
                       </h4>
-                      <p className={`mt-0.5 font-mono text-xs ${isPlanned ? "text-white/15" : "text-white/30"}`}>
+                      <p className={`mt-0.5 font-mono text-xs ${isPlanned ? "text-foreground/15" : "text-foreground/30"}`}>
                         {m.scale}
                       </p>
-                      <p className={`mt-2 text-[11px] leading-relaxed ${isPlanned ? "text-white/15" : "text-white/25"}`}>
+                      <p className={`mt-2 text-[11px] leading-relaxed ${isPlanned ? "text-foreground/15" : "text-foreground/25"}`}>
                         {m.purpose}
                       </p>
                       <span className={`mt-2 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
                         isDone
-                          ? "border border-white/10 bg-white/[0.05] text-white/40"
+                          ? "border border-foreground/10 bg-foreground/[0.05] text-foreground/40"
                           : isActive
-                            ? "border border-white/[0.08] bg-white/[0.03] text-white/30"
-                            : "text-white/15"
+                            ? "border border-foreground/[0.08] bg-foreground/[0.03] text-foreground/30"
+                            : "text-foreground/15"
                       }`}>
                         {m.status}
                       </span>
@@ -475,7 +475,7 @@ function Landing() {
       {/* ── Divider ── */}
       <div className="mx-auto max-w-6xl px-6">
         <motion.div
-          className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
+          className="h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
@@ -488,7 +488,7 @@ function Landing() {
         <div className="mx-auto max-w-6xl">
           <BlurFade delay={0.1} inView>
             <motion.p
-              className="mb-3 text-sm font-medium uppercase tracking-widest text-white/30"
+              className="mb-3 text-sm font-medium uppercase tracking-widest text-foreground/30"
               initial={{ x: -20 }}
               whileInView={{ x: 0 }}
               viewport={{ once: true }}
@@ -496,7 +496,7 @@ function Landing() {
             >
               Not promises — proof
             </motion.p>
-            <h2 className="mb-16 text-5xl font-bold tracking-tight text-white">
+            <h2 className="mb-16 text-5xl font-bold tracking-tight text-foreground">
               Proven
             </h2>
           </BlurFade>
@@ -507,10 +507,10 @@ function Landing() {
               <GlowCard>
                 <div className="flex h-full flex-col justify-between p-8 lg:p-10">
                   <div>
-                    <h3 className="text-xl font-semibold text-white">
+                    <h3 className="text-xl font-semibold text-foreground">
                       {provenResults[0].title}
                     </h3>
-                    <p className="mt-4 text-sm leading-relaxed text-white/35">
+                    <p className="mt-4 text-sm leading-relaxed text-foreground/35">
                       {provenResults[0].desc}
                     </p>
                   </div>
@@ -518,7 +518,7 @@ function Landing() {
                     {provenResults[0].tags?.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-white/[0.06] bg-white/[0.03] px-3 py-1 font-mono text-[11px] text-white/30"
+                        className="rounded-full border border-foreground/[0.06] bg-foreground/[0.03] px-3 py-1 font-mono text-[11px] text-foreground/30"
                       >
                         {tag}
                       </span>
@@ -531,10 +531,10 @@ function Landing() {
             <BlurFade delay={0.18} inView className="lg:col-span-2">
               <GlowCard>
                 <div className="flex h-full flex-col justify-center p-8">
-                  <h3 className="text-xl font-semibold text-white">
+                  <h3 className="text-xl font-semibold text-foreground">
                     {provenResults[1].title}
                   </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-white/35">
+                  <p className="mt-4 text-sm leading-relaxed text-foreground/35">
                     {provenResults[1].desc}
                   </p>
                 </div>
@@ -547,10 +547,10 @@ function Landing() {
             <BlurFade delay={0.24} inView className="lg:col-span-2">
               <GlowCard>
                 <div className="flex h-full flex-col justify-center p-8">
-                  <h3 className="text-xl font-semibold text-white">
+                  <h3 className="text-xl font-semibold text-foreground">
                     {provenResults[2].title}
                   </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-white/35">
+                  <p className="mt-4 text-sm leading-relaxed text-foreground/35">
                     {provenResults[2].desc}
                   </p>
                 </div>
@@ -560,10 +560,10 @@ function Landing() {
             <BlurFade delay={0.3} inView className="lg:col-span-3">
               <GlowCard>
                 <div className="flex h-full flex-col justify-center p-8 lg:p-10">
-                  <h3 className="text-xl font-semibold text-white">
+                  <h3 className="text-xl font-semibold text-foreground">
                     {provenResults[3].title}
                   </h3>
-                  <p className="mt-4 text-sm leading-relaxed text-white/35">
+                  <p className="mt-4 text-sm leading-relaxed text-foreground/35">
                     {provenResults[3].desc}
                   </p>
                 </div>
@@ -576,7 +576,7 @@ function Landing() {
       {/* ── Divider ── */}
       <div className="mx-auto max-w-6xl px-6">
         <motion.div
-          className="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"
+          className="h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent"
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
           viewport={{ once: true }}
@@ -588,13 +588,13 @@ function Landing() {
       <section id="research" className="px-6 py-32">
         <div className="mx-auto max-w-3xl text-center">
           <BlurFade delay={0.1} inView>
-            <p className="mb-3 text-sm font-medium uppercase tracking-widest text-white/30">
+            <p className="mb-3 text-sm font-medium uppercase tracking-widest text-foreground/30">
               Status
             </p>
-            <h2 className="mb-8 text-5xl font-bold tracking-tight text-white">
+            <h2 className="mb-8 text-5xl font-bold tracking-tight text-foreground">
               Research
             </h2>
-            <p className="text-lg leading-relaxed text-white/35">
+            <p className="text-lg leading-relaxed text-foreground/35">
               Aperture is active research. Not a product. Not a promise.
               We validate at every scale — 50M on a MacBook, 1B on H100
               clusters, 80M for vision. When the numbers are ready, you'll
@@ -605,15 +605,15 @@ function Landing() {
       </section>
 
       {/* ── Footer ────────────────────────────────────────── */}
-      <footer className="border-t border-white/[0.04] px-6 py-16">
+      <footer className="border-t border-foreground/[0.04] px-6 py-16">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-3">
           <motion.div
             whileHover={{ rotate: 180 }}
             transition={{ duration: 0.5 }}
           >
-            <Aperture className="h-5 w-5 text-white/20" />
+            <Aperture className="h-5 w-5 text-foreground/20" />
           </motion.div>
-          <p className="text-xs text-white/20">
+          <p className="text-xs text-foreground/20">
             Aperture
           </p>
         </div>

@@ -46,13 +46,13 @@ function Changelog() {
     <div className="px-6 pt-32 pb-20">
       <div className="mx-auto max-w-4xl">
         <BlurFade delay={0.1}>
-          <p className="mb-3 text-sm font-medium uppercase tracking-widest text-white/30">
+          <p className="mb-3 text-sm font-medium uppercase tracking-widest text-foreground/30">
             Every experiment logged
           </p>
-          <h1 className="mb-4 text-5xl font-bold tracking-tight text-white">
+          <h1 className="mb-4 text-5xl font-bold tracking-tight text-foreground">
             Changelog
           </h1>
-          <p className="mb-8 text-lg text-white/30">
+          <p className="mb-8 text-lg text-foreground/30">
             Full research log. Eval numbers from real training runs.
             No claims without experiments.
           </p>
@@ -62,15 +62,15 @@ function Changelog() {
         <BlurFade delay={0.15}>
           <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center">
             {/* Status filter pills */}
-            <div className="flex flex-wrap gap-1 rounded-full border border-white/[0.06] bg-white/[0.02] p-1">
+            <div className="flex flex-wrap gap-1 rounded-full border border-foreground/[0.06] bg-foreground/[0.02] p-1">
               {STATUS_FILTERS.map((s) => (
                 <button
                   key={s}
                   onClick={() => setStatusFilter(s)}
                   className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${
                     statusFilter === s
-                      ? "bg-white/10 text-white"
-                      : "text-white/30 hover:text-white/50"
+                      ? "bg-foreground/10 text-foreground"
+                      : "text-foreground/30 hover:text-foreground/50"
                   }`}
                 >
                   {s}
@@ -80,13 +80,13 @@ function Changelog() {
 
             {/* Search */}
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-white/20" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-foreground/20" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search experiments..."
-                className="w-full rounded-full border border-white/[0.06] bg-white/[0.02] py-2 pl-9 pr-4 text-sm text-white placeholder:text-white/20 focus:border-white/10 focus:outline-none"
+                className="w-full rounded-full border border-foreground/[0.06] bg-foreground/[0.02] py-2 pl-9 pr-4 text-sm text-foreground placeholder:text-foreground/20 focus:border-foreground/10 focus:outline-none"
               />
             </div>
           </div>
@@ -113,21 +113,21 @@ function Changelog() {
                         hasNarrative ? "cursor-pointer" : "cursor-default"
                       }`}
                     >
-                      <h2 className={`text-xl font-semibold ${isPlanned ? "text-white/25" : "text-white"}`}>
+                      <h2 className={`text-xl font-semibold ${isPlanned ? "text-foreground/25" : "text-foreground"}`}>
                         {track.name}
-                        <span className={`ml-2 font-mono text-sm ${isPlanned ? "text-white/15" : "text-white/30"}`}>
+                        <span className={`ml-2 font-mono text-sm ${isPlanned ? "text-foreground/15" : "text-foreground/30"}`}>
                           {track.version}
                         </span>
                       </h2>
-                      <span className={`font-mono text-xs ${isPlanned ? "text-white/10" : "text-white/20"}`}>
+                      <span className={`font-mono text-xs ${isPlanned ? "text-foreground/10" : "text-foreground/20"}`}>
                         {track.scale}
                       </span>
                       <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
                         isDone
-                          ? "border border-white/10 bg-white/[0.05] text-white/40"
+                          ? "border border-foreground/10 bg-foreground/[0.05] text-foreground/40"
                           : isActive
-                            ? "border border-white/[0.08] bg-white/[0.03] text-white/30"
-                            : "text-white/15"
+                            ? "border border-foreground/[0.08] bg-foreground/[0.03] text-foreground/30"
+                            : "text-foreground/15"
                       }`}>
                         {track.status}
                       </span>
@@ -137,12 +137,12 @@ function Changelog() {
                           transition={{ duration: 0.2 }}
                           className="ml-auto"
                         >
-                          <ChevronDown className="h-4 w-4 text-white/20" />
+                          <ChevronDown className="h-4 w-4 text-foreground/20" />
                         </motion.div>
                       )}
                     </button>
 
-                    <p className={`mb-5 text-xs ${isPlanned ? "text-white/15" : "text-white/25"}`}>
+                    <p className={`mb-5 text-xs ${isPlanned ? "text-foreground/15" : "text-foreground/25"}`}>
                       {track.purpose}
                     </p>
 
@@ -156,11 +156,11 @@ function Changelog() {
                           transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                           className="overflow-hidden"
                         >
-                          <div className="mb-6 rounded-xl border border-white/[0.04] bg-white/[0.015] p-5">
-                            <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-white/30">
+                          <div className="mb-6 rounded-xl border border-foreground/[0.04] bg-foreground/[0.015] p-5">
+                            <p className="mb-2 text-[10px] font-semibold uppercase tracking-widest text-foreground/30">
                               Research notes
                             </p>
-                            <p className="text-sm leading-relaxed text-white/40">
+                            <p className="text-sm leading-relaxed text-foreground/40">
                               {track.narrative}
                             </p>
                           </div>
@@ -169,7 +169,7 @@ function Changelog() {
                     </AnimatePresence>
 
                     {/* Timeline entries */}
-                    <div className="relative ml-3 border-l border-white/[0.06] pl-6">
+                    <div className="relative ml-3 border-l border-foreground/[0.06] pl-6">
                       {track.entries.map((entry, ei) => (
                         <motion.div
                           key={entry.hash}
@@ -181,22 +181,22 @@ function Changelog() {
                         >
                           <div className={`absolute -left-[27px] top-1.5 h-2 w-2 rounded-full ${
                             entry.highlight
-                              ? "bg-white/50 shadow-[0_0_6px_rgba(255,255,255,0.3)]"
+                              ? "bg-foreground/50 shadow-[0_0_6px_rgba(var(--canvas-r),var(--canvas-g),var(--canvas-b),0.3)]"
                               : entry.eval === "running"
-                                ? "bg-white/30 animate-pulse"
-                                : "bg-white/15"
+                                ? "bg-foreground/30 animate-pulse"
+                                : "bg-foreground/15"
                           }`} />
 
                           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                            <code className={`text-xs ${isPlanned ? "text-white/15" : "text-white/30"}`}>
+                            <code className={`text-xs ${isPlanned ? "text-foreground/15" : "text-foreground/30"}`}>
                               {entry.hash}
                             </code>
                             <span className={`font-mono text-sm font-semibold ${
-                              entry.highlight ? "text-white" : entry.eval === "running" ? "text-white/50" : "text-white/60"
+                              entry.highlight ? "text-foreground" : entry.eval === "running" ? "text-foreground/50" : "text-foreground/60"
                             }`}>
                               {entry.eval}
                             </span>
-                            <span className={`text-sm ${isPlanned ? "text-white/15" : "text-white/30"}`}>
+                            <span className={`text-sm ${isPlanned ? "text-foreground/15" : "text-foreground/30"}`}>
                               {entry.note}
                             </span>
                           </div>
@@ -211,7 +211,7 @@ function Changelog() {
 
           {filtered.length === 0 && (
             <div className="py-16 text-center">
-              <p className="text-sm text-white/30">No matching tracks.</p>
+              <p className="text-sm text-foreground/30">No matching tracks.</p>
             </div>
           )}
         </div>

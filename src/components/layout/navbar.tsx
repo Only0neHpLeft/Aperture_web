@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link, useRouter } from "@tanstack/react-router";
 import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "motion/react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X, Sun, Moon } from "lucide-react";
+import { useTheme } from "@/lib/theme";
 
 const navLinks = [
   { label: "Models", href: "/#models" },
@@ -17,6 +18,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { scrollY } = useScroll();
   const router = useRouter();
+  const { theme, toggleTheme } = useTheme();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 50);
@@ -50,25 +52,25 @@ export function Navbar() {
         <nav
           className={`hidden items-center gap-1 rounded-full border px-2 py-1.5 transition-all duration-500 md:flex ${
             scrolled
-              ? "border-white/10 bg-black/70 shadow-2xl shadow-black/50 backdrop-blur-xl"
-              : "border-white/[0.06] bg-white/[0.02] backdrop-blur-sm"
+              ? "border-foreground/10 bg-background/70 shadow-2xl shadow-background/50 backdrop-blur-xl"
+              : "border-foreground/[0.06] bg-foreground/[0.02] backdrop-blur-sm"
           }`}
         >
           <Link
             to="/"
-            className="flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
+            className="flex items-center gap-2 rounded-full px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:bg-foreground/10"
           >
             <span className="tracking-tight">Aperture</span>
           </Link>
 
-          <div className="mx-1 h-4 w-px bg-white/10" />
+          <div className="mx-1 h-4 w-px bg-foreground/10" />
 
           {navLinks.map((link) =>
             link.href.startsWith("/") && !link.href.startsWith("/#") ? (
               <Link
                 key={link.label}
                 to={link.href as "/benchmarks"}
-                className="rounded-full px-3 py-1.5 text-sm text-white/50 transition-colors hover:bg-white/10 hover:text-white"
+                className="rounded-full px-3 py-1.5 text-sm text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground"
               >
                 {link.label}
               </Link>
@@ -76,18 +78,28 @@ export function Navbar() {
               <button
                 key={link.label}
                 onClick={() => handleNavClick(link.href)}
-                className="rounded-full px-3 py-1.5 text-sm text-white/50 transition-colors hover:bg-white/10 hover:text-white"
+                className="rounded-full px-3 py-1.5 text-sm text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground"
               >
                 {link.label}
               </button>
             ),
           )}
 
-          <div className="mx-1 h-4 w-px bg-white/10" />
+          <div className="mx-1 h-4 w-px bg-foreground/10" />
+
+          <button
+            onClick={toggleTheme}
+            className="rounded-full p-1.5 text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground"
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+          >
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+
+          <div className="mx-1 h-4 w-px bg-foreground/10" />
 
           <Link
             to="/benchmarks"
-            className="ml-1 flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-black transition-all hover:bg-white/90 hover:shadow-lg hover:shadow-white/10"
+            className="ml-1 flex items-center gap-1.5 rounded-full bg-foreground px-3.5 py-1.5 text-sm font-medium text-background transition-all hover:bg-foreground/90 hover:shadow-lg hover:shadow-foreground/10"
           >
             Explore
             <ArrowRight className="h-3.5 w-3.5" />
@@ -98,19 +110,19 @@ export function Navbar() {
         <nav
           className={`flex items-center gap-2 rounded-full border px-2 py-1.5 transition-all duration-500 md:hidden ${
             scrolled
-              ? "border-white/10 bg-black/70 shadow-2xl shadow-black/50 backdrop-blur-xl"
-              : "border-white/[0.06] bg-white/[0.02] backdrop-blur-sm"
+              ? "border-foreground/10 bg-background/70 shadow-2xl shadow-background/50 backdrop-blur-xl"
+              : "border-foreground/[0.06] bg-foreground/[0.02] backdrop-blur-sm"
           }`}
         >
           <Link
             to="/"
-            className="flex items-center rounded-full px-3 py-1.5 text-sm font-medium text-white"
+            className="flex items-center rounded-full px-3 py-1.5 text-sm font-medium text-foreground"
           >
             Aperture
           </Link>
           <button
             onClick={() => setMobileOpen((v) => !v)}
-            className="rounded-full p-1.5 text-white/50 transition-colors hover:bg-white/10 hover:text-white"
+            className="rounded-full p-1.5 text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -122,7 +134,7 @@ export function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 bg-black/95 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 bg-background/95 backdrop-blur-xl md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -134,7 +146,7 @@ export function Navbar() {
                   key={link.label}
                   to={link.href as "/benchmarks"}
                   onClick={() => setMobileOpen(false)}
-                  className="text-2xl font-medium text-white/60 transition-colors hover:text-white"
+                  className="text-2xl font-medium text-foreground/60 transition-colors hover:text-foreground"
                 >
                   {link.label}
                 </Link>
@@ -142,12 +154,20 @@ export function Navbar() {
                 <button
                   key={link.label}
                   onClick={() => handleNavClick(link.href)}
-                  className="text-2xl font-medium text-white/60 transition-colors hover:text-white"
+                  className="text-2xl font-medium text-foreground/60 transition-colors hover:text-foreground"
                 >
                   {link.label}
                 </button>
               ),
             )}
+
+            <button
+              onClick={toggleTheme}
+              className="mt-4 flex items-center gap-2 text-lg text-foreground/40"
+            >
+              {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+              {theme === "dark" ? "Light mode" : "Dark mode"}
+            </button>
           </motion.div>
         )}
       </AnimatePresence>

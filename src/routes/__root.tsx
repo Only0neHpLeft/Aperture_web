@@ -12,7 +12,7 @@ export const Route = createRootRoute({
 
 function RootLayout() {
   return (
-    <div className="relative min-h-screen bg-black text-white antialiased">
+    <div className="relative min-h-screen bg-background text-foreground antialiased">
       <a href="#main-content" className="skip-nav">
         Skip to content
       </a>
