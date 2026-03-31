@@ -1,6 +1,5 @@
 """Lazy model loader — loads one model at a time, unloads previous to save memory."""
 
-import sys
 import gc
 import time
 import torch
@@ -47,24 +46,18 @@ class ModelManager:
         if torch.backends.mps.is_available():
             torch.mps.empty_cache()
 
-    def _add_to_path(self, project: Path):
-        p = str(project)
-        if p not in sys.path:
-            sys.path.insert(0, p)
-
     def load_aperture(self):
         if self.active_model == "aperture":
             return
         self._unload_all()
-        self._add_to_path(APERTURE_PROJECT)
 
-        from config import ModelConfig
-        from core.model import DiffusionTransformerLM
-        from core.flow_matching import get_scheduler
-        from core.tokenizer_setup import load_tokenizer
-        from tools.registry import ToolRegistry
-        from rlm.engine import RLMEngine
-        from orchestrator.pipeline import Pipeline
+        from aperture.config import ModelConfig
+        from aperture.core.model import DiffusionTransformerLM
+        from aperture.core.flow_matching import get_scheduler
+        from aperture.core.tokenizer_setup import load_tokenizer
+        from aperture.tools.registry import ToolRegistry
+        from aperture.rlm.engine import RLMEngine
+        from aperture.orchestrator.pipeline import Pipeline
 
         tokenizer = load_tokenizer()
         config = ModelConfig()
@@ -101,13 +94,12 @@ class ModelManager:
         if self.active_model == "meridian":
             return
         self._unload_all()
-        self._add_to_path(MERIDIAN_PROJECT)
 
-        from config import ModelConfig, load_config
-        from core.model import DiffusionTransformerLM
-        from core.flow_matching import generate, get_scheduler
-        from core.tokenizer_setup import load_tokenizer
-        from training.utils import load_checkpoint
+        from meridian.config import ModelConfig
+        from meridian.core.model import DiffusionTransformerLM
+        from meridian.core.flow_matching import generate, get_scheduler
+        from meridian.core.tokenizer_setup import load_tokenizer
+        from meridian.training.utils import load_checkpoint
 
         tokenizer = load_tokenizer()
         config = ModelConfig()
@@ -125,11 +117,10 @@ class ModelManager:
         if self.active_model == "dantian":
             return
         self._unload_all()
-        self._add_to_path(DANTIAN_PROJECT)
 
-        from config import load_config
-        from core.model import VisionFlowTransformer
-        from core.hypersphere import normalize_all_weights
+        from dantian.config import load_config
+        from dantian.core.model import VisionFlowTransformer
+        from dantian.core.hypersphere import normalize_all_weights
 
         # Find config yaml next to checkpoint
         config_dir = DANTIAN_PROJECT / "configs" / "dantian" / "face_swap"
@@ -142,7 +133,7 @@ class ModelManager:
         if config_path:
             config = load_config(str(config_path))
         else:
-            from config import VisionModelConfig
+            from dantian.config import VisionModelConfig
             config = VisionModelConfig()
 
         model = VisionFlowTransformer(config).to(self.device)
@@ -185,9 +176,8 @@ class ModelManager:
     def generate_meridian(self, query: str, num_steps: int = 50, on_event=None):
         """Generate text with Meridian. Returns dict with content, tokens."""
         self.load_meridian()
-        self._add_to_path(MERIDIAN_PROJECT)
 
-        from core.flow_matching import generate, get_scheduler
+        from meridian.core.flow_matching import generate, get_scheduler
 
         start = time.time()
         tokenizer = self._tokenizer
@@ -222,11 +212,10 @@ class ModelManager:
     def generate_dantian(self, prompt: str, num_steps: int = 100, num_images: int = 2, on_event=None):
         """Generate images with Dantian. Returns dict with image bytes list."""
         self.load_dantian()
-        self._add_to_path(DANTIAN_PROJECT)
 
         import io
         import base64
-        from core.sample import euler_sample, denormalize
+        from dantian.core.sample import euler_sample, denormalize
         from PIL import Image
 
         start = time.time()
