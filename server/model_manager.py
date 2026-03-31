@@ -60,13 +60,18 @@ class ModelManager:
         from aperture.orchestrator.pipeline import Pipeline
 
         tokenizer = load_tokenizer()
-        config = ModelConfig()
-        config.total_vocab_size = len(tokenizer)
 
-        model = DiffusionTransformerLM(config).to(self.device)
+        # Load checkpoint to get vocab size from saved weights
         ckpt = torch.load(str(APERTURE_CHECKPOINT), map_location="cpu", weights_only=False)
         state = ckpt.get("model_state_dict", ckpt)
-        model.load_state_dict(state, strict=False)
+        ckpt_vocab = state["embedding.embed.weight"].shape[0]
+
+        config = ModelConfig()
+        config.total_vocab_size = ckpt_vocab
+
+        model = DiffusionTransformerLM(config)
+        model.load_state_dict(state, strict=True)
+        model = model.to(self.device)
         model.eval()
 
         scheduler = get_scheduler("polynomial", n=2.0)
@@ -102,11 +107,17 @@ class ModelManager:
         from meridian.training.utils import load_checkpoint
 
         tokenizer = load_tokenizer()
-        config = ModelConfig()
-        config.total_vocab_size = len(tokenizer)
 
-        model = DiffusionTransformerLM(config).to(self.device)
-        load_checkpoint(str(MERIDIAN_CHECKPOINT), model)
+        ckpt = torch.load(str(MERIDIAN_CHECKPOINT), map_location="cpu", weights_only=False)
+        state = ckpt.get("model_state_dict", ckpt)
+        ckpt_vocab = state["embedding.embed.weight"].shape[0]
+
+        config = ModelConfig()
+        config.total_vocab_size = ckpt_vocab
+
+        model = DiffusionTransformerLM(config)
+        model.load_state_dict(state, strict=False)
+        model = model.to(self.device)
         model.eval()
 
         self._meridian = model
