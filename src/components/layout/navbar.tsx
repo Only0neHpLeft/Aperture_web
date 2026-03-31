@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Benchmarks", href: "/benchmarks" },
   { label: "Changelog", href: "/changelog" },
   { label: "About", href: "/about" },
+  { label: "Playground", href: "/playground" },
 ] as const;
 
 export function Navbar() {
