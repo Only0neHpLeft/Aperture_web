@@ -1,9 +1,23 @@
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
-import { Plus, ArrowLeft, Trash2, Menu, X } from "lucide-react";
+import { Plus, ArrowLeft, Trash2, Menu, X, Sun, Moon } from "lucide-react";
 import { UserButton } from "@clerk/clerk-react";
 import { usePlayground } from "@/lib/playground-store";
+import { useTheme } from "@/lib/theme";
 import type { Conversation } from "@/lib/playground-types";
+
+function ThemeToggle() {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <button
+      onClick={toggleTheme}
+      className="rounded-lg p-1.5 text-foreground/30 transition-colors hover:bg-foreground/[0.06] hover:text-foreground/60"
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+    >
+      {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+    </button>
+  );
+}
 
 interface SidebarProps {
   readonly mobileOpen: boolean;
@@ -189,14 +203,17 @@ function SidebarContent({ onClose }: SidebarContentProps) {
       </div>
 
       {/* Footer */}
-      <div className="border-t border-foreground/[0.06] px-4 py-3 space-y-3">
-        <Link
-          to="/"
-          className="flex items-center gap-2 text-xs text-foreground/30 transition-colors hover:text-foreground/60"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          Back to Aperture
-        </Link>
+      <div className="border-t border-foreground/[0.06] px-4 py-3 space-y-2">
+        <div className="flex items-center justify-between">
+          <Link
+            to="/"
+            className="flex items-center gap-2 text-xs text-foreground/30 transition-colors hover:text-foreground/60"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            Back to Aperture
+          </Link>
+          <ThemeToggle />
+        </div>
         <UserButton afterSignOutUrl="/" />
       </div>
     </div>

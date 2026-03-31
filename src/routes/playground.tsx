@@ -260,6 +260,7 @@ function PlaygroundProvider() {
             updateMessage(finalConvoId, modelMsgId, { images: urls });
           },
           onDone: () => {
+            updateMessage(finalConvoId, modelMsgId, { timestamp: Date.now() });
             setGenerating(false);
           },
         },

@@ -75,9 +75,15 @@ function UserMessage({ message }: UserMessageProps) {
 
 interface ModelMessageProps {
   readonly message: Message;
+  readonly durationMs?: number;
 }
 
-function ModelMessage({ message }: ModelMessageProps) {
+function formatDuration(ms: number): string {
+  if (ms < 1000) return `${Math.round(ms)}ms`;
+  return `${(ms / 1000).toFixed(1)}s`;
+}
+
+function ModelMessage({ message, durationMs }: ModelMessageProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 8 }}
@@ -110,6 +116,12 @@ function ModelMessage({ message }: ModelMessageProps) {
           </p>
         )}
       </div>
+
+      {durationMs != null && durationMs > 0 && (
+        <p className="mt-1.5 font-mono text-[10px] text-foreground/15">
+          {formatDuration(durationMs)}
+        </p>
+      )}
     </motion.div>
   );
 }
@@ -133,13 +145,14 @@ export function ChatMessages({
   return (
     <div className="flex flex-1 flex-col overflow-y-auto px-4 py-6">
       <div className="mx-auto w-full max-w-2xl space-y-6">
-        {messages.map((message) =>
-          message.role === "user" ? (
-            <UserMessage key={message.id} message={message} />
-          ) : (
-            <ModelMessage key={message.id} message={message} />
-          ),
-        )}
+        {messages.map((message, i) => {
+          if (message.role === "user") {
+            return <UserMessage key={message.id} message={message} />;
+          }
+          const prevUser = messages.slice(0, i).findLast((m) => m.role === "user");
+          const dur = prevUser ? message.timestamp - prevUser.timestamp : undefined;
+          return <ModelMessage key={message.id} message={message} durationMs={dur} />;
+        })}
 
         {generating && generationTotal > 0 && (
           <motion.div
