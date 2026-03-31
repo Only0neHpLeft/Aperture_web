@@ -83,7 +83,7 @@ async function simulateAperture(
 
   for (let i = 1; i <= steps; i++) {
     callbacks.onGenerationProgress(i, steps);
-    await delay(120);
+    await delay(300);
   }
 
   const response = MOCK_APERTURE_RESPONSES[Math.floor(Math.random() * MOCK_APERTURE_RESPONSES.length)];
@@ -101,7 +101,7 @@ async function simulateMeridian(
 
   for (let i = 1; i <= steps; i++) {
     callbacks.onGenerationProgress(i, steps);
-    await delay(90);
+    await delay(250);
   }
 
   const response = MOCK_MERIDIAN_RESPONSES[Math.floor(Math.random() * MOCK_MERIDIAN_RESPONSES.length)];
@@ -119,7 +119,7 @@ async function simulateDantian(
 
   for (let i = 1; i <= steps; i++) {
     callbacks.onGenerationProgress(i, steps);
-    await delay(180);
+    await delay(400);
   }
 
   callbacks.onImages([

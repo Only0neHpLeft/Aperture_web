@@ -8,13 +8,10 @@ interface DfmProgressProps {
 
 const PHASES = [
   { at: 0.0, label: "Initializing noise field..." },
-  { at: 0.05, label: "Sampling velocity vectors..." },
-  { at: 0.15, label: "Denoising token space..." },
-  { at: 0.3, label: "Resolving structure..." },
-  { at: 0.45, label: "Refining attention patterns..." },
-  { at: 0.6, label: "Crystallizing output..." },
-  { at: 0.75, label: "Polishing coherence..." },
-  { at: 0.9, label: "Finalizing..." },
+  { at: 0.2, label: "Sampling velocity vectors..." },
+  { at: 0.45, label: "Denoising token space..." },
+  { at: 0.7, label: "Crystallizing output..." },
+  { at: 0.92, label: "Finalizing..." },
 ] as const;
 
 function getPhaseLabel(pct: number): string {
@@ -38,7 +35,7 @@ export function DfmProgress({ step, total }: DfmProgressProps) {
           initial={{ opacity: 0, y: 4 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -4 }}
-          transition={{ duration: 0.4 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
         >
           {label}
         </motion.p>
@@ -49,7 +46,7 @@ export function DfmProgress({ step, total }: DfmProgressProps) {
             className="h-full rounded-full bg-foreground/40"
             initial={{ width: 0 }}
             animate={{ width: `${pct * 100}%` }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
           />
         </div>
         <span className="font-mono text-[10px] text-foreground/25">
