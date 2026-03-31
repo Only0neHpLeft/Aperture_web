@@ -3,7 +3,7 @@
 interface ImportMetaEnv {
   readonly VITE_SPACETIMEDB_URI: string;
   readonly VITE_SPACETIMEDB_MODULE: string;
-  readonly VITE_AUTH_URL: string;
+  readonly VITE_CLERK_PUBLISHABLE_KEY: string;
 }
 
 interface ImportMeta {

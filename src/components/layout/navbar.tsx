@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link, useRouter } from "@tanstack/react-router";
 import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "motion/react";
-import { Menu, X, Sun, Moon, LogIn, LogOut, User } from "lucide-react";
+import { Menu, X, Sun, Moon, LogIn } from "lucide-react";
 import { useTheme } from "@/lib/theme";
-import { authClient } from "@/lib/auth-client";
+import { SignInButton, UserButton, useUser } from "@clerk/clerk-react";
 
 function GithubIcon({ className }: { className?: string }) {
   return (
@@ -28,7 +28,7 @@ export function Navbar() {
   const { scrollY } = useScroll();
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
-  const { data: session } = authClient.useSession();
+  const { isSignedIn } = useUser();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 50);
@@ -117,28 +117,15 @@ export function Navbar() {
 
           <div className="mx-1 h-4 w-px bg-foreground/10" />
 
-          {session ? (
-            <div className="flex items-center gap-1">
-              <span className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-foreground/50">
-                <User className="h-3.5 w-3.5" />
-                {session.user.name ?? session.user.email ?? "User"}
-              </span>
-              <button
-                onClick={() => authClient.signOut()}
-                className="rounded-full p-1.5 text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground"
-                aria-label="Sign out"
-              >
-                <LogOut className="h-4 w-4" />
-              </button>
-            </div>
+          {isSignedIn ? (
+            <UserButton afterSignOutUrl="/" />
           ) : (
-            <Link
-              to="/signin"
-              className="ml-1 flex items-center gap-1.5 rounded-full bg-foreground px-3.5 py-1.5 text-sm font-medium text-background transition-all hover:bg-foreground/90 hover:shadow-lg hover:shadow-foreground/10"
-            >
-              Sign In
-              <LogIn className="h-3.5 w-3.5" />
-            </Link>
+            <SignInButton mode="modal">
+              <button className="ml-1 flex items-center gap-1.5 rounded-full bg-foreground px-3.5 py-1.5 text-sm font-medium text-background transition-all hover:bg-foreground/90 hover:shadow-lg hover:shadow-foreground/10">
+                Sign In
+                <LogIn className="h-3.5 w-3.5" />
+              </button>
+            </SignInButton>
           )}
         </nav>
 
@@ -198,23 +185,18 @@ export function Navbar() {
             )}
 
             <div className="mt-4 flex flex-col items-center gap-4">
-              {session ? (
-                <button
-                  onClick={() => { setMobileOpen(false); authClient.signOut(); }}
-                  className="flex items-center gap-2 text-lg text-foreground/60"
-                >
-                  <LogOut className="h-5 w-5" />
-                  Sign Out
-                </button>
+              {isSignedIn ? (
+                <UserButton afterSignOutUrl="/" />
               ) : (
-                <Link
-                  to="/signin"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2 text-lg text-foreground/60"
-                >
-                  <LogIn className="h-5 w-5" />
-                  Sign In
-                </Link>
+                <SignInButton mode="modal">
+                  <button
+                    onClick={() => setMobileOpen(false)}
+                    className="flex items-center gap-2 text-lg text-foreground/60"
+                  >
+                    <LogIn className="h-5 w-5" />
+                    Sign In
+                  </button>
+                </SignInButton>
               )}
               <div className="flex items-center gap-4">
                 <button
