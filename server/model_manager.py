@@ -53,7 +53,6 @@ class ModelManager:
 
         from aperture.config import ModelConfig
         from aperture.core.model import DiffusionTransformerLM
-        from aperture.core.flow_matching import get_scheduler
         from aperture.core.tokenizer_setup import load_tokenizer
         from aperture.tools.registry import ToolRegistry
         from aperture.rlm.engine import RLMEngine
@@ -74,14 +73,12 @@ class ModelManager:
         model = model.to(self.device)
         model.eval()
 
-        scheduler = get_scheduler("polynomial", n=2.0)
         tool_registry = ToolRegistry()
         rlm_engine = RLMEngine(
             model=model,
             tokenizer=tokenizer,
-            scheduler=scheduler,
             tool_registry=tool_registry,
-            device=self.device,
+            config={"max_depth": 10, "num_steps": 50, "max_tokens": 512},
         )
         pipeline = Pipeline(
             model=model,
@@ -161,25 +158,23 @@ class ModelManager:
         self.active_model = "dantian"
 
     def generate_aperture(self, query: str, max_depth: int = 3, tools_enabled: bool = True, num_steps: int = 50, on_event=None):
-        """Generate text with Aperture. Returns dict with content, tool_calls, thinking, tokens."""
+        """Generate text with Aperture. Returns dict with content, tokens."""
         self.load_aperture()
 
+        # Update RLM engine settings
+        self._aperture_pipeline.rlm_engine.max_depth = max_depth
+        if on_event:
+            self._aperture_pipeline._emit = on_event
+            self._aperture_pipeline.rlm_engine._emit = on_event
+
         start = time.time()
-        result = self._aperture_pipeline.run(
-            query,
-            max_depth=max_depth,
-            num_steps=num_steps,
-            on_event=on_event,
-        )
+        response = self._aperture_pipeline.run_turn(query)
         elapsed = time.time() - start
 
-        # Count tokens in output
-        tokens = len(self._tokenizer.encode(result.get("output", "")))
+        tokens = len(self._tokenizer.encode(response))
 
         return {
-            "content": result.get("output", ""),
-            "thinking": result.get("thinking", ""),
-            "tool_calls": result.get("tool_calls", []),
+            "content": response,
             "tokens": tokens,
             "duration_ms": int(elapsed * 1000),
         }

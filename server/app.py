@@ -51,10 +51,9 @@ async def generate(req: GenerateRequest):
             if req.model == "aperture":
                 events: list[dict] = []
 
-                def on_event(event_type: str, data: dict):
+                def on_event(event_type: str, data: dict) -> None:
                     events.append({"type": event_type, **data})
 
-                # Run in thread to avoid blocking
                 result = await asyncio.to_thread(
                     manager.generate_aperture,
                     query=req.prompt,
@@ -64,19 +63,9 @@ async def generate(req: GenerateRequest):
                     on_event=on_event,
                 )
 
-                # Emit collected events
                 for ev in events:
                     yield sse_event("event", ev)
 
-                # Emit thinking if present
-                if result.get("thinking"):
-                    yield sse_event("thinking", {"content": result["thinking"]})
-
-                # Emit tool calls
-                for tc in result.get("tool_calls", []):
-                    yield sse_event("tool_call", tc)
-
-                # Final content
                 yield sse_event("content", {
                     "text": result["content"],
                     "tokens": result["tokens"],
