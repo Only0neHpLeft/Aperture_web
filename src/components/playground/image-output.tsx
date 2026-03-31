@@ -20,34 +20,34 @@ export function ImageOutput({ urls }: ImageOutputProps) {
 
   return (
     <>
-      <div className="flex flex-wrap gap-2">
+      <div className="my-2 flex flex-wrap gap-3">
         {urls.map((url) => (
           <div
             key={url}
-            className="group relative size-12 shrink-0 overflow-hidden rounded-md border border-foreground/10 bg-foreground/5"
+            className="group relative overflow-hidden rounded-xl border border-foreground/[0.08] bg-foreground/[0.03]"
           >
             <img
               src={url}
-              alt=""
-              className="size-full object-cover"
+              alt="Generated"
+              className="h-64 w-64 object-cover"
               loading="lazy"
             />
-            <div className="absolute inset-0 flex items-center justify-center gap-1 bg-black/50 opacity-0 transition-opacity group-hover:opacity-100">
+            <div className="absolute inset-0 flex items-center justify-center gap-2 bg-background/50 opacity-0 transition-opacity group-hover:opacity-100">
               <button
                 type="button"
                 onClick={() => setFullscreenUrl(url)}
-                className="rounded p-0.5 text-white/80 hover:text-white"
+                className="rounded-lg bg-foreground/10 p-2 backdrop-blur-sm transition-colors hover:bg-foreground/20"
                 aria-label="Expand image"
               >
-                <Maximize2 className="size-3" />
+                <Maximize2 className="h-4 w-4 text-foreground/70" />
               </button>
               <button
                 type="button"
                 onClick={() => downloadImage(url)}
-                className="rounded p-0.5 text-white/80 hover:text-white"
+                className="rounded-lg bg-foreground/10 p-2 backdrop-blur-sm transition-colors hover:bg-foreground/20"
                 aria-label="Download image"
               >
-                <Download className="size-3" />
+                <Download className="h-4 w-4 text-foreground/70" />
               </button>
             </div>
           </div>

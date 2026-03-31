@@ -99,18 +99,24 @@ class ModelManager:
 
         from meridian.config import ModelConfig
         from meridian.core.model import DiffusionTransformerLM
-        from meridian.core.flow_matching import generate, get_scheduler
         from meridian.core.tokenizer_setup import load_tokenizer
-        from meridian.training.utils import load_checkpoint
 
         tokenizer = load_tokenizer()
 
         ckpt = torch.load(str(MERIDIAN_CHECKPOINT), map_location="cpu", weights_only=False)
         state = ckpt.get("model_state_dict", ckpt)
-        ckpt_vocab = state["embedding.embed.weight"].shape[0]
 
+        # Build config from checkpoint's stored yaml
+        raw = ckpt.get("raw_yaml", {})
         config = ModelConfig()
-        config.total_vocab_size = ckpt_vocab
+        if isinstance(raw, dict) and "model" in raw:
+            m = raw["model"]
+            config.d_model = m.get("d_model", config.d_model)
+            config.n_heads = m.get("n_heads", config.n_heads)
+            config.d_ff = m.get("d_ff", config.d_ff)
+            config.max_seq_len = m.get("max_seq_len", config.max_seq_len)
+            config.embed_dim_small = m.get("embed_dim_small", config.embed_dim_small)
+        config.total_vocab_size = state["embedding.embed.weight"].shape[0]
 
         model = DiffusionTransformerLM(config)
         model.load_state_dict(state, strict=False)
