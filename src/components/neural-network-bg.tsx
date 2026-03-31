@@ -37,6 +37,19 @@ export function NeuralNetworkBg() {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
 
+    function getCanvasColor(): string {
+      const style = getComputedStyle(document.documentElement);
+      const r = style.getPropertyValue("--canvas-r").trim() || "255";
+      const g = style.getPropertyValue("--canvas-g").trim() || "255";
+      const b = style.getPropertyValue("--canvas-b").trim() || "255";
+      return `${r}, ${g}, ${b}`;
+    }
+
+    let c = getCanvasColor();
+
+    const observer = new MutationObserver(() => { c = getCanvasColor(); });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
     let animationId: number;
     let nodes: Node[] = [];
     let edges: Edge[] = [];
@@ -133,7 +146,7 @@ export function NeuralNetworkBg() {
         h * 0.4,
         w * 0.6,
       );
-      grad.addColorStop(0, "rgba(255, 255, 255, 0.012)");
+      grad.addColorStop(0, `rgba(${c}, 0.012)`);
       grad.addColorStop(1, "transparent");
       ctx!.fillStyle = grad;
       ctx!.fillRect(0, 0, w, h);
@@ -153,7 +166,7 @@ export function NeuralNetworkBg() {
         ctx!.beginPath();
         ctx!.moveTo(from.x, from.y);
         ctx!.lineTo(to.x, to.y);
-        ctx!.strokeStyle = `rgba(255, 255, 255, ${edge.weight * 0.04})`;
+        ctx!.strokeStyle = `rgba(${c}, ${edge.weight * 0.04})`;
         ctx!.lineWidth = 0.5;
         ctx!.stroke();
       }
@@ -186,7 +199,7 @@ export function NeuralNetworkBg() {
 
         // Outer glow
         const glow = ctx!.createRadialGradient(x, y, 0, x, y, 8);
-        glow.addColorStop(0, `rgba(255, 255, 255, ${alpha * 0.3})`);
+        glow.addColorStop(0, `rgba(${c}, ${alpha * 0.3})`);
         glow.addColorStop(1, "transparent");
         ctx!.fillStyle = glow;
         ctx!.fillRect(x - 8, y - 8, 16, 16);
@@ -194,7 +207,7 @@ export function NeuralNetworkBg() {
         // Core
         ctx!.beginPath();
         ctx!.arc(x, y, 1.5, 0, Math.PI * 2);
-        ctx!.fillStyle = `rgba(255, 255, 255, ${alpha * 0.8})`;
+        ctx!.fillStyle = `rgba(${c}, ${alpha * 0.8})`;
         ctx!.fill();
 
         // Trail line from signal to origin
@@ -204,7 +217,7 @@ export function NeuralNetworkBg() {
         ctx!.beginPath();
         ctx!.moveTo(trailX, trailY);
         ctx!.lineTo(x, y);
-        ctx!.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.2})`;
+        ctx!.strokeStyle = `rgba(${c}, ${alpha * 0.2})`;
         ctx!.lineWidth = 1;
         ctx!.stroke();
 
@@ -225,7 +238,7 @@ export function NeuralNetworkBg() {
         );
         glow.addColorStop(
           0,
-          `rgba(255, 255, 255, ${0.06 + 0.03 * Math.sin(time * 0.8 + node.phase)})`,
+          `rgba(${c}, ${0.06 + 0.03 * Math.sin(time * 0.8 + node.phase)})`,
         );
         glow.addColorStop(1, "transparent");
         ctx!.fillStyle = glow;
@@ -239,7 +252,7 @@ export function NeuralNetworkBg() {
         // Core
         ctx!.beginPath();
         ctx!.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-        ctx!.fillStyle = `rgba(255, 255, 255, ${0.12 + 0.06 * Math.sin(time * 0.6 + node.phase)})`;
+        ctx!.fillStyle = `rgba(${c}, ${0.12 + 0.06 * Math.sin(time * 0.6 + node.phase)})`;
         ctx!.fill();
       }
 
@@ -256,6 +269,7 @@ export function NeuralNetworkBg() {
 
     return () => {
       cancelAnimationFrame(animationId);
+      observer.disconnect();
       window.removeEventListener("resize", onResize);
     };
   }, []);

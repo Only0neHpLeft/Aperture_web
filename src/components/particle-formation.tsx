@@ -36,6 +36,17 @@ const DANTIANS: readonly [number, number, number, number, number][] = [
   [49.6, 68, 5.5, 0.34, 0.8],   // Lower — navel (brightest)
 ];
 
+// Theme-aware canvas color — updated by MutationObserver
+let canvasRGB = "255, 255, 255";
+
+function readCanvasRGB(): string {
+  const style = getComputedStyle(document.documentElement);
+  const r = style.getPropertyValue("--canvas-r").trim() || "255";
+  const g = style.getPropertyValue("--canvas-g").trim() || "255";
+  const b = style.getPropertyValue("--canvas-b").trim() || "255";
+  return `${r}, ${g}, ${b}`;
+}
+
 interface Particle {
   x: number; y: number;
   prevX: number; prevY: number;
@@ -62,11 +73,11 @@ function drawFigure(
 
   // ── Silhouette fill + stroke ──
   const bg = ctx.createRadialGradient(SVG_W / 2, SVG_H * 0.42, 0, SVG_W / 2, SVG_H * 0.42, SVG_H * 0.45);
-  bg.addColorStop(0, "rgba(255,255,255,0.08)");
-  bg.addColorStop(1, "rgba(255,255,255,0.015)");
+  bg.addColorStop(0, `rgba(${canvasRGB},0.08)`);
+  bg.addColorStop(1, `rgba(${canvasRGB},0.015)`);
   ctx.fillStyle = bg;
   ctx.fill(BODY_PATH, "evenodd");
-  ctx.strokeStyle = "rgba(255,255,255,0.14)";
+  ctx.strokeStyle = `rgba(${canvasRGB},0.14)`;
   ctx.lineWidth = inv;
   ctx.stroke(BODY_PATH);
 
@@ -78,18 +89,18 @@ function drawFigure(
   ctx.beginPath();
   ctx.moveTo(49.6, 12);
   ctx.bezierCurveTo(49.6, 35, 49.8, 55, 49.6, 90);
-  ctx.strokeStyle = "rgba(255,255,255,0.14)";
+  ctx.strokeStyle = `rgba(${canvasRGB},0.14)`;
   ctx.lineWidth = 1.5 * inv;
   ctx.stroke();
 
   // Front + back channels
-  ctx.strokeStyle = "rgba(255,255,255,0.06)";
+  ctx.strokeStyle = `rgba(${canvasRGB},0.06)`;
   ctx.lineWidth = 0.8 * inv;
   ctx.beginPath(); ctx.moveTo(51, 16); ctx.bezierCurveTo(53, 40, 52, 58, 51, 72); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(48, 16); ctx.bezierCurveTo(46, 40, 47, 58, 48, 72); ctx.stroke();
 
   // Arm meridians
-  ctx.strokeStyle = "rgba(255,255,255,0.05)";
+  ctx.strokeStyle = `rgba(${canvasRGB},0.05)`;
   ctx.beginPath(); ctx.moveTo(60, 28); ctx.bezierCurveTo(68, 42, 72, 58, 70, 82); ctx.stroke();
   ctx.beginPath(); ctx.moveTo(39, 28); ctx.bezierCurveTo(31, 42, 27, 58, 29, 82); ctx.stroke();
 
@@ -100,7 +111,7 @@ function drawFigure(
   // Belt vessel (Dai Mai)
   ctx.beginPath();
   ctx.moveTo(35, 55); ctx.bezierCurveTo(42, 53, 57, 53, 64, 55);
-  ctx.strokeStyle = "rgba(255,255,255,0.04)";
+  ctx.strokeStyle = `rgba(${canvasRGB},0.04)`;
   ctx.stroke();
 
   ctx.setLineDash([]);
@@ -111,7 +122,7 @@ function drawFigure(
     const intensity = base + 0.14 * pulse;
 
     // Concentric rings
-    ctx.strokeStyle = `rgba(255,255,255,${(0.04 + 0.02 * pulse).toFixed(3)})`;
+    ctx.strokeStyle = `rgba(${canvasRGB},${(0.04 + 0.02 * pulse).toFixed(3)})`;
     ctx.lineWidth = 0.5 * inv;
     for (let r = 1; r <= 3; r++) {
       ctx.beginPath();
@@ -121,9 +132,9 @@ function drawFigure(
 
     // Glow
     const g = ctx.createRadialGradient(dx, dy, 0, dx, dy, dr * 3);
-    g.addColorStop(0, `rgba(255,255,255,${intensity.toFixed(3)})`);
-    g.addColorStop(0.35, `rgba(255,255,255,${(intensity * 0.3).toFixed(3)})`);
-    g.addColorStop(1, "rgba(255,255,255,0)");
+    g.addColorStop(0, `rgba(${canvasRGB},${intensity.toFixed(3)})`);
+    g.addColorStop(0.35, `rgba(${canvasRGB},${(intensity * 0.3).toFixed(3)})`);
+    g.addColorStop(1, `rgba(${canvasRGB},0)`);
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(dx, dy, dr * 3, 0, Math.PI * 2);
@@ -131,7 +142,7 @@ function drawFigure(
   }
 
   // ── Minor energy points ──
-  ctx.fillStyle = "rgba(255,255,255,0.10)";
+  ctx.fillStyle = `rgba(${canvasRGB},0.10)`;
   for (const [px, py] of [[49.6, 6], [65, 30], [34, 30], [70, 82], [29, 82], [80, 105], [19, 105]]) {
     ctx.beginPath();
     ctx.arc(px, py, 1.5 * inv, 0, Math.PI * 2);
@@ -139,7 +150,7 @@ function drawFigure(
   }
 
   // Cross-connections at dantian levels
-  ctx.strokeStyle = "rgba(255,255,255,0.03)";
+  ctx.strokeStyle = `rgba(${canvasRGB},0.03)`;
   ctx.lineWidth = 0.5 * inv;
   for (const [, dy] of DANTIANS) {
     const hw = dy < 30 ? 5 : dy < 55 ? 10 : 8;
@@ -307,15 +318,15 @@ function render(
 
     if (phase === 1 || phase === 3) {
       ctx.beginPath(); ctx.moveTo(p.prevX, p.prevY); ctx.lineTo(p.x, p.y);
-      ctx.strokeStyle = `rgba(255,255,255,${(a * 0.1).toFixed(4)})`; ctx.lineWidth = 0.5; ctx.stroke();
+      ctx.strokeStyle = `rgba(${canvasRGB},${(a * 0.1).toFixed(4)})`; ctx.lineWidth = 0.5; ctx.stroke();
     }
 
     ctx.beginPath(); ctx.arc(p.x, p.y, sz, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`; ctx.fill();
+    ctx.fillStyle = `rgba(${canvasRGB},${a.toFixed(3)})`; ctx.fill();
 
     if (phase === 2 && (p.role === 2 || (p.role === 1 && a > 0.5))) {
       ctx.beginPath(); ctx.arc(p.x, p.y, sz * 4, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255,255,255,${(a * 0.04).toFixed(4)})`; ctx.fill();
+      ctx.fillStyle = `rgba(${canvasRGB},${(a * 0.04).toFixed(4)})`; ctx.fill();
     }
   }
 }
@@ -337,6 +348,10 @@ export function ParticleFormation() {
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) return;
+
+    canvasRGB = readCanvasRGB();
+    const observer = new MutationObserver(() => { canvasRGB = readCanvasRGB(); });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
     const s = st.current;
     s.dpr = window.devicePixelRatio || 1;
@@ -384,7 +399,7 @@ export function ParticleFormation() {
     }
 
     s.frame = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(s.frame); window.removeEventListener("resize", resize); };
+    return () => { cancelAnimationFrame(s.frame); observer.disconnect(); window.removeEventListener("resize", resize); };
   }, []);
 
   return <canvas ref={canvasRef} className="h-[320px] w-full" />;
