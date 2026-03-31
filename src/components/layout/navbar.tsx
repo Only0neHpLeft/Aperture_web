@@ -132,13 +132,13 @@ export function Navbar() {
               </button>
             </div>
           ) : (
-            <button
-              onClick={() => auth.signinRedirect()}
+            <Link
+              to="/signin"
               className="ml-1 flex items-center gap-1.5 rounded-full bg-foreground px-3.5 py-1.5 text-sm font-medium text-background transition-all hover:bg-foreground/90 hover:shadow-lg hover:shadow-foreground/10"
             >
               Sign In
               <LogIn className="h-3.5 w-3.5" />
-            </button>
+            </Link>
           )}
         </nav>
 
@@ -207,13 +207,14 @@ export function Navbar() {
                   Sign Out
                 </button>
               ) : (
-                <button
-                  onClick={() => { setMobileOpen(false); auth.signinRedirect(); }}
+                <Link
+                  to="/signin"
+                  onClick={() => setMobileOpen(false)}
                   className="flex items-center gap-2 text-lg text-foreground/60"
                 >
                   <LogIn className="h-5 w-5" />
                   Sign In
-                </button>
+                </Link>
               )}
               <div className="flex items-center gap-4">
                 <button
