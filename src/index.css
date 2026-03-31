@@ -79,6 +79,10 @@ body {
 }
 
 :root {
+  --glow-color: rgba(0, 0, 0, 0.04);
+  --canvas-r: 0;
+  --canvas-g: 0;
+  --canvas-b: 0;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -114,12 +118,16 @@ body {
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
+  --glow-color: rgba(255, 255, 255, 0.04);
+  --canvas-r: 255;
+  --canvas-g: 255;
+  --canvas-b: 255;
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.08 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0.08 0 0);
+  --popover-foreground: oklch(1 0 0);
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
   --secondary: oklch(0.269 0 0);
@@ -167,8 +175,8 @@ body {
   transform: translateX(-50%);
   z-index: 100;
   padding: 0.5rem 1rem;
-  background: white;
-  color: black;
+  background: var(--foreground);
+  color: var(--background);
   border-radius: 0 0 0.5rem 0.5rem;
   font-size: 0.875rem;
   font-weight: 500;
