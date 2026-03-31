@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "dev:server": "python3 -m uvicorn server.app:app --host 127.0.0.1 --port 8420 --reload",
+    "dev:all": "bun run dev:server & bun run dev",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview"

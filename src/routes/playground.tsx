@@ -5,7 +5,7 @@ import { LogIn } from "lucide-react";
 import { PlaygroundContext, INITIAL_STATE } from "@/lib/playground-store";
 import type { PlaygroundState, PlaygroundContextValue } from "@/lib/playground-store";
 import type { Message, ToolCall, ModelId, Conversation } from "@/lib/playground-types";
-import { generateMockResponse } from "@/lib/mock-engine";
+import { generate } from "@/lib/inference-client";
 import { Sidebar } from "@/components/playground/sidebar";
 import { ChatMessages } from "@/components/playground/chat-messages";
 import { ChatInput } from "@/components/playground/chat-input";
@@ -198,13 +198,13 @@ function PlaygroundProvider() {
 
       const finalConvoId = convoId;
 
-      await generateMockResponse(
-        text,
-        state.settings.model,
+      await generate(
         {
+          model: state.settings.model,
+          prompt: text,
+          numSteps: state.settings.diffusionSteps,
           reasoningDepth: state.settings.reasoningDepth,
           toolsEnabled: state.settings.toolsEnabled,
-          diffusionSteps: state.settings.diffusionSteps,
         },
         {
           onGenerationProgress: (step, total) => {
