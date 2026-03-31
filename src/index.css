@@ -122,7 +122,7 @@ body {
 .dark {
   --glow-color: rgba(255, 255, 255, 0.04);
   --playground-glow: rgba(255, 255, 255, 0.06);
-  --playground-dot: rgba(255, 255, 255, 0.04);
+  --playground-dot: rgba(255, 255, 255, 0.1);
   --canvas-r: 255;
   --canvas-g: 255;
   --canvas-b: 255;
