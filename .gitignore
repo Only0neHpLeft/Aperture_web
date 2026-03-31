@@ -6,6 +6,9 @@
 *.db
 *.db-journal
 
+# Brainstorm sessions
+.superpowers/
+
 # Logs
 logs
 *.log
