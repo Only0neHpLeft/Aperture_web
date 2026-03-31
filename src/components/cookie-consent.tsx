@@ -29,10 +29,10 @@ export function CookieConsent() {
       {visible && (
         <motion.div
           className="fixed right-4 bottom-4 z-50 w-80 rounded-2xl border border-foreground/[0.08] bg-background/80 p-5 shadow-2xl backdrop-blur-xl"
-          initial={{ opacity: 0, y: 20, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 20, scale: 0.95 }}
-          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          initial={{ opacity: 0, x: 100, filter: "blur(4px)" }}
+          animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
+          exit={{ opacity: 0, x: 60, filter: "blur(4px)" }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
           <p className="mb-1 text-sm font-semibold text-foreground">
             Cookies
