@@ -31,9 +31,9 @@ const BODY_PATH = new Path2D(
 
 // Dantian positions in SVG coordinate space: [x, y, radius, baseAlpha, pulseHz]
 const DANTIANS: readonly [number, number, number, number, number][] = [
-  [49.6, 32, 3.5, 0.22, 1.2],   // Upper — third eye
-  [49.6, 54, 4.5, 0.28, 1.0],   // Middle — heart
-  [49.6, 74, 5.5, 0.34, 0.8],   // Lower — navel (brightest)
+  [49.6, 40, 3.5, 0.22, 1.2],   // Upper — third eye
+  [49.6, 62, 4.5, 0.28, 1.0],   // Middle — heart
+  [49.6, 82, 5.5, 0.34, 0.8],   // Lower — navel (brightest)
 ];
 
 // Theme-aware canvas color — updated by MutationObserver
@@ -87,8 +87,8 @@ function drawFigure(
 
   // Central (Zhong Mai)
   ctx.beginPath();
-  ctx.moveTo(49.6, 12);
-  ctx.bezierCurveTo(49.6, 35, 49.8, 55, 49.6, 90);
+  ctx.moveTo(49.6, 20);
+  ctx.bezierCurveTo(49.6, 43, 49.8, 63, 49.6, 98);
   ctx.strokeStyle = `rgba(${canvasRGB},0.14)`;
   ctx.lineWidth = 1.5 * inv;
   ctx.stroke();
@@ -96,8 +96,8 @@ function drawFigure(
   // Front + back channels
   ctx.strokeStyle = `rgba(${canvasRGB},0.06)`;
   ctx.lineWidth = 0.8 * inv;
-  ctx.beginPath(); ctx.moveTo(51, 16); ctx.bezierCurveTo(53, 40, 52, 58, 51, 72); ctx.stroke();
-  ctx.beginPath(); ctx.moveTo(48, 16); ctx.bezierCurveTo(46, 40, 47, 58, 48, 72); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(51, 24); ctx.bezierCurveTo(53, 48, 52, 66, 51, 80); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(48, 24); ctx.bezierCurveTo(46, 48, 47, 66, 48, 80); ctx.stroke();
 
   // Arm meridians
   ctx.strokeStyle = `rgba(${canvasRGB},0.05)`;
@@ -187,7 +187,7 @@ function buildTargets(
   // Central meridian particles (energy wave)
   for (let i = 0; i < 55; i++) {
     const t = i / 54;
-    const sy = 90 - t * 78; // base→crown
+    const sy = 98 - t * 78; // base→crown
     const [bx, by] = toCanvas(49.6 + Math.sin(t * Math.PI) * 0.3, sy);
     out.push({ tx: bx, ty: by, sz: 1 + Math.random() * 0.3, role: 1, flowT: t, glow: 0 });
   }
