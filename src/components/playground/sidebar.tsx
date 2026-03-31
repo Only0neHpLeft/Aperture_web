@@ -168,7 +168,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search..."
-              className="w-full rounded-lg border border-foreground/[0.04] bg-foreground/[0.02] py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:text-foreground/15 focus:border-foreground/[0.08] focus:outline-none"
+              className="w-full rounded-lg border border-foreground/[0.04] bg-foreground/[0.02] py-1.5 pl-8 pr-3 text-xs text-foreground placeholder:text-foreground/25 focus:border-foreground/[0.08] focus:outline-none"
             />
           </div>
         </div>
@@ -188,7 +188,7 @@ function SidebarContent({ onClose }: { onClose?: () => void }) {
             </button>
           </div>
         ) : totalFiltered === 0 ? (
-          <p className="px-3 py-4 text-center text-xs text-foreground/15">No matches</p>
+          <p className="px-3 py-4 text-center text-xs text-foreground/25">No matches</p>
         ) : (
           <>
             <ConversationGroup label="Today" items={filtered.today} activeConversationId={activeConversationId} onSelect={handleSelect} onDelete={deleteConversation} />

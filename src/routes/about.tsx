@@ -133,7 +133,7 @@ function About() {
                           ? "border border-foreground/10 bg-foreground/[0.05] text-foreground/50"
                           : m.status === "Research"
                             ? "border border-foreground/[0.06] bg-foreground/[0.02] text-foreground/30"
-                            : "text-foreground/15"
+                            : "text-foreground/25"
                       }`}
                     >
                       {m.name} {m.version}

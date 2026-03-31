@@ -442,16 +442,16 @@ function Landing() {
                         {isPlanned && <span className="h-2 w-2 rounded-full bg-foreground/15" />}
                       </motion.div>
 
-                      <h4 className={`text-sm font-semibold ${isPlanned ? "text-foreground/25" : "text-foreground"}`}>
+                      <h3 className={`text-sm font-semibold ${isPlanned ? "text-foreground/25" : "text-foreground"}`}>
                         {m.name}
-                        <span className={`ml-1 font-mono text-xs ${isPlanned ? "text-foreground/15" : "text-foreground/25"}`}>
+                        <span className={`ml-1 font-mono text-xs ${isPlanned ? "text-foreground/25" : "text-foreground/25"}`}>
                           {m.version}
                         </span>
-                      </h4>
-                      <p className={`mt-0.5 font-mono text-xs ${isPlanned ? "text-foreground/15" : "text-foreground/30"}`}>
+                      </h3>
+                      <p className={`mt-0.5 font-mono text-xs ${isPlanned ? "text-foreground/25" : "text-foreground/30"}`}>
                         {m.scale}
                       </p>
-                      <p className={`mt-2 text-[11px] leading-relaxed ${isPlanned ? "text-foreground/15" : "text-foreground/25"}`}>
+                      <p className={`mt-2 text-[11px] leading-relaxed ${isPlanned ? "text-foreground/25" : "text-foreground/25"}`}>
                         {m.purpose}
                       </p>
                       <span className={`mt-2 rounded-full px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
@@ -459,7 +459,7 @@ function Landing() {
                           ? "border border-foreground/10 bg-foreground/[0.05] text-foreground/40"
                           : isActive
                             ? "border border-foreground/[0.08] bg-foreground/[0.03] text-foreground/30"
-                            : "text-foreground/15"
+                            : "text-foreground/25"
                       }`}>
                         {m.status}
                       </span>

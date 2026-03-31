@@ -115,11 +115,11 @@ function Changelog() {
                     >
                       <h2 className={`text-xl font-semibold ${isPlanned ? "text-foreground/25" : "text-foreground"}`}>
                         {track.name}
-                        <span className={`ml-2 font-mono text-sm ${isPlanned ? "text-foreground/15" : "text-foreground/30"}`}>
+                        <span className={`ml-2 font-mono text-sm ${isPlanned ? "text-foreground/25" : "text-foreground/30"}`}>
                           {track.version}
                         </span>
                       </h2>
-                      <span className={`font-mono text-xs ${isPlanned ? "text-foreground/10" : "text-foreground/20"}`}>
+                      <span className={`font-mono text-xs ${isPlanned ? "text-foreground/25" : "text-foreground/25"}`}>
                         {track.scale}
                       </span>
                       <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider ${
@@ -127,7 +127,7 @@ function Changelog() {
                           ? "border border-foreground/10 bg-foreground/[0.05] text-foreground/40"
                           : isActive
                             ? "border border-foreground/[0.08] bg-foreground/[0.03] text-foreground/30"
-                            : "text-foreground/15"
+                            : "text-foreground/25"
                       }`}>
                         {track.status}
                       </span>
@@ -142,7 +142,7 @@ function Changelog() {
                       )}
                     </button>
 
-                    <p className={`mb-5 text-xs ${isPlanned ? "text-foreground/15" : "text-foreground/25"}`}>
+                    <p className={`mb-5 text-xs ${isPlanned ? "text-foreground/25" : "text-foreground/25"}`}>
                       {track.purpose}
                     </p>
 
@@ -188,7 +188,7 @@ function Changelog() {
                           }`} />
 
                           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-                            <code className={`text-xs ${isPlanned ? "text-foreground/15" : "text-foreground/30"}`}>
+                            <code className={`text-xs ${isPlanned ? "text-foreground/25" : "text-foreground/30"}`}>
                               {entry.hash}
                             </code>
                             <span className={`font-mono text-sm font-semibold ${
@@ -196,7 +196,7 @@ function Changelog() {
                             }`}>
                               {entry.eval}
                             </span>
-                            <span className={`text-sm ${isPlanned ? "text-foreground/15" : "text-foreground/30"}`}>
+                            <span className={`text-sm ${isPlanned ? "text-foreground/25" : "text-foreground/30"}`}>
                               {entry.note}
                             </span>
                           </div>

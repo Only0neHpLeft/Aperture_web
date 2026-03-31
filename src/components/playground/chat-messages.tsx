@@ -44,7 +44,7 @@ function EmptyState() {
         <p className="text-sm font-medium text-foreground/20">
           Start a conversation
         </p>
-        <p className="text-xs text-foreground/15">
+        <p className="text-xs text-foreground/25">
           Choose a model and ask anything.
         </p>
       </div>
@@ -118,7 +118,7 @@ function ModelMessage({ message, durationMs }: ModelMessageProps) {
       </div>
 
       {durationMs != null && durationMs > 0 && (
-        <p className="mt-1.5 font-mono text-[10px] text-foreground/15">
+        <p className="mt-1.5 font-mono text-[10px] text-foreground/25">
           {formatDuration(durationMs)}
         </p>
       )}

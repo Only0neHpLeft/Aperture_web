@@ -167,6 +167,12 @@ body {
   }
 }
 
+@font-face {
+  font-family: 'Geist Variable';
+  font-display: swap;
+  src: local('Geist Variable');
+}
+
 /* Skip navigation */
 .skip-nav {
   position: absolute;
