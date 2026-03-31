@@ -30,7 +30,7 @@ const BenchmarksRoute = BenchmarksRouteImport.update({
   id: '/benchmarks',
   path: '/benchmarks',
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any).lazy(() => import('./routes/benchmarks.lazy').then((d) => d.Route))
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
