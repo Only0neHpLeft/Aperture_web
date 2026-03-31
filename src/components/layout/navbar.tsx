@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link, useRouter } from "@tanstack/react-router";
 import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "motion/react";
-import { ArrowRight, Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon, LogIn, LogOut, User } from "lucide-react";
 import { useTheme } from "@/lib/theme";
+import { useAuth } from "react-oidc-context";
 
 function GithubIcon({ className }: { className?: string }) {
   return (
@@ -27,6 +28,7 @@ export function Navbar() {
   const { scrollY } = useScroll();
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
+  const auth = useAuth();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 50);
@@ -115,13 +117,29 @@ export function Navbar() {
 
           <div className="mx-1 h-4 w-px bg-foreground/10" />
 
-          <Link
-            to="/benchmarks"
-            className="ml-1 flex items-center gap-1.5 rounded-full bg-foreground px-3.5 py-1.5 text-sm font-medium text-background transition-all hover:bg-foreground/90 hover:shadow-lg hover:shadow-foreground/10"
-          >
-            Explore
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
+          {auth.isAuthenticated ? (
+            <div className="flex items-center gap-1">
+              <span className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-foreground/50">
+                <User className="h-3.5 w-3.5" />
+                {auth.user?.profile.preferred_username ?? auth.user?.profile.name ?? "User"}
+              </span>
+              <button
+                onClick={() => auth.signoutRedirect()}
+                className="rounded-full p-1.5 text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground"
+                aria-label="Sign out"
+              >
+                <LogOut className="h-4 w-4" />
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={() => auth.signinRedirect()}
+              className="ml-1 flex items-center gap-1.5 rounded-full bg-foreground px-3.5 py-1.5 text-sm font-medium text-background transition-all hover:bg-foreground/90 hover:shadow-lg hover:shadow-foreground/10"
+            >
+              Sign In
+              <LogIn className="h-3.5 w-3.5" />
+            </button>
+          )}
         </nav>
 
         {/* Mobile nav trigger */}
@@ -179,23 +197,42 @@ export function Navbar() {
               ),
             )}
 
-            <div className="mt-4 flex items-center gap-4">
-              <button
-                onClick={toggleTheme}
-                className="flex items-center gap-2 text-lg text-foreground/40"
-              >
-                {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-                {theme === "dark" ? "Light mode" : "Dark mode"}
-              </button>
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-foreground/40 transition-colors hover:text-foreground"
-                aria-label="GitHub"
-              >
-                <GithubIcon className="h-5 w-5" />
-              </a>
+            <div className="mt-4 flex flex-col items-center gap-4">
+              {auth.isAuthenticated ? (
+                <button
+                  onClick={() => { setMobileOpen(false); auth.signoutRedirect(); }}
+                  className="flex items-center gap-2 text-lg text-foreground/60"
+                >
+                  <LogOut className="h-5 w-5" />
+                  Sign Out
+                </button>
+              ) : (
+                <button
+                  onClick={() => { setMobileOpen(false); auth.signinRedirect(); }}
+                  className="flex items-center gap-2 text-lg text-foreground/60"
+                >
+                  <LogIn className="h-5 w-5" />
+                  Sign In
+                </button>
+              )}
+              <div className="flex items-center gap-4">
+                <button
+                  onClick={toggleTheme}
+                  className="flex items-center gap-2 text-lg text-foreground/40"
+                >
+                  {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+                  {theme === "dark" ? "Light mode" : "Dark mode"}
+                </button>
+                <a
+                  href="https://github.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-foreground/40 transition-colors hover:text-foreground"
+                  aria-label="GitHub"
+                >
+                  <GithubIcon className="h-5 w-5" />
+                </a>
+              </div>
             </div>
           </motion.div>
         )}
