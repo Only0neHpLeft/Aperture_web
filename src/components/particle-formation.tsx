@@ -31,9 +31,9 @@ const BODY_PATH = new Path2D(
 
 // Dantian positions in SVG coordinate space: [x, y, radius, baseAlpha, pulseHz]
 const DANTIANS: readonly [number, number, number, number, number][] = [
-  [49.6, 24, 3.5, 0.22, 1.2],   // Upper — third eye
-  [49.6, 48, 4.5, 0.28, 1.0],   // Middle — heart
-  [49.6, 68, 5.5, 0.34, 0.8],   // Lower — navel (brightest)
+  [49.6, 32, 3.5, 0.22, 1.2],   // Upper — third eye
+  [49.6, 54, 4.5, 0.28, 1.0],   // Middle — heart
+  [49.6, 74, 5.5, 0.34, 0.8],   // Lower — navel (brightest)
 ];
 
 // Theme-aware canvas color — updated by MutationObserver
