@@ -282,7 +282,14 @@ function PlaygroundProvider() {
           mobileOpen={mobileOpen}
           onMobileToggle={() => setMobileOpen((v) => !v)}
         />
-        <div className="flex flex-1 flex-col">
+        <div className="relative flex flex-1 flex-col">
+          {/* Radial gradient background */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: "radial-gradient(ellipse 80% 60% at 50% 40%, var(--playground-glow) 0%, transparent 70%)",
+            }}
+          />
           <ChatMessages
             messages={activeConvo?.messages ?? []}
             generating={state.generating}

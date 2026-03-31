@@ -80,6 +80,7 @@ body {
 
 :root {
   --glow-color: rgba(0, 0, 0, 0.04);
+  --playground-glow: rgba(0, 0, 0, 0.02);
   --canvas-r: 0;
   --canvas-g: 0;
   --canvas-b: 0;
@@ -119,6 +120,7 @@ body {
 
 .dark {
   --glow-color: rgba(255, 255, 255, 0.04);
+  --playground-glow: rgba(255, 255, 255, 0.03);
   --canvas-r: 255;
   --canvas-g: 255;
   --canvas-b: 255;
