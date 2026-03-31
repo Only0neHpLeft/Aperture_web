@@ -67,7 +67,7 @@ export function Navbar() {
             link.href.startsWith("/") && !link.href.startsWith("/#") ? (
               <Link
                 key={link.label}
-                to={link.href as any}
+                to={link.href as "/benchmarks"}
                 className="rounded-full px-3 py-1.5 text-sm text-white/50 transition-colors hover:bg-white/10 hover:text-white"
               >
                 {link.label}
@@ -86,7 +86,7 @@ export function Navbar() {
           <div className="mx-1 h-4 w-px bg-white/10" />
 
           <Link
-            to={"/benchmarks" as any}
+            to="/benchmarks"
             className="ml-1 flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-black transition-all hover:bg-white/90 hover:shadow-lg hover:shadow-white/10"
           >
             Explore
@@ -132,7 +132,7 @@ export function Navbar() {
               link.href.startsWith("/") && !link.href.startsWith("/#") ? (
                 <Link
                   key={link.label}
-                  to={link.href as any}
+                  to={link.href as "/benchmarks"}
                   onClick={() => setMobileOpen(false)}
                   className="text-2xl font-medium text-white/60 transition-colors hover:text-white"
                 >
