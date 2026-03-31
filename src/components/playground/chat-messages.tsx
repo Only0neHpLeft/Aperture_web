@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import { motion } from "motion/react";
-import { Aperture, Cpu, Eye, Copy, Check } from "lucide-react";
+import { Aperture, Cpu, Eye, Copy, Check, Loader2 } from "lucide-react";
 import type { Message, ModelId } from "@/lib/playground-types";
 import { ThinkingBlock } from "./thinking-block";
 import { ToolCallGroup } from "./tool-call-block";
@@ -158,9 +158,20 @@ export function ChatMessages({
           return <ModelMessage key={message.id} message={message} durationMs={dur} />;
         })}
 
-        {generating && generationTotal > 0 && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-            <DfmProgress step={generationStep} total={generationTotal} />
+        {generating && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="flex items-center gap-2"
+          >
+            {generationTotal > 0 ? (
+              <DfmProgress step={generationStep} total={generationTotal} />
+            ) : (
+              <div className="flex items-center gap-2 py-2">
+                <Loader2 className="h-3.5 w-3.5 animate-spin text-foreground/25" />
+                <span className="text-xs text-foreground/25">Generating...</span>
+              </div>
+            )}
           </motion.div>
         )}
       </div>
