@@ -3,7 +3,7 @@ import { Link, useRouter } from "@tanstack/react-router";
 import { motion, AnimatePresence, useMotionValueEvent, useScroll } from "motion/react";
 import { Menu, X, Sun, Moon, LogIn, LogOut, User } from "lucide-react";
 import { useTheme } from "@/lib/theme";
-import { useAuth } from "react-oidc-context";
+import { authClient } from "@/lib/auth-client";
 
 function GithubIcon({ className }: { className?: string }) {
   return (
@@ -28,7 +28,7 @@ export function Navbar() {
   const { scrollY } = useScroll();
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
-  const auth = useAuth();
+  const { data: session } = authClient.useSession();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     setScrolled(latest > 50);
@@ -117,14 +117,14 @@ export function Navbar() {
 
           <div className="mx-1 h-4 w-px bg-foreground/10" />
 
-          {auth.isAuthenticated ? (
+          {session ? (
             <div className="flex items-center gap-1">
               <span className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-foreground/50">
                 <User className="h-3.5 w-3.5" />
-                {auth.user?.profile.preferred_username ?? auth.user?.profile.name ?? "User"}
+                {session.user.name ?? session.user.email ?? "User"}
               </span>
               <button
-                onClick={() => auth.signoutRedirect()}
+                onClick={() => authClient.signOut()}
                 className="rounded-full p-1.5 text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground"
                 aria-label="Sign out"
               >
@@ -198,9 +198,9 @@ export function Navbar() {
             )}
 
             <div className="mt-4 flex flex-col items-center gap-4">
-              {auth.isAuthenticated ? (
+              {session ? (
                 <button
-                  onClick={() => { setMobileOpen(false); auth.signoutRedirect(); }}
+                  onClick={() => { setMobileOpen(false); authClient.signOut(); }}
                   className="flex items-center gap-2 text-lg text-foreground/60"
                 >
                   <LogOut className="h-5 w-5" />
