@@ -17,6 +17,7 @@ export interface Message {
   readonly toolCalls?: readonly ToolCall[];
   readonly thinking?: string;
   readonly images?: readonly string[];
+  readonly tokens?: number;
   readonly timestamp: number;
 }
 

@@ -257,6 +257,9 @@ function PlaygroundProvider() {
           onContent: (content: string) => {
             updateMessage(finalConvoId, modelMsgId, { content });
           },
+          onTokens: (count: number) => {
+            updateMessage(finalConvoId, modelMsgId, { tokens: count });
+          },
           onImages: (urls: string[]) => {
             updateMessage(finalConvoId, modelMsgId, { images: urls });
           },

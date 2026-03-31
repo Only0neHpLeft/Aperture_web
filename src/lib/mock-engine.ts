@@ -13,6 +13,7 @@ interface MockCallbacks {
   readonly onToolCallStart: (toolCall: ToolCall) => void;
   readonly onToolCallDone: (toolCallId: string, output: string, duration: number) => void;
   readonly onThinking: (text: string) => void;
+  readonly onTokens: (count: number) => void;
   readonly onContent: (text: string) => void;
   readonly onImages: (urls: string[]) => void;
   readonly onDone: () => void;
@@ -87,6 +88,7 @@ async function simulateAperture(
 
   const response = MOCK_APERTURE_RESPONSES[Math.floor(Math.random() * MOCK_APERTURE_RESPONSES.length)];
   callbacks.onContent(response);
+  callbacks.onTokens(Math.floor(response.length / 4) + Math.floor(Math.random() * 50));
   callbacks.onDone();
 }
 
@@ -104,6 +106,7 @@ async function simulateMeridian(
 
   const response = MOCK_MERIDIAN_RESPONSES[Math.floor(Math.random() * MOCK_MERIDIAN_RESPONSES.length)];
   callbacks.onContent(response);
+  callbacks.onTokens(Math.floor(response.length / 4) + Math.floor(Math.random() * 30));
   callbacks.onDone();
 }
 
@@ -124,6 +127,7 @@ async function simulateDantian(
     `https://picsum.photos/seed/${uid()}/512/512`,
   ]);
   callbacks.onContent("Generated 2 images based on your prompt.");
+  callbacks.onTokens(0);
   callbacks.onDone();
 }
 

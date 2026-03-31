@@ -115,13 +115,16 @@ function ModelMessage({ message, durationMs }: { message: Message; durationMs?: 
         )}
       </div>
 
-      {/* Timestamp + copy */}
+      {/* Timestamp + tokens + copy */}
       <div className="mt-1.5 flex items-center gap-1">
         <Icon className="h-3 w-3 text-foreground/15" />
         <span className="font-mono text-[10px] text-foreground/20">
           {formatTime(message.timestamp)}
           {durationMs != null && durationMs > 0 && (
             <> &middot; {formatDuration(durationMs)}</>
+          )}
+          {message.tokens != null && message.tokens > 0 && (
+            <> &middot; {message.tokens} tokens</>
           )}
         </span>
         {message.content.length > 0 && <CopyButton text={message.content} />}
