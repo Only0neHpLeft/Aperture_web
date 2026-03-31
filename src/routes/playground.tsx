@@ -287,7 +287,7 @@ function PlaygroundProvider() {
           <div
             className="pointer-events-none absolute inset-0"
             style={{
-              background: "radial-gradient(ellipse 80% 60% at 50% 40%, var(--playground-glow) 0%, transparent 70%)",
+              background: "radial-gradient(ellipse 100% 80% at 50% 30%, var(--playground-glow) 0%, transparent 60%)",
             }}
           />
           <ChatMessages
