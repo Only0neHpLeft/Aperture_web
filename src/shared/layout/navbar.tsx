@@ -245,14 +245,14 @@ export function Navbar() {
 
       {/* Mobile menu overlay */}
       <div
-        className={`fixed inset-0 z-40 flex flex-col justify-center overflow-y-auto bg-background/95 backdrop-blur-xl px-8 md:hidden transition-[opacity,visibility] duration-300 ${
+        className={`fixed inset-0 z-40 flex flex-col overflow-y-auto bg-background/95 backdrop-blur-xl px-10 pt-32 pb-12 md:hidden transition-[opacity,visibility] duration-300 ${
           mobileOpen ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
       >
-        <div className="grid grid-cols-2 gap-x-8 gap-y-10">
+        <div className="grid grid-cols-2 gap-x-10 gap-y-14 flex-1">
           {navItems.map((item) => (
-            <div key={item.label} className="flex flex-col gap-2.5">
-              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-foreground/25 mb-1">
+            <div key={item.label} className="flex flex-col gap-4">
+              <span className="text-xs font-bold uppercase tracking-[0.15em] text-foreground/30 mb-1">
                 {item.label}
               </span>
               {item.children?.map((child) => {
@@ -261,7 +261,7 @@ export function Navbar() {
                   <button
                     key={child.label}
                     onClick={() => handleNavClick(child.href)}
-                    className="text-left text-sm font-medium text-foreground/60 transition-colors hover:text-foreground"
+                    className="text-left text-lg font-medium text-foreground/60 transition-colors hover:text-foreground"
                   >
                     {child.label}
                   </button>
@@ -270,7 +270,7 @@ export function Navbar() {
                     key={child.label}
                     to={child.href as "/playground"}
                     onClick={() => setMobileOpen(false)}
-                    className="text-sm font-medium text-foreground/60 transition-colors hover:text-foreground"
+                    className="text-lg font-medium text-foreground/60 transition-colors hover:text-foreground"
                   >
                     {child.label}
                   </Link>
@@ -280,12 +280,12 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="mt-10 flex justify-center">
+        <div className="mt-auto flex justify-center pt-8">
           <button
             onClick={toggleTheme}
-            className="flex items-center gap-2 text-sm text-foreground/40"
+            className="flex items-center gap-2.5 text-base text-foreground/40"
           >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             {theme === "dark" ? "Light mode" : "Dark mode"}
           </button>
         </div>
