@@ -10,8 +10,6 @@ from pydantic import BaseModel
 
 from server.config import CORS_ORIGINS
 from server.model_manager import manager
-from server.training_ws import router as training_ws_router
-
 app = FastAPI(title="Aperture Inference")
 
 app.add_middleware(
@@ -21,8 +19,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-app.include_router(training_ws_router)
 
 
 class GenerateRequest(BaseModel):

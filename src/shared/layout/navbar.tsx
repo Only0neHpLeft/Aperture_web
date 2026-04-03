@@ -5,7 +5,6 @@ import {
   X,
   Sun,
   Moon,
-  Activity,
   BarChart3,
   BookOpen,
   ChevronDown,
@@ -21,7 +20,6 @@ import {
   Brain,
 } from "lucide-react";
 import { useTheme } from "@/shared/lib/theme";
-import { useTrainingStore } from "@/features/live/use-training-store";
 
 // ── Nav structure ──────────────────────────────────────────────────
 
@@ -41,7 +39,6 @@ const navItems: NavItem[] = [
     label: "Products",
     children: [
       { label: "Playground", href: "/playground", desc: "Chat with Aperture models", icon: Gamepad2 },
-      { label: "Live", href: "/live", desc: "Real-time training dashboard", icon: Activity },
     ],
   },
   {
@@ -81,7 +78,6 @@ export function Navbar() {
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
-  const trainingActive = useTrainingStore((s) => s.metrics?.active ?? false);
 
   useEffect(() => {
     let ticking = false;
@@ -155,9 +151,6 @@ export function Navbar() {
               onMouseLeave={closeMenu}
             >
               <button className="flex items-center gap-1 rounded-full px-3 py-1.5 text-sm text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground">
-                {item.label === "Products" && trainingActive && (
-                  <span className="inline-block h-1.5 w-1.5 rounded-full bg-red-500 animate-[live-pulse_2s_ease-in-out_infinite]" />
-                )}
                 {item.label}
                 <ChevronDown className={`h-3 w-3 transition-transform ${openDropdown === item.label ? "rotate-180" : ""}`} />
               </button>
@@ -199,14 +192,9 @@ export function Navbar() {
                         >
                           <Icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground/30" />
                           <div>
-                            <div className="flex items-center gap-1.5">
-                              <p className="text-sm font-medium text-foreground/80">
-                                {child.label}
-                              </p>
-                              {child.label === "Live" && trainingActive && (
-                                <span className="inline-block h-1.5 w-1.5 rounded-full bg-red-500 animate-[live-pulse_2s_ease-in-out_infinite]" />
-                              )}
-                            </div>
+                            <p className="text-sm font-medium text-foreground/80">
+                              {child.label}
+                            </p>
                             <p className="text-xs text-foreground/30">
                               {child.desc}
                             </p>
@@ -257,48 +245,47 @@ export function Navbar() {
 
       {/* Mobile menu overlay */}
       <div
-        className={`fixed inset-0 z-40 flex flex-col items-center justify-center gap-6 overflow-y-auto bg-background/95 backdrop-blur-xl md:hidden transition-[opacity,visibility] duration-300 ${
+        className={`fixed inset-0 z-40 flex flex-col justify-center overflow-y-auto bg-background/95 backdrop-blur-xl px-8 md:hidden transition-[opacity,visibility] duration-300 ${
           mobileOpen ? "opacity-100 visible" : "opacity-0 invisible"
         }`}
       >
-        {navItems.map((item) => (
-          <div key={item.label} className="flex flex-col items-center gap-3">
-            <span className="text-xs font-bold uppercase tracking-[0.15em] text-foreground/25">
-              {item.label}
-            </span>
-            {item.children?.map((child) => {
-              const isAnchor = child.href.startsWith("/#");
-              return isAnchor ? (
-                <button
-                  key={child.label}
-                  onClick={() => handleNavClick(child.href)}
-                  className="text-xl font-medium text-foreground/60 transition-colors hover:text-foreground"
-                >
-                  {child.label}
-                </button>
-              ) : (
-                <Link
-                  key={child.label}
-                  to={child.href as "/playground"}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2 text-xl font-medium text-foreground/60 transition-colors hover:text-foreground"
-                >
-                  {child.label === "Live" && trainingActive && (
-                    <span className="inline-block h-2 w-2 rounded-full bg-red-500 animate-[live-pulse_2s_ease-in-out_infinite]" />
-                  )}
-                  {child.label}
-                </Link>
-              );
-            })}
-          </div>
-        ))}
+        <div className="grid grid-cols-2 gap-x-8 gap-y-10">
+          {navItems.map((item) => (
+            <div key={item.label} className="flex flex-col gap-2.5">
+              <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-foreground/25 mb-1">
+                {item.label}
+              </span>
+              {item.children?.map((child) => {
+                const isAnchor = child.href.startsWith("/#");
+                return isAnchor ? (
+                  <button
+                    key={child.label}
+                    onClick={() => handleNavClick(child.href)}
+                    className="text-left text-sm font-medium text-foreground/60 transition-colors hover:text-foreground"
+                  >
+                    {child.label}
+                  </button>
+                ) : (
+                  <Link
+                    key={child.label}
+                    to={child.href as "/playground"}
+                    onClick={() => setMobileOpen(false)}
+                    className="text-sm font-medium text-foreground/60 transition-colors hover:text-foreground"
+                  >
+                    {child.label}
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
+        </div>
 
-        <div className="mt-4">
+        <div className="mt-10 flex justify-center">
           <button
             onClick={toggleTheme}
-            className="flex items-center gap-2 text-lg text-foreground/40"
+            className="flex items-center gap-2 text-sm text-foreground/40"
           >
-            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             {theme === "dark" ? "Light mode" : "Dark mode"}
           </button>
         </div>

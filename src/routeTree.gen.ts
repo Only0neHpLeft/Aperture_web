@@ -11,7 +11,6 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TiersRouteImport } from './routes/tiers'
 import { Route as PlaygroundRouteImport } from './routes/playground'
-import { Route as LiveRouteImport } from './routes/live'
 import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as BenchmarksRouteImport } from './routes/benchmarks'
 import { Route as AboutRouteImport } from './routes/about'
@@ -28,11 +27,6 @@ const PlaygroundRoute = PlaygroundRouteImport.update({
   path: '/playground',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/playground.lazy').then((d) => d.Route))
-const LiveRoute = LiveRouteImport.update({
-  id: '/live',
-  path: '/live',
-  getParentRoute: () => rootRouteImport,
-} as any).lazy(() => import('./routes/live.lazy').then((d) => d.Route))
 const ChangelogRoute = ChangelogRouteImport.update({
   id: '/changelog',
   path: '/changelog',
@@ -65,7 +59,6 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/benchmarks': typeof BenchmarksRoute
   '/changelog': typeof ChangelogRoute
-  '/live': typeof LiveRoute
   '/playground': typeof PlaygroundRoute
   '/tiers': typeof TiersRoute
 }
@@ -75,7 +68,6 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/benchmarks': typeof BenchmarksRoute
   '/changelog': typeof ChangelogRoute
-  '/live': typeof LiveRoute
   '/playground': typeof PlaygroundRoute
   '/tiers': typeof TiersRoute
 }
@@ -86,7 +78,6 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/benchmarks': typeof BenchmarksRoute
   '/changelog': typeof ChangelogRoute
-  '/live': typeof LiveRoute
   '/playground': typeof PlaygroundRoute
   '/tiers': typeof TiersRoute
 }
@@ -98,7 +89,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/benchmarks'
     | '/changelog'
-    | '/live'
     | '/playground'
     | '/tiers'
   fileRoutesByTo: FileRoutesByTo
@@ -108,7 +98,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/benchmarks'
     | '/changelog'
-    | '/live'
     | '/playground'
     | '/tiers'
   id:
@@ -118,7 +107,6 @@ export interface FileRouteTypes {
     | '/about'
     | '/benchmarks'
     | '/changelog'
-    | '/live'
     | '/playground'
     | '/tiers'
   fileRoutesById: FileRoutesById
@@ -129,7 +117,6 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BenchmarksRoute: typeof BenchmarksRoute
   ChangelogRoute: typeof ChangelogRoute
-  LiveRoute: typeof LiveRoute
   PlaygroundRoute: typeof PlaygroundRoute
   TiersRoute: typeof TiersRoute
 }
@@ -148,13 +135,6 @@ declare module '@tanstack/react-router' {
       path: '/playground'
       fullPath: '/playground'
       preLoaderRoute: typeof PlaygroundRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/live': {
-      id: '/live'
-      path: '/live'
-      fullPath: '/live'
-      preLoaderRoute: typeof LiveRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/changelog': {
@@ -201,7 +181,6 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BenchmarksRoute: BenchmarksRoute,
   ChangelogRoute: ChangelogRoute,
-  LiveRoute: LiveRoute,
   PlaygroundRoute: PlaygroundRoute,
   TiersRoute: TiersRoute,
 }

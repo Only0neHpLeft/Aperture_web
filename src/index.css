@@ -234,12 +234,6 @@ body {
   border: 1px dashed rgba(255, 255, 255, 0.08);
 }
 
-/* Live dashboard — pulsing dot */
-@keyframes live-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
-}
-
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

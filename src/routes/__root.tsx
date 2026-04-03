@@ -17,8 +17,7 @@ export const Route = createRootRoute({
 function RootLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isPlayground = pathname.startsWith("/playground");
-  const isLive = pathname.startsWith("/live");
-  const hideChrome = isPlayground || isLive;
+  const hideChrome = isPlayground;
 
   return (
     <div className="relative min-h-screen bg-background text-foreground antialiased">
