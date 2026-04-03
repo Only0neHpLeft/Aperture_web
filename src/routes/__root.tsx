@@ -1,10 +1,13 @@
 import { createRootRoute, Outlet, useRouterState } from "@tanstack/react-router";
 import { Suspense, lazy } from "react";
-import { Navbar } from "@/components/layout/navbar";
-import { CookieConsent } from "@/components/cookie-consent";
+import { Navbar } from "@/shared/layout/navbar";
 
 const NeuralNetworkBg = lazy(() =>
-  import("@/components/neural-network-bg").then((m) => ({ default: m.NeuralNetworkBg }))
+  import("@/shared/components/neural-network-bg").then((m) => ({ default: m.NeuralNetworkBg }))
+);
+
+const CookieConsent = lazy(() =>
+  import("@/shared/components/cookie-consent").then((m) => ({ default: m.CookieConsent }))
 );
 
 export const Route = createRootRoute({
@@ -14,10 +17,12 @@ export const Route = createRootRoute({
 function RootLayout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isPlayground = pathname.startsWith("/playground");
+  const isLive = pathname.startsWith("/live");
+  const hideChrome = isPlayground || isLive;
 
   return (
     <div className="relative min-h-screen bg-background text-foreground antialiased">
-      {!isPlayground && (
+      {!hideChrome && (
         <>
           <a href="#main-content" className="skip-nav">
             Skip to content
@@ -25,16 +30,20 @@ function RootLayout() {
           <Suspense fallback={null}>
             <NeuralNetworkBg />
           </Suspense>
-          <Navbar />
         </>
       )}
+      {!isPlayground && <Navbar />}
       <main
-        id={isPlayground ? undefined : "main-content"}
-        className={isPlayground ? "" : "relative z-10"}
+        id={hideChrome ? undefined : "main-content"}
+        className={hideChrome ? "" : "relative z-10"}
       >
         <Outlet />
       </main>
-      {!isPlayground && <CookieConsent />}
+      {!hideChrome && (
+        <Suspense fallback={null}>
+          <CookieConsent />
+        </Suspense>
+      )}
     </div>
   );
 }
