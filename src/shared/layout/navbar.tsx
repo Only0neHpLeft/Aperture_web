@@ -221,7 +221,7 @@ export function Navbar() {
 
         {/* Mobile nav trigger */}
         <nav
-          className={`flex items-center gap-2 rounded-full border px-2 py-1.5 transition-all duration-500 md:hidden ${
+          className={`mx-4 flex w-[calc(100%-2rem)] items-center justify-between rounded-full border px-5 py-3 transition-all duration-500 md:hidden ${
             scrolled
               ? "border-foreground/10 bg-background/70 shadow-2xl shadow-background/50 backdrop-blur-xl"
               : "border-foreground/[0.06] bg-foreground/[0.02] backdrop-blur-sm"
@@ -229,16 +229,16 @@ export function Navbar() {
         >
           <Link
             to="/"
-            className="flex items-center rounded-full px-3 py-1.5 text-sm font-medium text-foreground"
+            className="flex items-center rounded-full px-2 py-1 text-base font-medium text-foreground"
           >
             Aperture
           </Link>
           <button
             onClick={() => setMobileOpen((v) => !v)}
-            className="rounded-full p-1.5 text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground"
+            className="rounded-full p-2 text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </nav>
       </header>

@@ -217,22 +217,6 @@ body {
   top: 0;
 }
 
-/* Live dashboard — dashed corner borders */
-.dashed-corners {
-  position: relative;
-}
-
-.dashed-corners::before,
-.dashed-corners::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-}
-
-.dashed-corners::before {
-  inset: 0;
-  border: 1px dashed rgba(255, 255, 255, 0.08);
-}
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {

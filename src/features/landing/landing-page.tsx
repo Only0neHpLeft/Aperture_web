@@ -879,7 +879,6 @@ export function LandingPage() {
                 </p>
                 <ul className="flex flex-col gap-2.5">
                   <FooterLink href="/playground">Playground</FooterLink>
-                  <FooterLink href="/live">Live Dashboard</FooterLink>
                   <FooterLink href="/tiers">Pricing</FooterLink>
                   <FooterLink href="/benchmarks">Benchmarks</FooterLink>
                 </ul>
