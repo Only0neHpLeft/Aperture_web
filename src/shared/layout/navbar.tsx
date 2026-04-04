@@ -231,7 +231,7 @@ export function Navbar() {
               {item.children && openDropdown === item.label && (
                 <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2">
                   <div className={`rounded-xl border border-foreground/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl ${
-                    item.children.length > 4 ? "w-[36rem] grid grid-cols-2 gap-1" : "w-72"
+                    item.children.length > 3 ? "w-[36rem] grid grid-cols-2 gap-1" : "w-72"
                   }`}>
                     {item.children.map((child) =>
                       renderDropdownItem(child, () => setOpenDropdown(null))
