@@ -14,6 +14,7 @@ import {
   Cpu,
   Eye,
   Gamepad2,
+  HelpCircle,
   Info,
   Map,
   Search,
@@ -75,6 +76,7 @@ const navItems: NavItem[] = [
       { label: "Roadmap", href: "/#roadmap", desc: "Upcoming features and milestones", icon: Map },
       { label: "Changelog", href: "/changelog", desc: "Version history and release notes", icon: BookOpen },
       { label: "About", href: "/about", desc: "The team and mission behind Aperture", icon: Info },
+      { label: "FAQ", href: "/faq", desc: "Common questions answered", icon: HelpCircle },
     ],
   },
 ];

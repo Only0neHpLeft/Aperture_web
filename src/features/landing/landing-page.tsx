@@ -895,7 +895,7 @@ export function LandingPage() {
             </div>
 
             {/* Right — link columns */}
-            <div className="grid grid-cols-3 gap-8 lg:col-span-7">
+            <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-7">
               <div>
                 <p className="mb-4 text-xs font-medium uppercase tracking-widest text-foreground/25">
                   Models
@@ -913,8 +913,9 @@ export function LandingPage() {
                 </p>
                 <ul className="flex flex-col gap-2.5">
                   <FooterLink href="/playground">Playground</FooterLink>
+                  <FooterLink href="/docs">Docs</FooterLink>
                   <FooterLink href="/tiers">Pricing</FooterLink>
-                  <FooterLink href="/benchmarks">Benchmarks</FooterLink>
+                  <FooterLink href="/status">Status</FooterLink>
                 </ul>
               </div>
               <div>
@@ -922,16 +923,28 @@ export function LandingPage() {
                   Resources
                 </p>
                 <ul className="flex flex-col gap-2.5">
+                  <FooterLink href="/benchmarks">Benchmarks</FooterLink>
                   <FooterLink href="/#roadmap">Roadmap</FooterLink>
                   <FooterLink href="/changelog">Changelog</FooterLink>
+                  <FooterLink href="/faq">FAQ</FooterLink>
                   <FooterLink href="/about">About</FooterLink>
+                </ul>
+              </div>
+              <div>
+                <p className="mb-4 text-xs font-medium uppercase tracking-widest text-foreground/25">
+                  Legal
+                </p>
+                <ul className="flex flex-col gap-2.5">
+                  <FooterLink href="/privacy">Privacy</FooterLink>
+                  <FooterLink href="/terms">Terms</FooterLink>
+                  <FooterLink href="/cookies">Cookies</FooterLink>
                 </ul>
               </div>
             </div>
           </div>
 
           {/* Bottom bar */}
-          <div className="mt-16 flex items-center justify-between border-t border-foreground/[0.04] pt-8">
+          <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-foreground/[0.04] pt-8 sm:flex-row">
             <p className="text-xs text-foreground/15">
               &copy; {new Date().getFullYear()} Aperture. All rights reserved.
             </p>

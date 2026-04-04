@@ -10,9 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TiersRouteImport } from './routes/tiers'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as StatusRouteImport } from './routes/status'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as PlaygroundRouteImport } from './routes/playground'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as DocsRouteImport } from './routes/docs'
+import { Route as CookiesRouteImport } from './routes/cookies'
 import { Route as ChangelogRouteImport } from './routes/changelog'
 import { Route as BenchmarksRouteImport } from './routes/benchmarks'
 import { Route as AboutRouteImport } from './routes/about'
@@ -24,21 +28,41 @@ const TiersRoute = TiersRouteImport.update({
   path: '/tiers',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/tiers.lazy').then((d) => d.Route))
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/terms.lazy').then((d) => d.Route))
 const StatusRoute = StatusRouteImport.update({
   id: '/status',
   path: '/status',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/status.lazy').then((d) => d.Route))
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/privacy.lazy').then((d) => d.Route))
 const PlaygroundRoute = PlaygroundRouteImport.update({
   id: '/playground',
   path: '/playground',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/playground.lazy').then((d) => d.Route))
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/faq.lazy').then((d) => d.Route))
 const DocsRoute = DocsRouteImport.update({
   id: '/docs',
   path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any).lazy(() => import('./routes/docs.lazy').then((d) => d.Route))
+const CookiesRoute = CookiesRouteImport.update({
+  id: '/cookies',
+  path: '/cookies',
+  getParentRoute: () => rootRouteImport,
+} as any).lazy(() => import('./routes/cookies.lazy').then((d) => d.Route))
 const ChangelogRoute = ChangelogRouteImport.update({
   id: '/changelog',
   path: '/changelog',
@@ -71,9 +95,13 @@ export interface FileRoutesByFullPath {
   '/about': typeof AboutRoute
   '/benchmarks': typeof BenchmarksRoute
   '/changelog': typeof ChangelogRoute
+  '/cookies': typeof CookiesRoute
   '/docs': typeof DocsRoute
+  '/faq': typeof FaqRoute
   '/playground': typeof PlaygroundRoute
+  '/privacy': typeof PrivacyRoute
   '/status': typeof StatusRoute
+  '/terms': typeof TermsRoute
   '/tiers': typeof TiersRoute
 }
 export interface FileRoutesByTo {
@@ -82,9 +110,13 @@ export interface FileRoutesByTo {
   '/about': typeof AboutRoute
   '/benchmarks': typeof BenchmarksRoute
   '/changelog': typeof ChangelogRoute
+  '/cookies': typeof CookiesRoute
   '/docs': typeof DocsRoute
+  '/faq': typeof FaqRoute
   '/playground': typeof PlaygroundRoute
+  '/privacy': typeof PrivacyRoute
   '/status': typeof StatusRoute
+  '/terms': typeof TermsRoute
   '/tiers': typeof TiersRoute
 }
 export interface FileRoutesById {
@@ -94,9 +126,13 @@ export interface FileRoutesById {
   '/about': typeof AboutRoute
   '/benchmarks': typeof BenchmarksRoute
   '/changelog': typeof ChangelogRoute
+  '/cookies': typeof CookiesRoute
   '/docs': typeof DocsRoute
+  '/faq': typeof FaqRoute
   '/playground': typeof PlaygroundRoute
+  '/privacy': typeof PrivacyRoute
   '/status': typeof StatusRoute
+  '/terms': typeof TermsRoute
   '/tiers': typeof TiersRoute
 }
 export interface FileRouteTypes {
@@ -107,9 +143,13 @@ export interface FileRouteTypes {
     | '/about'
     | '/benchmarks'
     | '/changelog'
+    | '/cookies'
     | '/docs'
+    | '/faq'
     | '/playground'
+    | '/privacy'
     | '/status'
+    | '/terms'
     | '/tiers'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -118,9 +158,13 @@ export interface FileRouteTypes {
     | '/about'
     | '/benchmarks'
     | '/changelog'
+    | '/cookies'
     | '/docs'
+    | '/faq'
     | '/playground'
+    | '/privacy'
     | '/status'
+    | '/terms'
     | '/tiers'
   id:
     | '__root__'
@@ -129,9 +173,13 @@ export interface FileRouteTypes {
     | '/about'
     | '/benchmarks'
     | '/changelog'
+    | '/cookies'
     | '/docs'
+    | '/faq'
     | '/playground'
+    | '/privacy'
     | '/status'
+    | '/terms'
     | '/tiers'
   fileRoutesById: FileRoutesById
 }
@@ -141,9 +189,13 @@ export interface RootRouteChildren {
   AboutRoute: typeof AboutRoute
   BenchmarksRoute: typeof BenchmarksRoute
   ChangelogRoute: typeof ChangelogRoute
+  CookiesRoute: typeof CookiesRoute
   DocsRoute: typeof DocsRoute
+  FaqRoute: typeof FaqRoute
   PlaygroundRoute: typeof PlaygroundRoute
+  PrivacyRoute: typeof PrivacyRoute
   StatusRoute: typeof StatusRoute
+  TermsRoute: typeof TermsRoute
   TiersRoute: typeof TiersRoute
 }
 
@@ -156,11 +208,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TiersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/status': {
       id: '/status'
       path: '/status'
       fullPath: '/status'
       preLoaderRoute: typeof StatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/playground': {
@@ -170,11 +236,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlaygroundRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs': {
       id: '/docs'
       path: '/docs'
       fullPath: '/docs'
       preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cookies': {
+      id: '/cookies'
+      path: '/cookies'
+      fullPath: '/cookies'
+      preLoaderRoute: typeof CookiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/changelog': {
@@ -221,9 +301,13 @@ const rootRouteChildren: RootRouteChildren = {
   AboutRoute: AboutRoute,
   BenchmarksRoute: BenchmarksRoute,
   ChangelogRoute: ChangelogRoute,
+  CookiesRoute: CookiesRoute,
   DocsRoute: DocsRoute,
+  FaqRoute: FaqRoute,
   PlaygroundRoute: PlaygroundRoute,
+  PrivacyRoute: PrivacyRoute,
   StatusRoute: StatusRoute,
+  TermsRoute: TermsRoute,
   TiersRoute: TiersRoute,
 }
 export const routeTree = rootRouteImport
