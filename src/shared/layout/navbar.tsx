@@ -230,7 +230,9 @@ export function Navbar() {
               {/* Dropdown */}
               {item.children && openDropdown === item.label && (
                 <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2">
-                  <div className="w-72 rounded-xl border border-foreground/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl">
+                  <div className={`rounded-xl border border-foreground/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl ${
+                    item.children.length > 4 ? "w-[36rem] grid grid-cols-2 gap-1" : "w-72"
+                  }`}>
                     {item.children.map((child) =>
                       renderDropdownItem(child, () => setOpenDropdown(null))
                     )}
@@ -272,7 +274,7 @@ export function Navbar() {
 
             {openDropdown === "__theme" && (
               <div className="absolute top-full right-0 pt-2">
-                <div className="w-44 rounded-xl border border-foreground/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl">
+                <div className="w-80 grid grid-cols-2 gap-1 rounded-xl border border-foreground/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl">
                   {themeOptions.map((t) => {
                     const Icon = t.icon;
                     const active = theme === t.id;
@@ -280,13 +282,12 @@ export function Navbar() {
                       <button
                         key={t.id}
                         onClick={() => { setTheme(t.id); setOpenDropdown(null); }}
-                        className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                        className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
                           active ? "bg-foreground/[0.06] text-foreground" : "text-foreground/50 hover:bg-foreground/5 hover:text-foreground/70"
                         }`}
                       >
-                        <Icon className="h-4 w-4" />
+                        <Icon className="h-3.5 w-3.5" />
                         {t.label}
-                        {active && <span className="ml-auto text-[10px] text-foreground/30">Active</span>}
                       </button>
                     );
                   })}
