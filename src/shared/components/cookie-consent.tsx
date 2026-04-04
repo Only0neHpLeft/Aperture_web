@@ -76,7 +76,6 @@ export function CookieConsent() {
                 animate={dismissType === "declined" ? { opacity: 0.4, scale: [1, 0.97, 0.97] } : {}}
                 transition={{ duration: 0.3 }}
               >
-                {dismissType === "declined" ? <X className="h-3.5 w-3.5" /> : null}
                 {dismissType === "declined" ? ":(" : "Decline"}
               </motion.button>
             </div>
