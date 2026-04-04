@@ -40,7 +40,7 @@ export function CookieConsent() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed right-4 bottom-4 z-50 w-80 rounded-2xl border border-foreground/[0.08] bg-background/80 shadow-2xl backdrop-blur-xl"
+          className="fixed left-4 right-4 bottom-4 z-50 mx-auto max-w-80 rounded-2xl border border-foreground/[0.08] bg-background/80 shadow-2xl backdrop-blur-xl sm:left-auto sm:mx-0"
           initial={{ opacity: 0, x: 100, filter: "blur(4px)" }}
           animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
           exit={exitVariants[dismissType ?? "default"]}
