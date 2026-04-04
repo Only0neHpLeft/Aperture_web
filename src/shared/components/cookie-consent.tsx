@@ -38,7 +38,10 @@ export function CookieConsent() {
             Cookies
           </p>
           <p className="mb-4 text-xs leading-relaxed text-foreground/40">
-            We use cookies to improve your experience and analyze site usage.
+            We use cookies to improve your experience and analyze site usage.{" "}
+            <a href="/cookies" className="underline text-foreground/50 hover:text-foreground/70 transition-colors">
+              Learn more
+            </a>
           </p>
           <div className="flex gap-2">
             <button
