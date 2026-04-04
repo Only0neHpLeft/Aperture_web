@@ -16,7 +16,7 @@ const principles = [
   },
   {
     title: "Cost as a constraint, not an excuse",
-    desc: "$237 for a 1B model. We don't throw compute at problems. We find the right training method and prove it cheaply before scaling.",
+    desc: "~$250 for a 1B model. We don't throw compute at problems. We find the right training method and prove it cheaply before scaling.",
   },
   {
     title: "Research-first",
@@ -68,7 +68,7 @@ export function AboutPage() {
               <p className="text-sm leading-relaxed text-foreground/35">
                 Most labs scale parameters and data to brute-force capability.
                 Aperture takes the opposite approach: find an architecture efficient
-                enough that a single GPU and $237 produces a competitive 1B model.
+                enough that a single GPU and ~$250 produces a competitive 1B model.
                 If the architecture is right, scaling is just a matter of budget.
                 If it's wrong, no amount of compute fixes it. We prove the
                 architecture first, at every scale we can afford, then scale only

@@ -250,7 +250,7 @@ export function BenchmarksPage() {
         <BlurFade delay={0.3} inView>
           <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
             {([
-              { value: "$237", label: "Total training cost" },
+              { value: "~$250", label: "Total training cost" },
               { value: "4.66", label: "Best val loss (1B)" },
               { value: "55K", label: "Tokens/sec throughput" },
               { value: "21", label: "Controlled experiments" },

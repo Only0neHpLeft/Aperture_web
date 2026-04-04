@@ -26,7 +26,7 @@ export interface ModelIdentity {
 export const milestones: readonly Milestone[] = [
   { name: "Aperture", version: "0.1a", scale: "74M", status: "Complete", purpose: "Proof of concept" },
   { name: "Meridian", version: "0.1", scale: "50M", status: "Proven", purpose: "Apple Silicon validated" },
-  { name: "Aperture", version: "0.1", scale: "1B", status: "Complete", purpose: "3 phases, $237 total" },
+  { name: "Aperture", version: "0.1", scale: "1B", status: "Complete", purpose: "3 phases, ~$250 total" },
   { name: "Dantian", version: "0.1", scale: "80M", status: "Research", purpose: "Vision generation" },
   { name: "Aperture", version: "0.2", scale: "1B+", status: "Planned", purpose: "Extended training" },
   { name: "Dantian", version: "0.2", scale: "1B+", status: "Planned", purpose: "Video + defense" },

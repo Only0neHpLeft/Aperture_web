@@ -29,7 +29,7 @@ export const researchLog: readonly ModelTrack[] = [
   {
     name: "Meridian", version: "0.1", scale: "50M", status: "Proven",
     purpose: "Consumer hardware validation — proving the architecture trains on Apple Silicon",
-    narrative: "Meridian was the consumer hardware bet. Could the same architecture train on a MacBook with no cloud dependency? We ran 21 controlled autoresearch experiments to find out. The zeroth-order baseline topped out at val 13.54 — a hard ceiling. Switching training methods broke through with a 29% improvement in a single change. Scaled to 50M parameters, it reached val 4.12 at 30K steps, beating zeroth-order by 70%. The curve was still descending when we stopped. One hyperparameter discovery — learning rate — delivered 28% gain on its own. The 20-experiment module integration sweep proved that adding 38% more parameters gave 0% gain, confirming the architecture was already efficient at this scale.",
+    narrative: "Meridian was the consumer hardware bet. Could the architecture train on a MacBook with no cloud dependency? We ran 21 controlled autoresearch experiments to find out. The zeroth-order baseline topped out at val 13.54 — a hard ceiling. Switching training methods broke through with a 29% improvement in a single change. Scaled to 50M parameters, it reached val 4.12 at 30K steps, beating zeroth-order by 70%. The curve was still descending when we stopped. One hyperparameter discovery — learning rate — delivered 28% gain on its own. The 20-experiment module integration sweep proved that adding 38% more parameters gave 0% gain, confirming the model was already efficient at this scale.",
     entries: [
       { hash: "m0e4d2", eval: "val 14.19", note: "First zeroth-order baseline. Forward passes only." },
       { hash: "m4a8b1", eval: "val 13.54", note: "Best zeroth-order after 21 experiments. Ceiling hit." },
@@ -62,7 +62,7 @@ export const researchLog: readonly ModelTrack[] = [
   {
     name: "Dantian", version: "0.1", scale: "80M", status: "Research",
     purpose: "Vision — image generation, face recognition. Future: video, trajectory prediction, defense",
-    narrative: "Dantian proves the architecture transfers from language to vision without code changes. Same backbone, swapped the tokenizer for image patches. CIFAR-10 validated the vision backbone. Face synthesis at 256x256 trained overnight on a laptop — 30K steps. The 64x64 quick test confirmed resolution-independent convergence. Currently running 16 autoresearch experiments to find the optimal configuration. Memory usage is 5,000x lower than equivalent language training.",
+    narrative: "Dantian proves the architecture transfers from language to vision. CIFAR-10 validated the vision backbone. Face synthesis at 256x256 trained overnight on a laptop — 30K steps. The 64x64 quick test confirmed resolution-independent convergence. Currently running 16 autoresearch experiments to find the optimal configuration. Memory usage is 5,000x lower than equivalent language training.",
     entries: [
       { hash: "c10.v1", eval: "val 0.52", note: "Vision backbone validated on CIFAR-10." },
       { hash: "f256.30k", eval: "val 1.02", note: "Face synthesis 256x256. 30K steps overnight." },

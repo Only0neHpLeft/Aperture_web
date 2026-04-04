@@ -102,7 +102,7 @@ const models = [
   },
   {
     name: "Qi",
-    desc: "Text-to-speech. Ultra-low parameter TTS with MoR/MoD recursive depth.",
+    desc: "Text-to-speech. Ultra-low parameter TTS with recursive depth.",
     icon: Mic,
     params: "~40M effective",
   },
@@ -201,8 +201,8 @@ export function TiersPage() {
             Four models, one architecture
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-base text-foreground/35">
-            Every model shares the same core — DiffAttn, hypersphere normalization,
-            MoR/MoD routing, neuromorphic features. Different heads, same spine.
+            Every model shares the same diffusion foundation — a single
+            architecture, purpose-built heads. Different tasks, same spine.
           </p>
         </div>
 

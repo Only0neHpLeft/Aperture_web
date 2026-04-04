@@ -8,12 +8,15 @@ import {
   BarChart3,
   BookOpen,
   ChevronDown,
+  Command,
   Crown,
   Cpu,
   Eye,
   Gamepad2,
+  Github,
   Info,
   Map,
+  Search,
   Sparkles,
   Mic,
   Image,
@@ -23,48 +26,52 @@ import { useTheme } from "@/shared/lib/theme";
 
 // ── Nav structure ──────────────────────────────────────────────────
 
+interface NavChild {
+  label: string;
+  href: string;
+  desc: string;
+  icon: React.ComponentType<{ className?: string }>;
+  badge?: string;
+  badgeColor?: string;
+}
+
 interface NavItem {
   label: string;
   href?: string;
-  children?: {
-    label: string;
-    href: string;
-    desc: string;
-    icon: React.ComponentType<{ className?: string }>;
-  }[];
+  children?: NavChild[];
 }
 
 const navItems: NavItem[] = [
   {
     label: "Products",
     children: [
-      { label: "Playground", href: "/playground", desc: "Chat with Aperture models", icon: Gamepad2 },
+      { label: "Playground", href: "/playground", desc: "Interactive chat with all Aperture models", icon: Gamepad2, badge: "Try it", badgeColor: "text-emerald-400 bg-emerald-400/10" },
     ],
   },
   {
     label: "Models",
     children: [
-      { label: "Aperture", href: "/#models", desc: "1B+ text generation (GPU)", icon: Brain },
-      { label: "Meridian", href: "/#models", desc: "Aperture on CPU (experimental)", icon: Cpu },
-      { label: "Dantian", href: "/#models", desc: "Vision generation", icon: Image },
-      { label: "Qi", href: "/#models", desc: "Text-to-speech (~82M)", icon: Mic },
+      { label: "Aperture", href: "/#models", desc: "Diffusion foundation model for text generation", icon: Brain },
+      { label: "Meridian", href: "/#models", desc: "Aperture optimized for CPU inference", icon: Cpu, badge: "Beta", badgeColor: "text-amber-400 bg-amber-400/10" },
+      { label: "Dantian", href: "/#models", desc: "Face and vision synthesis pipeline", icon: Image },
+      { label: "Qi", href: "/#models", desc: "Text-to-speech synthesis pipeline", icon: Mic, badge: "New", badgeColor: "text-sky-400 bg-sky-400/10" },
     ],
   },
   {
     label: "Tiers",
     children: [
-      { label: "Tier I — Free", href: "/tiers", desc: "Dantian + Qi, limited usage", icon: Sparkles },
-      { label: "Tier II — Pro", href: "/tiers", desc: "All models, higher limits", icon: Crown },
-      { label: "Tier III — Max", href: "/tiers", desc: "All models, maximum limits", icon: Eye },
+      { label: "Free", href: "/tiers", desc: "Dantian + Qi, limited daily usage", icon: Sparkles },
+      { label: "Pro", href: "/tiers", desc: "All models, higher rate limits, priority queue", icon: Crown, badge: "Popular", badgeColor: "text-violet-400 bg-violet-400/10" },
+      { label: "Max", href: "/tiers", desc: "Unlimited access, dedicated capacity", icon: Eye },
     ],
   },
   {
     label: "Resources",
     children: [
-      { label: "Benchmarks", href: "/benchmarks", desc: "Performance comparisons", icon: BarChart3 },
-      { label: "Roadmap", href: "/#roadmap", desc: "What's coming next", icon: Map },
-      { label: "Changelog", href: "/changelog", desc: "Release history", icon: BookOpen },
-      { label: "About", href: "/about", desc: "The project", icon: Info },
+      { label: "Benchmarks", href: "/benchmarks", desc: "Performance vs. GPT-4, Llama, Stable Diffusion", icon: BarChart3 },
+      { label: "Roadmap", href: "/#roadmap", desc: "Upcoming features and milestones", icon: Map },
+      { label: "Changelog", href: "/changelog", desc: "Version history and release notes", icon: BookOpen },
+      { label: "About", href: "/about", desc: "The team and mission behind Aperture", icon: Info },
     ],
   },
 ];
@@ -123,6 +130,48 @@ export function Navbar() {
     closeTimer.current = setTimeout(() => setOpenDropdown(null), 150);
   };
 
+  // ── Shared dropdown item renderer ────────────────────────────────
+
+  const renderDropdownItem = (child: NavChild, onClose: () => void) => {
+    const Icon = child.icon;
+    const isAnchor = child.href.startsWith("/#");
+
+    const content = (
+      <>
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-foreground/[0.04] transition-colors group-hover:bg-foreground/[0.08]">
+          <Icon className="h-4 w-4 text-foreground/40" />
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2">
+            <p className="text-sm font-medium text-foreground/80">{child.label}</p>
+            {child.badge && (
+              <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold leading-none ${child.badgeColor}`}>
+                {child.badge}
+              </span>
+            )}
+          </div>
+          <p className="mt-0.5 text-xs text-foreground/30 leading-snug">{child.desc}</p>
+        </div>
+      </>
+    );
+
+    const className = "group flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-foreground/5";
+
+    if (isAnchor) {
+      return (
+        <button key={child.label} onClick={() => { handleNavClick(child.href); onClose(); }} className={className}>
+          {content}
+        </button>
+      );
+    }
+
+    return (
+      <Link key={child.label} to={child.href as "/playground"} onClick={onClose} className={className}>
+        {content}
+      </Link>
+    );
+  };
+
   return (
     <>
       <header className="fixed top-4 left-0 right-0 z-50 flex justify-center animate-[fade-up_0.6s_cubic-bezier(0.16,1,0.3,1)_both]">
@@ -158,50 +207,10 @@ export function Navbar() {
               {/* Dropdown */}
               {item.children && openDropdown === item.label && (
                 <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2">
-                  <div className="w-64 rounded-xl border border-foreground/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl">
-                    {item.children.map((child) => {
-                      const Icon = child.icon;
-                      const isAnchor = child.href.startsWith("/#");
-
-                      if (isAnchor) {
-                        return (
-                          <button
-                            key={child.label}
-                            onClick={() => handleNavClick(child.href)}
-                            className="flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-foreground/5"
-                          >
-                            <Icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground/30" />
-                            <div>
-                              <p className="text-sm font-medium text-foreground/80">
-                                {child.label}
-                              </p>
-                              <p className="text-xs text-foreground/30">
-                                {child.desc}
-                              </p>
-                            </div>
-                          </button>
-                        );
-                      }
-
-                      return (
-                        <Link
-                          key={child.label}
-                          to={child.href as "/playground"}
-                          onClick={() => setOpenDropdown(null)}
-                          className="flex items-start gap-3 rounded-lg px-3 py-2.5 transition-colors hover:bg-foreground/5"
-                        >
-                          <Icon className="mt-0.5 h-4 w-4 shrink-0 text-foreground/30" />
-                          <div>
-                            <p className="text-sm font-medium text-foreground/80">
-                              {child.label}
-                            </p>
-                            <p className="text-xs text-foreground/30">
-                              {child.desc}
-                            </p>
-                          </div>
-                        </Link>
-                      );
-                    })}
+                  <div className="w-72 rounded-xl border border-foreground/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl">
+                    {item.children.map((child) =>
+                      renderDropdownItem(child, () => setOpenDropdown(null))
+                    )}
                   </div>
                 </div>
               )}
@@ -209,6 +218,28 @@ export function Navbar() {
           ))}
 
           <div className="mx-1 h-4 w-px bg-foreground/10" />
+
+          {/* Search shortcut */}
+          <button
+            className="flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-foreground/30 transition-colors hover:bg-foreground/10 hover:text-foreground/50"
+            aria-label="Search"
+          >
+            <Search className="h-3.5 w-3.5" />
+            <kbd className="hidden items-center gap-0.5 rounded border border-foreground/10 bg-foreground/5 px-1.5 py-0.5 text-[10px] font-medium text-foreground/30 lg:flex">
+              <Command className="h-2.5 w-2.5" />K
+            </kbd>
+          </button>
+
+          {/* GitHub */}
+          <a
+            href="https://github.com/Only0neHpLeft"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full p-1.5 text-foreground/30 transition-colors hover:bg-foreground/10 hover:text-foreground/50"
+            aria-label="GitHub"
+          >
+            <Github className="h-4 w-4" />
+          </a>
 
           <button
             onClick={toggleTheme}
@@ -256,14 +287,26 @@ export function Navbar() {
                 {item.label}
               </span>
               {item.children?.map((child) => {
+                const Icon = child.icon;
                 const isAnchor = child.href.startsWith("/#");
+                const inner = (
+                  <span className="flex items-center gap-2">
+                    <Icon className="h-4 w-4 shrink-0 text-foreground/25" />
+                    <span>{child.label}</span>
+                    {child.badge && (
+                      <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold leading-none ${child.badgeColor}`}>
+                        {child.badge}
+                      </span>
+                    )}
+                  </span>
+                );
                 return isAnchor ? (
                   <button
                     key={child.label}
                     onClick={() => handleNavClick(child.href)}
                     className="text-left text-lg font-medium text-foreground/60 transition-colors hover:text-foreground"
                   >
-                    {child.label}
+                    {inner}
                   </button>
                 ) : (
                   <Link
@@ -272,7 +315,7 @@ export function Navbar() {
                     onClick={() => setMobileOpen(false)}
                     className="text-lg font-medium text-foreground/60 transition-colors hover:text-foreground"
                   >
-                    {child.label}
+                    {inner}
                   </Link>
                 );
               })}
@@ -280,14 +323,37 @@ export function Navbar() {
           ))}
         </div>
 
-        <div className="mt-auto flex justify-center pt-8">
+        {/* Bottom actions */}
+        <div className="mt-auto flex items-center justify-center gap-6 border-t border-foreground/[0.06] pt-8">
           <button
             onClick={toggleTheme}
-            className="flex items-center gap-2.5 text-base text-foreground/40"
+            className="flex items-center gap-2 text-sm text-foreground/40 transition-colors hover:text-foreground/60"
           >
-            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            {theme === "dark" ? "Light mode" : "Dark mode"}
+            {theme === "dark" ? <Sun className="h-4.5 w-4.5" /> : <Moon className="h-4.5 w-4.5" />}
+            {theme === "dark" ? "Light" : "Dark"}
           </button>
+
+          <div className="h-4 w-px bg-foreground/10" />
+
+          <button
+            className="flex items-center gap-1.5 text-sm text-foreground/40 transition-colors hover:text-foreground/60"
+            aria-label="Search"
+          >
+            <Search className="h-4 w-4" />
+            <span>Search</span>
+          </button>
+
+          <div className="h-4 w-px bg-foreground/10" />
+
+          <a
+            href="https://github.com/Only0neHpLeft"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1.5 text-sm text-foreground/40 transition-colors hover:text-foreground/60"
+            aria-label="GitHub"
+          >
+            <Github className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </>
