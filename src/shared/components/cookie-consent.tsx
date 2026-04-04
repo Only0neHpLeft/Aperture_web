@@ -62,18 +62,17 @@ export function CookieConsent() {
                 disabled={dismissType !== null}
                 className="flex-1 flex items-center justify-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-xs font-medium text-background transition-colors hover:bg-foreground/90 disabled:pointer-events-none"
                 whileTap={{ scale: 0.95 }}
-                animate={dismissType === "accepted" ? { backgroundColor: "rgb(16 185 129)", scale: [1, 1.05, 1] } : {}}
+                animate={dismissType === "accepted" ? { backgroundColor: "transparent", color: "rgb(34 197 94)", scale: [1, 1.05, 1], borderWidth: "1px", borderColor: "rgba(34,197,94,0.2)" } : {}}
                 transition={{ duration: 0.3 }}
               >
-                {dismissType === "accepted" ? <Check className="h-3.5 w-3.5" /> : null}
-                {dismissType === "accepted" ? "Done" : "Accept"}
+                {dismissType === "accepted" ? ":)" : "Accept"}
               </motion.button>
               <motion.button
                 onClick={handleDecline}
                 disabled={dismissType !== null}
                 className="flex-1 flex items-center justify-center gap-1.5 rounded-full border border-foreground/[0.08] px-4 py-2 text-xs font-medium text-foreground/50 transition-colors hover:border-foreground/15 hover:text-foreground/70 disabled:pointer-events-none"
                 whileTap={{ scale: 0.95 }}
-                animate={dismissType === "declined" ? { opacity: 0.4, scale: [1, 0.97, 0.97] } : {}}
+                animate={dismissType === "declined" ? { color: "rgb(239 68 68)", borderColor: "rgba(239,68,68,0.2)", scale: [1, 0.97, 0.97] } : {}}
                 transition={{ duration: 0.3 }}
               >
                 {dismissType === "declined" ? ":(" : "Decline"}
