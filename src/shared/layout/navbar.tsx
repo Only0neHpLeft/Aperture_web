@@ -256,7 +256,7 @@ export function Navbar() {
                   {([
                     { id: "dark" as Theme, label: "Dark", icon: Moon },
                     { id: "light" as Theme, label: "Light", icon: Sun },
-                    { id: "cinnabar" as Theme, label: "Crimson", icon: Sparkles },
+                    { id: "cinnabar" as Theme, label: "Cinnabar", icon: Sparkles },
                   ] as const).map((t) => {
                     const Icon = t.icon;
                     const active = theme === t.id;
@@ -359,7 +359,7 @@ export function Navbar() {
             {([
               { id: "dark" as Theme, label: "Dark", icon: Moon },
               { id: "light" as Theme, label: "Light", icon: Sun },
-              { id: "cinnabar" as Theme, label: "Crimson", icon: Sparkles },
+              { id: "cinnabar" as Theme, label: "Cinnabar", icon: Sparkles },
             ] as const).map((t) => {
               const Icon = t.icon;
               const active = theme === t.id;

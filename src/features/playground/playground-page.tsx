@@ -1,7 +1,8 @@
 import { useCallback, useRef } from "react";
+import { Link } from "@tanstack/react-router";
 import { useUser, SignInButton, ClerkProvider } from "@clerk/clerk-react";
 import { dark } from "@clerk/themes";
-import { LogIn } from "lucide-react";
+import { ArrowLeft, Lock, LogIn } from "lucide-react";
 import { usePlayground } from "@/features/playground/lib/store";
 import type { Message, ToolCall } from "@/features/playground/lib/types";
 import { generate } from "@/features/playground/lib/inference-client";
@@ -37,14 +38,35 @@ function PlaygroundGate() {
 
   if (!isSignedIn) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center gap-4 bg-background px-6">
-        <p className="text-lg font-medium text-foreground/30">Sign in to use the Playground</p>
-        <SignInButton mode="modal">
-          <button className="flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-all hover:bg-foreground/90">
-            Sign In
-            <LogIn className="h-4 w-4" />
-          </button>
-        </SignInButton>
+      <div className="flex h-screen flex-col items-center justify-center px-6 bg-background">
+        <div className="text-center animate-[fade-up_0.6s_cubic-bezier(0.16,1,0.3,1)_both]">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-foreground/[0.06] bg-foreground/[0.02] px-4 py-1.5">
+            <Lock className="h-3.5 w-3.5 text-foreground/30" />
+            <span className="text-xs font-medium text-foreground/30">Authentication required</span>
+          </div>
+          <h1 className="mb-4 text-5xl font-bold tracking-tight text-foreground">
+            Playground
+          </h1>
+          <p className="mx-auto mb-8 max-w-md text-lg text-foreground/30">
+            Chat with Aperture, Meridian, and Dantian models.
+            Sign in to start a conversation.
+          </p>
+          <div className="flex flex-col items-center gap-4">
+            <SignInButton mode="modal">
+              <button className="inline-flex items-center gap-2 rounded-full bg-foreground px-8 py-3 text-sm font-medium text-background transition-all hover:bg-foreground/90">
+                Sign In
+                <LogIn className="h-4 w-4" />
+              </button>
+            </SignInButton>
+            <Link
+              to="/"
+              className="inline-flex items-center gap-2 text-sm text-foreground/25 transition-colors hover:text-foreground/50"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to Aperture
+            </Link>
+          </div>
+        </div>
       </div>
     );
   }
