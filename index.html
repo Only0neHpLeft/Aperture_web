@@ -3,25 +3,25 @@
   <head>
     <meta charset="UTF-8" />
     <script>
-      (function(){var t=localStorage.getItem("aperture-theme");document.documentElement.classList.add(t==="light"?"light":"dark")})();
+      (function(){var t=localStorage.getItem("aperture-theme")||"dark";var c=document.documentElement.classList;c.add(t);if(t!=="dark"&&t!=="light")c.add("dark")})();
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="dns-prefetch" href="https://clerk.aperture.dev" />
+    <link rel="preconnect" href="https://clerk.aperture.dev" crossorigin />
     <link rel="dns-prefetch" href="https://ready-teal-76.clerk.accounts.dev" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="description" content="Aperture — Diffusion Foundation Models for text and vision. 1B parameters trained for $237 on a single GPU. Same architecture runs on a MacBook and generates faces." />
-    <meta name="keywords" content="diffusion foundation model, DFM, text generation, image generation, machine learning, AI research" />
+    <meta name="description" content="Aperture — Diffusion Foundation Models for text, vision, and speech. 1B+ parameters trained for ~$250 on a single GPU. Four models, one architecture." />
+    <meta name="keywords" content="diffusion foundation model, DFM, text generation, image generation, text to speech, machine learning, AI research" />
     <meta property="og:title" content="Aperture — Diffusion Foundation Models" />
-    <meta property="og:description" content="1B parameters. $237. One architecture from text to vision. Diffusion Foundation Models that train on a laptop and scale to datacenter." />
+    <meta property="og:description" content="1B+ parameters. ~$250. Four models, one architecture — text, vision, speech. Diffusion Foundation Models that train on a laptop and scale to datacenter." />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="/og-image.svg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Aperture — Diffusion Foundation Models" />
-    <meta name="twitter:description" content="1B parameters. $237. One architecture from text to vision." />
+    <meta name="twitter:description" content="1B+ parameters. ~$250. Four models, one architecture — text, vision, speech." />
     <meta name="twitter:image" content="/og-image.svg" />
     <title>Aperture — Diffusion Foundation Models</title>
   </head>

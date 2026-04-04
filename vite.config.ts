@@ -35,5 +35,14 @@ export default defineConfig({
   build: {
     target: "esnext",
     modulePreload: { polyfill: false },
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (id.includes("node_modules/react/") || id.includes("node_modules/react-dom/")) return "react-vendor";
+          if (id.includes("node_modules/motion/") || id.includes("node_modules/framer-motion/")) return "motion";
+          if (id.includes("node_modules/@tanstack/")) return "router";
+        },
+      },
+    },
   },
 });
