@@ -102,9 +102,9 @@ const models = [
   },
   {
     name: "Qi",
-    desc: "Text-to-speech. Ultra-low parameter TTS with recursive depth.",
+    desc: "Voice — TTS + ASR. Ultra-low parameter speech with recursive depth.",
     icon: Mic,
-    params: "~40M",
+    params: "52M",
   },
 ];
 

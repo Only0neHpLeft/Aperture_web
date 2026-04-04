@@ -63,7 +63,7 @@ const navItems: NavItem[] = [
       { label: "Aperture", href: "/#models", desc: "Diffusion foundation model for text generation", icon: Brain },
       { label: "Meridian", href: "/#models", desc: "Aperture optimized for CPU inference", icon: Cpu, badge: "Beta", badgeColor: "text-amber-400 bg-amber-400/10" },
       { label: "Dantian", href: "/#models", desc: "Face and vision synthesis pipeline", icon: Image },
-      { label: "Qi", href: "/#models", desc: "Text-to-speech synthesis pipeline", icon: Mic, badge: "New", badgeColor: "text-sky-400 bg-sky-400/10" },
+      { label: "Qi", href: "/#models", desc: "Voice — TTS + ASR pipeline", icon: Mic, badge: "Training", badgeColor: "text-amber-400 bg-amber-400/10" },
     ],
   },
   {

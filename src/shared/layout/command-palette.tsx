@@ -147,7 +147,7 @@ function useCommands(): readonly CommandItem[] {
       { id: "aperture", label: "Aperture", desc: "Diffusion foundation model for text generation", group: "Models", icon: Brain, href: "/#models" },
       { id: "meridian", label: "Meridian", desc: "Aperture optimized for CPU inference", group: "Models", icon: Cpu, href: "/#models", badge: "Beta", badgeColor: "text-amber-400 bg-amber-400/10" },
       { id: "dantian", label: "Dantian", desc: "Face and vision synthesis pipeline", group: "Models", icon: Image, href: "/#models" },
-      { id: "qi", label: "Qi", desc: "Text-to-speech synthesis pipeline", group: "Models", icon: Mic, href: "/#models", badge: "New", badgeColor: "text-sky-400 bg-sky-400/10" },
+      { id: "qi", label: "Qi", desc: "Voice — TTS + ASR pipeline", group: "Models", icon: Mic, href: "/#models", badge: "Training", badgeColor: "text-amber-400 bg-amber-400/10" },
       { id: "free", label: "Tier I — Free", desc: "Dantian + Qi, limited daily usage", group: "Tiers", icon: Sparkles, href: "/tiers" },
       { id: "pro", label: "Tier II — Pro", desc: "All models, higher rate limits", group: "Tiers", icon: Crown, href: "/tiers", badge: "Popular", badgeColor: "text-violet-400 bg-violet-400/10" },
       { id: "max", label: "Tier III — Max", desc: "Unlimited access, dedicated capacity", group: "Tiers", icon: Eye, href: "/tiers" },

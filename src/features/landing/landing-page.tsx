@@ -415,22 +415,25 @@ export function LandingPage() {
                     <motion.div whileHover={{ rotate: 90 }} transition={{ duration: 0.3 }}>
                       <Mic className="h-5 w-5 text-foreground/30" />
                     </motion.div>
-                    <span className="rounded-full border border-sky-400/20 bg-sky-400/5 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-sky-400/60">
-                      New
+                    <span className="rounded-full border border-amber-400/20 bg-amber-400/5 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-amber-400/60">
+                      TTS — Training
+                    </span>
+                    <span className="rounded-full border border-violet-400/20 bg-violet-400/5 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-violet-400/60">
+                      ASR — Research
                     </span>
                   </div>
                   <h3 className="text-2xl font-semibold text-foreground">Qi</h3>
-                  <p className="mt-1 font-mono text-sm text-foreground/25">~40M</p>
+                  <p className="mt-1 font-mono text-sm text-foreground/25">52M</p>
                   <p className="mt-4 flex-1 text-sm leading-relaxed text-foreground/35">
-                    Text-to-speech. Ultra-low parameter TTS — smaller than comparable models
-                    while targeting equal quality. Phoneme-to-mel synthesis designed for
-                    real-time streaming on consumer hardware.
+                    Voice in, voice out. Same architecture powers both speech synthesis
+                    (Qi-Voice) and speech recognition (Qi-Ear). 52M parameters —
+                    smaller than every competitor while targeting equal quality.
                   </p>
                   <div className="mt-6 grid grid-cols-3 gap-2">
                     {[
-                      { v: "~40M", l: "Parameters" },
+                      { v: "52M", l: "Parameters" },
                       { v: "24kHz", l: "Sample rate" },
-                      { v: "M4 Pro", l: "Hardware" },
+                      { v: "H100", l: "Training" },
                     ].map((s) => (
                       <div key={s.l} className="rounded-lg border border-foreground/[0.04] bg-foreground/[0.02] px-3 py-2.5 text-center">
                         <p className="font-mono text-sm font-bold text-foreground">{s.v}</p>
