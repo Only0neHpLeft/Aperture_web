@@ -285,7 +285,7 @@ export function Navbar() {
                     <Icon className="h-4 w-4 shrink-0 text-foreground/25" />
                     <span>{child.label}</span>
                     {child.badge && (
-                      <span className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold leading-none ${child.badgeColor}`}>
+                      <span className={`whitespace-nowrap rounded-full px-1.5 py-0.5 text-[9px] font-semibold leading-none ${child.badgeColor}`}>
                         {child.badge}
                       </span>
                     )}
