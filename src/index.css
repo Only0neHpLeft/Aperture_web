@@ -179,6 +179,42 @@ body {
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+.midnight {
+  --background: oklch(0.08 0.02 300);
+  --foreground: oklch(0.92 0.01 300);
+  --card: oklch(0.12 0.025 300);
+  --card-foreground: oklch(0.92 0.01 300);
+  --popover: oklch(0.12 0.025 300);
+  --popover-foreground: oklch(0.92 0.01 300);
+  --primary: oklch(0.75 0.15 300);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.2 0.03 300);
+  --secondary-foreground: oklch(0.92 0.01 300);
+  --muted: oklch(0.2 0.03 300);
+  --muted-foreground: oklch(0.65 0.04 300);
+  --accent: oklch(0.2 0.03 300);
+  --accent-foreground: oklch(0.92 0.01 300);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(0.75 0.1 300 / 12%);
+  --input: oklch(0.75 0.1 300 / 15%);
+  --ring: oklch(0.6 0.12 300);
+  --glow-color: rgba(180, 120, 255, 0.04);
+  --playground-glow: rgba(180, 120, 255, 0.06);
+  --playground-dot: rgba(180, 120, 255, 0.1);
+  --canvas-r: 180;
+  --canvas-g: 120;
+  --canvas-b: 255;
+}
+
+.midnight body,
+body:is(.midnight *) {
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 0%, rgba(120, 40, 140, 0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 50% at 85% 0%, rgba(90, 30, 120, 0.2) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 0%, rgba(140, 50, 160, 0.1) 0%, transparent 50%),
+    oklch(0.08 0.02 300);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

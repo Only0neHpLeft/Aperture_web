@@ -22,7 +22,7 @@ interface TooltipPayloadEntry {
 export function BenchmarksPage() {
   const [lossTab, setLossTab] = useState<LossTab>("aperture");
   const { theme } = useTheme();
-  const isDark = theme === "dark";
+  const isDark = theme !== "light";
 
   const chartColors = useMemo(() => ({
     stroke: isDark ? "rgba(255, 255, 255, 0.15)" : "rgba(0, 0, 0, 0.12)",

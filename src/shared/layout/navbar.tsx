@@ -240,9 +240,11 @@ export function Navbar() {
           <button
             onClick={toggleTheme}
             className="rounded-full p-1.5 text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground"
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label="Cycle theme"
           >
-            {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+            {theme === "dark" && <Sparkles className="h-4 w-4" />}
+            {theme === "midnight" && <Sun className="h-4 w-4" />}
+            {theme === "light" && <Moon className="h-4 w-4" />}
           </button>
         </nav>
 
@@ -325,8 +327,9 @@ export function Navbar() {
             onClick={toggleTheme}
             className="flex items-center gap-2 text-sm text-foreground/40 transition-colors hover:text-foreground/60"
           >
-            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-            {theme === "dark" ? "Light" : "Dark"}
+            {theme === "dark" && <><Sparkles className="h-5 w-5" /> Midnight</>}
+            {theme === "midnight" && <><Sun className="h-5 w-5" /> Light</>}
+            {theme === "light" && <><Moon className="h-5 w-5" /> Dark</>}
           </button>
 
           <div className="h-4 w-px bg-foreground/10" />

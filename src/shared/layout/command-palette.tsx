@@ -151,7 +151,7 @@ function useCommands(): readonly CommandItem[] {
       { id: "free", label: "Tier I — Free", desc: "Dantian + Qi, limited daily usage", group: "Tiers", icon: Sparkles, href: "/tiers" },
       { id: "pro", label: "Tier II — Pro", desc: "All models, higher rate limits", group: "Tiers", icon: Crown, href: "/tiers", badge: "Popular", badgeColor: "text-violet-400 bg-violet-400/10" },
       { id: "max", label: "Tier III — Max", desc: "Unlimited access, dedicated capacity", group: "Tiers", icon: Eye, href: "/tiers" },
-      { id: "theme", label: theme === "dark" ? "Switch to light mode" : "Switch to dark mode", desc: "Toggle color scheme", group: "Actions", icon: theme === "dark" ? Sun : Moon, action: toggleTheme },
+      { id: "theme", label: theme === "dark" ? "Switch to midnight" : theme === "midnight" ? "Switch to light" : "Switch to dark", desc: "Cycle color scheme", group: "Actions", icon: theme === "dark" ? Sparkles : theme === "midnight" ? Sun : Moon, action: toggleTheme },
     ],
     [theme, toggleTheme],
   );

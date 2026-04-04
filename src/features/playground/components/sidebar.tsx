@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useMemo } from "react";
 import { Link } from "@tanstack/react-router";
 import { AnimatePresence, motion } from "motion/react";
 import {
-  Plus, ArrowLeft, Trash2, Sun, Moon,
+  Plus, ArrowLeft, Trash2, Sun, Moon, Sparkles,
   Search, Aperture, MessageSquare, Settings,
   PanelLeftClose, PanelLeft, LogOut, UserCog,
   Cpu, Eye, Download, Trash, Check,
@@ -428,9 +428,9 @@ function SidebarContent({
           <button
             onClick={toggleTheme}
             className="rounded-lg p-1.5 text-foreground/25 transition-colors hover:bg-foreground/[0.06] hover:text-foreground/50"
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            aria-label="Cycle theme"
           >
-            {theme === "dark" ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            {theme === "light" ? <Moon className="h-3.5 w-3.5" /> : theme === "midnight" ? <Sun className="h-3.5 w-3.5" /> : <Sparkles className="h-3.5 w-3.5" />}
           </button>
         </div>
 
