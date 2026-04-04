@@ -44,7 +44,7 @@ export const researchLog: readonly ModelTrack[] = [
   {
     name: "Aperture", version: "0.1", scale: "1B", status: "Complete",
     purpose: "Full-scale language model — 3 sequential training phases",
-    narrative: "The full-scale run. 1.15B unique parameters, 2.3B effective, trained on a single B300 for $237 total. Phase 1 was structure acquisition: val loss dropped from 6.49 to 4.66 over 150K steps in 10 hours 45 minutes. The steepest learning happened in the first 10K steps. At step 58K, the largest single-step plateau break occurred. By step 128K, meta-linguistic reasoning emerged — the model was reasoning about language itself. Phase 2 added tool-use: correct tag structure appeared from step 3K. Phase 3 added recursive reasoning, and the model spontaneously generated SQL queries and composed all three capabilities without ever seeing them together in training.",
+    narrative: "The full-scale run. 1B+ parameters, trained on a single B300 for ~$250 total. Phase 1 was structure acquisition: val loss dropped from 6.49 to 4.66 over 150K steps in 10 hours 45 minutes. The steepest learning happened in the first 10K steps. At step 58K, the largest single-step plateau break occurred. By step 128K, meta-linguistic reasoning emerged — the model was reasoning about language itself. Phase 2 added tool-use: correct tag structure appeared from step 3K. Phase 3 added recursive reasoning, and the model spontaneously generated SQL queries and composed all three capabilities without ever seeing them together in training.",
     entries: [
       { hash: "p1.2k", eval: "val 6.49", note: "Initial structure acquisition." },
       { hash: "p1.10k", eval: "val 5.42", note: "Steepest learning phase. Distillation activated." },
@@ -73,9 +73,9 @@ export const researchLog: readonly ModelTrack[] = [
   {
     name: "Qi", version: "0.1", scale: "~40M", status: "Research",
     purpose: "Text-to-speech — ultra-low parameter phoneme-to-mel synthesis",
-    narrative: "Qi targets 4x fewer unique parameters than comparable TTS models like Kokoro (82M). Designed for phoneme-to-mel synthesis at 24kHz with real-time streaming on consumer hardware. Training on LJSpeech as baseline, extensible to multi-speaker datasets. Same training framework as Meridian and Aperture.",
+    narrative: "Qi is an ultra-low parameter TTS model. Designed for phoneme-to-mel synthesis at 24kHz with real-time streaming on consumer hardware. Training on LJSpeech as baseline, extensible to multi-speaker datasets. Same training framework as Meridian and Aperture.",
     entries: [
-      { hash: "q.cfg", eval: "—", note: "Architecture defined. ~20M unique, ~40M effective parameters." },
+      { hash: "q.cfg", eval: "—", note: "Architecture defined. ~40M parameters." },
       { hash: "q.data", eval: "—", note: "LJSpeech dataset prepared. 24kHz, 80-bin mel spectrograms." },
     ],
   },

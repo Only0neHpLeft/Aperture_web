@@ -104,7 +104,7 @@ const models = [
     name: "Qi",
     desc: "Text-to-speech. Ultra-low parameter TTS with recursive depth.",
     icon: Mic,
-    params: "~40M effective",
+    params: "~40M",
   },
 ];
 

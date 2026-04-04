@@ -420,15 +420,15 @@ export function LandingPage() {
                     </span>
                   </div>
                   <h3 className="text-2xl font-semibold text-foreground">Qi</h3>
-                  <p className="mt-1 font-mono text-sm text-foreground/25">~20M unique — ~40M effective</p>
+                  <p className="mt-1 font-mono text-sm text-foreground/25">~40M</p>
                   <p className="mt-4 flex-1 text-sm leading-relaxed text-foreground/35">
-                    Text-to-speech. Ultra-low parameter TTS targeting 4x fewer parameters than
-                    comparable models. Phoneme-to-mel synthesis designed for real-time streaming
-                    on consumer hardware.
+                    Text-to-speech. Ultra-low parameter TTS — smaller than comparable models
+                    while targeting equal quality. Phoneme-to-mel synthesis designed for
+                    real-time streaming on consumer hardware.
                   </p>
                   <div className="mt-6 grid grid-cols-3 gap-2">
                     {[
-                      { v: "4x", l: "Fewer params" },
+                      { v: "~40M", l: "Parameters" },
                       { v: "24kHz", l: "Sample rate" },
                       { v: "M4 Pro", l: "Hardware" },
                     ].map((s) => (
@@ -491,7 +491,7 @@ export function LandingPage() {
                   </div>
                   <div className="flex flex-1 flex-col gap-3">
                     {[
-                      "1.15B unique parameters (2.3B effective)",
+                      "1B+ parameters",
                       "150,000 training steps",
                       "55,000 tokens/sec throughput",
                       "10 hours 45 minutes wall time",
