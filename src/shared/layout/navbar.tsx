@@ -230,7 +230,7 @@ export function Navbar() {
               {/* Dropdown */}
               {item.children && openDropdown === item.label && (
                 <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2">
-                  <div className={`rounded-xl border border-foreground/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl ${
+                  <div className={`animate-[dropdown-in_200ms_cubic-bezier(0.16,1,0.3,1)] rounded-xl border border-foreground/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl ${
                     item.children.length > 3 ? "w-[36rem] grid grid-cols-2 gap-1" : "w-72"
                   }`}>
                     {item.children.map((child) =>
@@ -274,7 +274,7 @@ export function Navbar() {
 
             {openDropdown === "__theme" && (
               <div className="absolute top-full right-0 pt-2">
-                <div className="w-80 grid grid-cols-2 gap-1 rounded-xl border border-foreground/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl">
+                <div className="w-80 grid grid-cols-2 gap-1 animate-[dropdown-in_200ms_cubic-bezier(0.16,1,0.3,1)] rounded-xl border border-foreground/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl">
                   {themeOptions.map((t) => {
                     const Icon = t.icon;
                     const active = theme === t.id;
