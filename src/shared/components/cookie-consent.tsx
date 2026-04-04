@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Check, X } from "lucide-react";
+
 
 const STORAGE_KEY = "aperture-cookie-consent";
 
