@@ -48,7 +48,7 @@ function PlaygroundGate() {
             Playground
           </h1>
           <p className="mx-auto mb-8 max-w-md text-lg text-foreground/30">
-            Chat with Aperture, Meridian, and Dantian models.
+            Interactive access to every model in the Aperture family.
             Sign in to start a conversation.
           </p>
           <div className="flex flex-col items-center gap-4">
