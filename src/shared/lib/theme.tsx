@@ -1,16 +1,16 @@
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
 
-export type Theme = "dark" | "light" | "midnight";
-
-const THEME_CYCLE: readonly Theme[] = ["dark", "midnight", "light"];
+export type Theme = "dark" | "light" | "cinnabar";
 
 interface ThemeContextValue {
   readonly theme: Theme;
+  readonly setTheme: (theme: Theme) => void;
   readonly toggleTheme: () => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: "dark",
+  setTheme: () => {},
   toggleTheme: () => {},
 });
 
@@ -19,7 +19,7 @@ export function useTheme(): ThemeContextValue {
 }
 
 function isValidTheme(value: string): value is Theme {
-  return value === "dark" || value === "light" || value === "midnight";
+  return value === "dark" || value === "light" || value === "cinnabar";
 }
 
 function getInitialTheme(): Theme {
@@ -34,22 +34,21 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove("dark", "light", "midnight");
+    root.classList.remove("dark", "light", "cinnabar");
     root.classList.add(theme);
-    // midnight uses dark mode CSS variables as base
-    if (theme === "midnight") root.classList.add("dark");
+    // cinnabar uses dark mode tailwind variant
+    if (theme === "cinnabar") root.classList.add("dark");
     localStorage.setItem("aperture-theme", theme);
   }, [theme]);
 
+  const setThemeValue = useCallback((t: Theme) => setTheme(t), []);
+
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const idx = THEME_CYCLE.indexOf(prev);
-      return THEME_CYCLE[(idx + 1) % THEME_CYCLE.length];
-    });
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   }, []);
 
   return (
-    <ThemeContext value={{ theme, toggleTheme }}>
+    <ThemeContext value={{ theme, setTheme: setThemeValue, toggleTheme }}>
       {children}
     </ThemeContext>
   );

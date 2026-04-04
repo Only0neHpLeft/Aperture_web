@@ -127,7 +127,7 @@ interface CommandItem {
 }
 
 function useCommands(): readonly CommandItem[] {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
 
   return useMemo(
     () => [
@@ -151,9 +151,11 @@ function useCommands(): readonly CommandItem[] {
       { id: "free", label: "Tier I — Free", desc: "Dantian + Qi, limited daily usage", group: "Tiers", icon: Sparkles, href: "/tiers" },
       { id: "pro", label: "Tier II — Pro", desc: "All models, higher rate limits", group: "Tiers", icon: Crown, href: "/tiers", badge: "Popular", badgeColor: "text-violet-400 bg-violet-400/10" },
       { id: "max", label: "Tier III — Max", desc: "Unlimited access, dedicated capacity", group: "Tiers", icon: Eye, href: "/tiers" },
-      { id: "theme", label: theme === "dark" ? "Switch to midnight" : theme === "midnight" ? "Switch to light" : "Switch to dark", desc: "Cycle color scheme", group: "Actions", icon: theme === "dark" ? Sparkles : theme === "midnight" ? Sun : Moon, action: toggleTheme },
+      { id: "theme-dark", label: "Dark theme", desc: "Switch to dark mode", group: "Theme", icon: Moon, action: () => setTheme("dark") },
+      { id: "theme-light", label: "Light theme", desc: "Switch to light mode", group: "Theme", icon: Sun, action: () => setTheme("light") },
+      { id: "theme-cinnabar", label: "Cinnabar theme", desc: "Alchemical dark with warm crimson tones", group: "Theme", icon: Sparkles, action: () => setTheme("cinnabar") },
     ],
-    [theme, toggleTheme],
+    [theme, setTheme],
   );
 }
 

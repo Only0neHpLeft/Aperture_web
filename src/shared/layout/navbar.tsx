@@ -23,7 +23,7 @@ import {
   Image,
   Brain,
 } from "lucide-react";
-import { useTheme } from "@/shared/lib/theme";
+import { useTheme, type Theme } from "@/shared/lib/theme";
 import { CommandPalette, useCommandPalette } from "./command-palette";
 
 // ── Nav structure ──────────────────────────────────────────────────
@@ -89,7 +89,7 @@ export function Navbar() {
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const router = useRouter();
-  const { theme, toggleTheme } = useTheme();
+  const { theme, setTheme } = useTheme();
   const cmdK = useCommandPalette();
 
   useEffect(() => {
@@ -237,15 +237,47 @@ export function Navbar() {
             </kbd>
           </button>
 
-          <button
-            onClick={toggleTheme}
-            className="rounded-full p-1.5 text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground"
-            aria-label="Cycle theme"
+          {/* Theme selector */}
+          <div
+            className="relative"
+            onMouseEnter={() => openMenu("__theme")}
+            onMouseLeave={closeMenu}
           >
-            {theme === "dark" && <Sparkles className="h-4 w-4" />}
-            {theme === "midnight" && <Sun className="h-4 w-4" />}
-            {theme === "light" && <Moon className="h-4 w-4" />}
-          </button>
+            <button className="flex items-center gap-1 rounded-full px-2 py-1.5 text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground">
+              {theme === "dark" && <Moon className="h-3.5 w-3.5" />}
+              {theme === "light" && <Sun className="h-3.5 w-3.5" />}
+              {theme === "cinnabar" && <Sparkles className="h-3.5 w-3.5" />}
+              <ChevronDown className={`h-3 w-3 transition-transform ${openDropdown === "__theme" ? "rotate-180" : ""}`} />
+            </button>
+
+            {openDropdown === "__theme" && (
+              <div className="absolute top-full right-0 pt-2">
+                <div className="w-44 rounded-xl border border-foreground/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl">
+                  {([
+                    { id: "dark" as Theme, label: "Dark", icon: Moon },
+                    { id: "light" as Theme, label: "Light", icon: Sun },
+                    { id: "cinnabar" as Theme, label: "Crimson", icon: Sparkles },
+                  ] as const).map((t) => {
+                    const Icon = t.icon;
+                    const active = theme === t.id;
+                    return (
+                      <button
+                        key={t.id}
+                        onClick={() => { setTheme(t.id); setOpenDropdown(null); }}
+                        className={`flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm transition-colors ${
+                          active ? "bg-foreground/[0.06] text-foreground" : "text-foreground/50 hover:bg-foreground/5 hover:text-foreground/70"
+                        }`}
+                      >
+                        <Icon className="h-4 w-4" />
+                        {t.label}
+                        {active && <span className="ml-auto text-[10px] text-foreground/30">Active</span>}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+          </div>
         </nav>
 
         {/* Mobile nav trigger */}
@@ -322,25 +354,41 @@ export function Navbar() {
         </div>
 
         {/* Bottom actions */}
-        <div className="mt-auto flex items-center justify-center gap-6 border-t border-foreground/[0.06] pt-8">
-          <button
-            onClick={toggleTheme}
-            className="flex items-center gap-2 text-sm text-foreground/40 transition-colors hover:text-foreground/60"
-          >
-            {theme === "dark" && <><Sparkles className="h-5 w-5" /> Midnight</>}
-            {theme === "midnight" && <><Sun className="h-5 w-5" /> Light</>}
-            {theme === "light" && <><Moon className="h-5 w-5" /> Dark</>}
-          </button>
+        <div className="mt-auto flex flex-col gap-6 border-t border-foreground/[0.06] pt-8">
+          <div className="flex items-center justify-center gap-2">
+            {([
+              { id: "dark" as Theme, label: "Dark", icon: Moon },
+              { id: "light" as Theme, label: "Light", icon: Sun },
+              { id: "cinnabar" as Theme, label: "Crimson", icon: Sparkles },
+            ] as const).map((t) => {
+              const Icon = t.icon;
+              const active = theme === t.id;
+              return (
+                <button
+                  key={t.id}
+                  onClick={() => setTheme(t.id)}
+                  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm transition-colors ${
+                    active
+                      ? "bg-foreground/[0.08] text-foreground"
+                      : "text-foreground/30 hover:text-foreground/50"
+                  }`}
+                >
+                  <Icon className="h-4 w-4" />
+                  {t.label}
+                </button>
+              );
+            })}
+          </div>
 
-          <div className="h-4 w-px bg-foreground/10" />
-
-          <button
-            onClick={() => { setMobileOpen(false); cmdK.setOpen(true); }}
-            className="flex items-center gap-1.5 text-sm text-foreground/40 transition-colors hover:text-foreground/60"
-          >
-            <Search className="h-4 w-4" />
-            Search
-          </button>
+          <div className="flex justify-center">
+            <button
+              onClick={() => { setMobileOpen(false); cmdK.setOpen(true); }}
+              className="flex items-center gap-1.5 text-sm text-foreground/30 transition-colors hover:text-foreground/50"
+            >
+              <Search className="h-4 w-4" />
+              Search
+            </button>
+          </div>
         </div>
       </div>
 

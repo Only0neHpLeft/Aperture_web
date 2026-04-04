@@ -428,9 +428,9 @@ function SidebarContent({
           <button
             onClick={toggleTheme}
             className="rounded-lg p-1.5 text-foreground/25 transition-colors hover:bg-foreground/[0.06] hover:text-foreground/50"
-            aria-label="Cycle theme"
+            aria-label="Toggle theme"
           >
-            {theme === "light" ? <Moon className="h-3.5 w-3.5" /> : theme === "midnight" ? <Sun className="h-3.5 w-3.5" /> : <Sparkles className="h-3.5 w-3.5" />}
+            {theme === "light" ? <Moon className="h-3.5 w-3.5" /> : theme === "cinnabar" ? <Sparkles className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
           </button>
         </div>
 
