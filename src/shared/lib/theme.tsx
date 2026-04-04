@@ -1,6 +1,9 @@
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
 
-export type Theme = "dark" | "light" | "cinnabar";
+export type Theme = "dark" | "light" | "cinnabar" | "jade" | "obsidian" | "amber" | "lotus";
+
+const ALL_THEMES: readonly Theme[] = ["dark", "light", "cinnabar", "jade", "obsidian", "amber", "lotus"];
+const DARK_VARIANTS: ReadonlySet<string> = new Set(["cinnabar", "jade", "obsidian", "amber", "lotus"]);
 
 interface ThemeContextValue {
   readonly theme: Theme;
@@ -19,7 +22,7 @@ export function useTheme(): ThemeContextValue {
 }
 
 function isValidTheme(value: string): value is Theme {
-  return value === "dark" || value === "light" || value === "cinnabar";
+  return ALL_THEMES.includes(value as Theme);
 }
 
 function getInitialTheme(): Theme {
@@ -34,10 +37,10 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove("dark", "light", "cinnabar");
+    for (const t of ALL_THEMES) root.classList.remove(t);
     root.classList.add(theme);
-    // cinnabar uses dark mode tailwind variant
-    if (theme === "cinnabar") root.classList.add("dark");
+    // colored themes use dark mode tailwind variant
+    if (DARK_VARIANTS.has(theme)) root.classList.add("dark");
     localStorage.setItem("aperture-theme", theme);
   }, [theme]);
 

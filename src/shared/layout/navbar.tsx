@@ -13,15 +13,20 @@ import {
   Crown,
   Cpu,
   Eye,
+  Flame,
   Gamepad2,
+  Gem,
   HelpCircle,
   Info,
   Map,
+  Palette,
   Search,
   Sparkles,
   Mic,
   Image,
   Brain,
+  Flower2,
+  Droplets,
 } from "lucide-react";
 import { useTheme, type Theme } from "@/shared/lib/theme";
 import { CommandPalette, useCommandPalette } from "./command-palette";
@@ -79,6 +84,18 @@ const navItems: NavItem[] = [
       { label: "FAQ", href: "/faq", desc: "Common questions answered", icon: HelpCircle },
     ],
   },
+];
+
+// ── Theme options ─────────────────────────────────────────────────
+
+const themeOptions: readonly { id: Theme; label: string; icon: React.ComponentType<{ className?: string }> }[] = [
+  { id: "dark", label: "Dark", icon: Moon },
+  { id: "light", label: "Light", icon: Sun },
+  { id: "cinnabar", label: "Cinnabar", icon: Flame },
+  { id: "jade", label: "Jade", icon: Gem },
+  { id: "obsidian", label: "Obsidian", icon: Droplets },
+  { id: "amber", label: "Amber", icon: Sun },
+  { id: "lotus", label: "Lotus", icon: Flower2 },
 ];
 
 // ── Navbar ──────────────────────────────────────────────────────────
@@ -243,21 +260,20 @@ export function Navbar() {
             onMouseEnter={() => openMenu("__theme")}
             onMouseLeave={closeMenu}
           >
-            <button className="flex items-center gap-1 rounded-full px-2 py-1.5 text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground">
-              {theme === "dark" && <Moon className="h-3.5 w-3.5" />}
-              {theme === "light" && <Sun className="h-3.5 w-3.5" />}
-              {theme === "cinnabar" && <Sparkles className="h-3.5 w-3.5" />}
-              <ChevronDown className={`h-3 w-3 transition-transform ${openDropdown === "__theme" ? "rotate-180" : ""}`} />
-            </button>
+            {(() => {
+              const ActiveIcon = themeOptions.find((t) => t.id === theme)?.icon ?? Palette;
+              return (
+                <button className="flex items-center gap-1 rounded-full px-2 py-1.5 text-foreground/50 transition-colors hover:bg-foreground/10 hover:text-foreground">
+                  <ActiveIcon className="h-3.5 w-3.5" />
+                  <ChevronDown className={`h-3 w-3 transition-transform ${openDropdown === "__theme" ? "rotate-180" : ""}`} />
+                </button>
+              );
+            })()}
 
             {openDropdown === "__theme" && (
               <div className="absolute top-full right-0 pt-2">
                 <div className="w-44 rounded-xl border border-foreground/10 bg-background/95 p-2 shadow-2xl backdrop-blur-xl">
-                  {([
-                    { id: "dark" as Theme, label: "Dark", icon: Moon },
-                    { id: "light" as Theme, label: "Light", icon: Sun },
-                    { id: "cinnabar" as Theme, label: "Cinnabar", icon: Sparkles },
-                  ] as const).map((t) => {
+                  {themeOptions.map((t) => {
                     const Icon = t.icon;
                     const active = theme === t.id;
                     return (
@@ -355,25 +371,21 @@ export function Navbar() {
 
         {/* Bottom actions */}
         <div className="mt-auto flex flex-col gap-6 border-t border-foreground/[0.06] pt-8">
-          <div className="flex items-center justify-center gap-2">
-            {([
-              { id: "dark" as Theme, label: "Dark", icon: Moon },
-              { id: "light" as Theme, label: "Light", icon: Sun },
-              { id: "cinnabar" as Theme, label: "Cinnabar", icon: Sparkles },
-            ] as const).map((t) => {
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {themeOptions.map((t) => {
               const Icon = t.icon;
               const active = theme === t.id;
               return (
                 <button
                   key={t.id}
                   onClick={() => setTheme(t.id)}
-                  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-sm transition-colors ${
+                  className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs transition-colors ${
                     active
                       ? "bg-foreground/[0.08] text-foreground"
                       : "text-foreground/30 hover:text-foreground/50"
                   }`}
                 >
-                  <Icon className="h-4 w-4" />
+                  <Icon className="h-3.5 w-3.5" />
                   {t.label}
                 </button>
               );

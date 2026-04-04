@@ -215,6 +215,150 @@ body:is(.cinnabar *) {
     #180e15;
 }
 
+.jade {
+  --background: #0a1510;
+  --foreground: #d0e8da;
+  --card: #0f1f18;
+  --card-foreground: #d0e8da;
+  --popover: #0f1f18;
+  --popover-foreground: #d0e8da;
+  --primary: #4ade80;
+  --primary-foreground: #0a1510;
+  --secondary: #142a1e;
+  --secondary-foreground: #d0e8da;
+  --muted: #112218;
+  --muted-foreground: #6a9a7a;
+  --accent: #1a3528;
+  --accent-foreground: #d0e8da;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgba(74, 222, 128, 0.12);
+  --input: rgba(74, 222, 128, 0.15);
+  --ring: #4ade80;
+  --glow-color: rgba(74, 222, 128, 0.04);
+  --playground-glow: rgba(74, 222, 128, 0.06);
+  --playground-dot: rgba(74, 222, 128, 0.1);
+  --canvas-r: 74;
+  --canvas-g: 222;
+  --canvas-b: 128;
+}
+
+.jade body,
+body:is(.jade *) {
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(20, 60, 35, 0.8) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 45% at 90% 0%, rgba(15, 50, 30, 0.6) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 30% at 50% 0%, rgba(18, 55, 32, 0.4) 0%, transparent 45%),
+    #0a1510;
+}
+
+.obsidian {
+  --background: #0a0e1a;
+  --foreground: #d0d5e8;
+  --card: #0f1428;
+  --card-foreground: #d0d5e8;
+  --popover: #0f1428;
+  --popover-foreground: #d0d5e8;
+  --primary: #818cf8;
+  --primary-foreground: #0a0e1a;
+  --secondary: #141a35;
+  --secondary-foreground: #d0d5e8;
+  --muted: #111730;
+  --muted-foreground: #6a70a0;
+  --accent: #1a2040;
+  --accent-foreground: #d0d5e8;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgba(129, 140, 248, 0.12);
+  --input: rgba(129, 140, 248, 0.15);
+  --ring: #818cf8;
+  --glow-color: rgba(129, 140, 248, 0.04);
+  --playground-glow: rgba(129, 140, 248, 0.06);
+  --playground-dot: rgba(129, 140, 248, 0.1);
+  --canvas-r: 129;
+  --canvas-g: 140;
+  --canvas-b: 248;
+}
+
+.obsidian body,
+body:is(.obsidian *) {
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(30, 25, 80, 0.8) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 45% at 85% 0%, rgba(25, 20, 70, 0.6) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 30% at 50% 0%, rgba(28, 22, 75, 0.4) 0%, transparent 45%),
+    #0a0e1a;
+}
+
+.amber {
+  --background: #141008;
+  --foreground: #e8dfd0;
+  --card: #1f1810;
+  --card-foreground: #e8dfd0;
+  --popover: #1f1810;
+  --popover-foreground: #e8dfd0;
+  --primary: #fbbf24;
+  --primary-foreground: #141008;
+  --secondary: #2a2010;
+  --secondary-foreground: #e8dfd0;
+  --muted: #221a0e;
+  --muted-foreground: #a09068;
+  --accent: #352818;
+  --accent-foreground: #e8dfd0;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgba(251, 191, 36, 0.12);
+  --input: rgba(251, 191, 36, 0.15);
+  --ring: #fbbf24;
+  --glow-color: rgba(251, 191, 36, 0.04);
+  --playground-glow: rgba(251, 191, 36, 0.06);
+  --playground-dot: rgba(251, 191, 36, 0.1);
+  --canvas-r: 251;
+  --canvas-g: 191;
+  --canvas-b: 36;
+}
+
+.amber body,
+body:is(.amber *) {
+  background:
+    radial-gradient(ellipse 80% 50% at 10% 0%, rgba(60, 40, 10, 0.8) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 45% at 90% 0%, rgba(50, 35, 8, 0.6) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 30% at 50% 0%, rgba(55, 38, 10, 0.4) 0%, transparent 45%),
+    #141008;
+}
+
+.lotus {
+  --background: #100a18;
+  --foreground: #dcd0e8;
+  --card: #1a1228;
+  --card-foreground: #dcd0e8;
+  --popover: #1a1228;
+  --popover-foreground: #dcd0e8;
+  --primary: #c084fc;
+  --primary-foreground: #100a18;
+  --secondary: #221438;
+  --secondary-foreground: #dcd0e8;
+  --muted: #1a1030;
+  --muted-foreground: #8a6aa0;
+  --accent: #281a40;
+  --accent-foreground: #dcd0e8;
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: rgba(192, 132, 252, 0.12);
+  --input: rgba(192, 132, 252, 0.15);
+  --ring: #c084fc;
+  --glow-color: rgba(192, 132, 252, 0.04);
+  --playground-glow: rgba(192, 132, 252, 0.06);
+  --playground-dot: rgba(192, 132, 252, 0.1);
+  --canvas-r: 192;
+  --canvas-g: 132;
+  --canvas-b: 252;
+}
+
+.lotus body,
+body:is(.lotus *) {
+  background:
+    radial-gradient(ellipse 80% 50% at 15% 0%, rgba(50, 20, 80, 0.8) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 45% at 85% 0%, rgba(40, 15, 65, 0.6) 0%, transparent 50%),
+    radial-gradient(ellipse 100% 30% at 50% 0%, rgba(45, 18, 70, 0.4) 0%, transparent 45%),
+    #100a18;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
