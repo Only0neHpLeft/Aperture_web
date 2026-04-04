@@ -9,7 +9,7 @@ export function CookieConsent() {
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
     if (!stored) {
-      const timer = setTimeout(() => setVisible(true), 300);
+      const timer = setTimeout(() => setVisible(true), 100);
       return () => clearTimeout(timer);
     }
   }, []);
