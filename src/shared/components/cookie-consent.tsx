@@ -40,38 +40,12 @@ export function CookieConsent() {
     <AnimatePresence>
       {visible && (
         <motion.div
-          className="fixed right-4 bottom-4 z-50 w-80 overflow-hidden rounded-2xl border border-foreground/[0.08] bg-background/80 shadow-2xl backdrop-blur-xl"
+          className="fixed right-4 bottom-4 z-50 w-80 rounded-2xl border border-foreground/[0.08] bg-background/80 shadow-2xl backdrop-blur-xl"
           initial={{ opacity: 0, x: 100, filter: "blur(4px)" }}
           animate={{ opacity: 1, x: 0, filter: "blur(0px)" }}
           exit={exitVariants[dismissType ?? "default"]}
           transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
         >
-          {/* Feedback flash overlay */}
-          <AnimatePresence>
-            {dismissType && (
-              <motion.div
-                className={`absolute inset-0 z-10 flex items-center justify-center ${
-                  dismissType === "accepted" ? "bg-emerald-500/10" : "bg-foreground/5"
-                }`}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.2 }}
-              >
-                <motion.div
-                  initial={{ scale: 0, opacity: 0 }}
-                  animate={{ scale: 1, opacity: 1 }}
-                  transition={{ duration: 0.3, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  {dismissType === "accepted" ? (
-                    <Check className="h-6 w-6 text-emerald-400" />
-                  ) : (
-                    <X className="h-6 w-6 text-foreground/30" />
-                  )}
-                </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
           <div className="p-5">
             <p className="mb-1 text-sm font-semibold text-foreground">
               Cookies
@@ -83,20 +57,28 @@ export function CookieConsent() {
               </a>
             </p>
             <div className="flex gap-2">
-              <button
+              <motion.button
                 onClick={handleAccept}
                 disabled={dismissType !== null}
-                className="flex-1 rounded-full bg-foreground px-4 py-2 text-xs font-medium text-background transition-all hover:bg-foreground/90 disabled:opacity-50"
+                className="flex-1 flex items-center justify-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-xs font-medium text-background transition-colors hover:bg-foreground/90 disabled:pointer-events-none"
+                whileTap={{ scale: 0.95 }}
+                animate={dismissType === "accepted" ? { backgroundColor: "rgb(16 185 129)", scale: [1, 1.05, 1] } : {}}
+                transition={{ duration: 0.3 }}
               >
-                Accept
-              </button>
-              <button
+                {dismissType === "accepted" ? <Check className="h-3.5 w-3.5" /> : null}
+                {dismissType === "accepted" ? "Done" : "Accept"}
+              </motion.button>
+              <motion.button
                 onClick={handleDecline}
                 disabled={dismissType !== null}
-                className="flex-1 rounded-full border border-foreground/[0.08] px-4 py-2 text-xs font-medium text-foreground/50 transition-all hover:border-foreground/15 hover:text-foreground/70 disabled:opacity-50"
+                className="flex-1 flex items-center justify-center gap-1.5 rounded-full border border-foreground/[0.08] px-4 py-2 text-xs font-medium text-foreground/50 transition-colors hover:border-foreground/15 hover:text-foreground/70 disabled:pointer-events-none"
+                whileTap={{ scale: 0.95 }}
+                animate={dismissType === "declined" ? { opacity: 0.4, scale: [1, 0.97, 0.97] } : {}}
+                transition={{ duration: 0.3 }}
               >
-                Decline
-              </button>
+                {dismissType === "declined" ? <X className="h-3.5 w-3.5" /> : null}
+                {dismissType === "declined" ? "OK" : "Decline"}
+              </motion.button>
             </div>
           </div>
         </motion.div>
