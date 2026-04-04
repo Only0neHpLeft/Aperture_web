@@ -131,7 +131,9 @@ function useCommands(): readonly CommandItem[] {
 
   return useMemo(
     () => [
-      { id: "playground", label: "Playground", desc: "Interactive chat with all Aperture models", group: "Navigate", icon: Gamepad2, badge: "Try it", badgeColor: "text-emerald-400 bg-emerald-400/10" },
+      { id: "playground", label: "Playground", desc: "Interactive chat with all Aperture models", group: "Navigate", icon: Gamepad2, href: "/playground", badge: "Try it", badgeColor: "text-emerald-400 bg-emerald-400/10" },
+      { id: "docs", label: "Docs", desc: "API reference, model cards, and guides", group: "Navigate", icon: BookOpen, href: "/docs", badge: "Soon", badgeColor: "text-foreground/40 bg-foreground/[0.06]" },
+      { id: "status", label: "Status", desc: "Model availability and API health", group: "Navigate", icon: BarChart3, href: "/status" },
       { id: "tiers", label: "Pricing & Tiers", desc: "Compare Free, Pro, and Max plans", group: "Navigate", icon: Crown, href: "/tiers" },
       { id: "benchmarks", label: "Benchmarks", desc: "Performance comparisons", group: "Navigate", icon: BarChart3, href: "/benchmarks" },
       { id: "changelog", label: "Changelog", desc: "Version history and release notes", group: "Navigate", icon: BookOpen, href: "/changelog" },

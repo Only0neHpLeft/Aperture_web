@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Link, useRouter } from "@tanstack/react-router";
 import {
+  Activity,
   Menu,
   X,
   Sun,
@@ -46,6 +47,8 @@ const navItems: NavItem[] = [
     label: "Products",
     children: [
       { label: "Playground", href: "/playground", desc: "Interactive chat with all Aperture models", icon: Gamepad2, badge: "Try it", badgeColor: "text-emerald-400 bg-emerald-400/10" },
+      { label: "Docs", href: "/docs", desc: "API reference, model cards, and guides", icon: BookOpen, badge: "Soon", badgeColor: "text-foreground/40 bg-foreground/[0.06]" },
+      { label: "Status", href: "/status", desc: "Model availability and API health", icon: Activity },
     ],
   },
   {

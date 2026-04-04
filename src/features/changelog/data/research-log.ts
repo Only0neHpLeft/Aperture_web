@@ -71,6 +71,15 @@ export const researchLog: readonly ModelTrack[] = [
     ],
   },
   {
+    name: "Qi", version: "0.1", scale: "~40M", status: "Research",
+    purpose: "Text-to-speech — ultra-low parameter phoneme-to-mel synthesis",
+    narrative: "Qi targets 4x fewer unique parameters than comparable TTS models like Kokoro (82M). Designed for phoneme-to-mel synthesis at 24kHz with real-time streaming on consumer hardware. Training on LJSpeech as baseline, extensible to multi-speaker datasets. Same training framework as Meridian and Aperture.",
+    entries: [
+      { hash: "q.cfg", eval: "—", note: "Architecture defined. ~20M unique, ~40M effective parameters." },
+      { hash: "q.data", eval: "—", note: "LJSpeech dataset prepared. 24kHz, 80-bin mel spectrograms." },
+    ],
+  },
+  {
     name: "Aperture", version: "0.2", scale: "1B+", status: "Planned",
     purpose: "Extended training — larger dataset, proper stopping criteria",
     entries: [

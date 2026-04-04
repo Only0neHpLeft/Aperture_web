@@ -1,6 +1,6 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef, useState, Suspense, lazy } from "react";
-import { Aperture, Cpu, Eye, ArrowRight, ChevronDown, ArrowUpRight, Check } from "lucide-react";
+import { Aperture, Cpu, Eye, Mic, ArrowRight, ChevronDown, ArrowUpRight, Check } from "lucide-react";
 import { BlurFade } from "@/shared/ui/blur-fade";
 import { BorderBeam } from "@/shared/ui/border-beam";
 import { AnimatedCounter } from "@/features/landing/components/animated-counter";
@@ -262,7 +262,7 @@ export function LandingPage() {
               viewport={{ once: true }}
               transition={{ duration: 0.5 }}
             >
-              Three models, one architecture
+              Four models, one architecture
             </motion.p>
             <h2 className="mb-12 text-3xl font-bold tracking-tight text-foreground sm:mb-16 sm:text-5xl">
               Models
@@ -339,8 +339,8 @@ export function LandingPage() {
             </GlowCard>
           </BlurFade>
 
-          {/* Meridian + Dantian */}
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+          {/* Meridian + Dantian + Qi */}
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             <BlurFade delay={0.25} inView>
               <GlowCard>
                 <div className="flex h-full flex-col p-8">
@@ -397,6 +397,40 @@ export function LandingPage() {
                       { v: "5,000x", l: "Memory saved" },
                       { v: "14h", l: "Overnight train" },
                       { v: "0", l: "Code changes" },
+                    ].map((s) => (
+                      <div key={s.l} className="rounded-lg border border-foreground/[0.04] bg-foreground/[0.02] px-3 py-2.5 text-center">
+                        <p className="font-mono text-sm font-bold text-foreground">{s.v}</p>
+                        <p className="mt-0.5 text-[10px] text-foreground/25">{s.l}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </GlowCard>
+            </BlurFade>
+
+            <BlurFade delay={0.35} inView>
+              <GlowCard>
+                <div className="flex h-full flex-col p-8">
+                  <div className="mb-4 flex items-center gap-3">
+                    <motion.div whileHover={{ rotate: 90 }} transition={{ duration: 0.3 }}>
+                      <Mic className="h-5 w-5 text-foreground/30" />
+                    </motion.div>
+                    <span className="rounded-full border border-sky-400/20 bg-sky-400/5 px-2.5 py-0.5 text-[11px] font-medium uppercase tracking-wider text-sky-400/60">
+                      New
+                    </span>
+                  </div>
+                  <h3 className="text-2xl font-semibold text-foreground">Qi</h3>
+                  <p className="mt-1 font-mono text-sm text-foreground/25">~20M unique — ~40M effective</p>
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-foreground/35">
+                    Text-to-speech. Ultra-low parameter TTS targeting 4x fewer parameters than
+                    comparable models. Phoneme-to-mel synthesis designed for real-time streaming
+                    on consumer hardware.
+                  </p>
+                  <div className="mt-6 grid grid-cols-3 gap-2">
+                    {[
+                      { v: "4x", l: "Fewer params" },
+                      { v: "24kHz", l: "Sample rate" },
+                      { v: "M4 Pro", l: "Hardware" },
                     ].map((s) => (
                       <div key={s.l} className="rounded-lg border border-foreground/[0.04] bg-foreground/[0.02] px-3 py-2.5 text-center">
                         <p className="font-mono text-sm font-bold text-foreground">{s.v}</p>

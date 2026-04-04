@@ -1,5 +1,5 @@
 import type { LucideIcon } from "lucide-react";
-import { Aperture, Cpu, Eye } from "lucide-react";
+import { Aperture, Cpu, Eye, Mic } from "lucide-react";
 
 export interface Milestone {
   readonly name: string;
@@ -28,6 +28,7 @@ export const milestones: readonly Milestone[] = [
   { name: "Meridian", version: "0.1", scale: "50M", status: "Proven", purpose: "Apple Silicon validated" },
   { name: "Aperture", version: "0.1", scale: "1B", status: "Complete", purpose: "3 phases, ~$250 total" },
   { name: "Dantian", version: "0.1", scale: "80M", status: "Research", purpose: "Vision generation" },
+  { name: "Qi", version: "0.1", scale: "~40M", status: "Research", purpose: "Text-to-speech" },
   { name: "Aperture", version: "0.2", scale: "1B+", status: "Planned", purpose: "Extended training" },
   { name: "Dantian", version: "0.2", scale: "1B+", status: "Planned", purpose: "Video + defense" },
   { name: "Aperture", version: "1.0", scale: "50B+", status: "Planned", purpose: "Frontier" },
@@ -57,4 +58,5 @@ export const modelIdentities: readonly ModelIdentity[] = [
   { name: "Aperture", icon: Aperture, scale: "1B+", status: "Complete", tagline: "Language model" },
   { name: "Meridian", icon: Cpu, scale: "50M", status: "Proven", tagline: "Apple Silicon validated" },
   { name: "Dantian", icon: Eye, scale: "80M", status: "Research", tagline: "Vision generation" },
+  { name: "Qi", icon: Mic, scale: "~40M", status: "Research", tagline: "Text-to-speech" },
 ];
