@@ -78,6 +78,7 @@ const navItems: NavItem[] = [
     label: "Resources",
     children: [
       { label: "Benchmarks", href: "/benchmarks", desc: "Performance vs. GPT-4, Llama, Stable Diffusion", icon: BarChart3 },
+      { label: "Blog", href: "/blog", desc: "Technical writeups and deep-dives", icon: BookOpen, badge: "New", badgeColor: "text-emerald-400 bg-emerald-400/10" },
       { label: "Roadmap", href: "/#roadmap", desc: "Upcoming features and milestones", icon: Map },
       { label: "Changelog", href: "/changelog", desc: "Version history and release notes", icon: BookOpen },
       { label: "About", href: "/about", desc: "The team and mission behind Aperture", icon: Info },

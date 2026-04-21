@@ -137,6 +137,7 @@ function useCommands(): readonly CommandItem[] {
       { id: "tiers", label: "Pricing & Tiers", desc: "Compare Free, Pro, and Max plans", group: "Navigate", icon: Crown, href: "/tiers" },
       { id: "benchmarks", label: "Benchmarks", desc: "Performance comparisons", group: "Navigate", icon: BarChart3, href: "/benchmarks" },
       { id: "changelog", label: "Changelog", desc: "Version history and release notes", group: "Navigate", icon: BookOpen, href: "/changelog" },
+      { id: "blog", label: "Blog", desc: "Technical writeups and deep-dives", group: "Navigate", icon: BookOpen, href: "/blog" },
       { id: "about", label: "About", desc: "The team and mission behind Aperture", group: "Navigate", icon: Info, href: "/about" },
       { id: "faq", label: "FAQ", desc: "Common questions answered", group: "Navigate", icon: Info, href: "/faq" },
       { id: "privacy", label: "Privacy Policy", desc: "How we handle your data", group: "Legal", icon: Info, href: "/privacy" },
