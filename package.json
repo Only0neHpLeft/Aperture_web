@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "dev:server": ".venv/bin/python -m uvicorn server.app:app --host 127.0.0.1 --port 8420 --reload",
-    "dev:all": "bun run dev:server & bun run dev",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "lighthouse": "lighthouse http://localhost:4173 --output=html --output-path=./lighthouse.report.html --chrome-flags=\"--headless\" --view"
   },
   "dependencies": {
     "@base-ui/react": "^1.3.0",
@@ -35,20 +36,27 @@
     "@eslint/js": "^9.39.4",
     "@tailwindcss/vite": "^4.2.2",
     "@tanstack/router-plugin": "^1.167.8",
+    "@testing-library/jest-dom": "^6",
+    "@testing-library/react": "^16",
+    "@testing-library/user-event": "^14",
     "@types/node": "^24.12.0",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
+    "@vitest/coverage-v8": "^2",
     "eslint": "^9.39.4",
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
+    "happy-dom": "^15",
+    "jsdom": "^25",
     "lighthouse": "^13.0.3",
+    "shadcn": "^4.1.1",
     "tailwindcss": "^4.2.2",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.57.0",
     "vite": "^8.0.1",
-    "shadcn": "^4.1.1",
-    "vite-bundle-visualizer": "^1.2.1"
+    "vite-bundle-visualizer": "^1.2.1",
+    "vitest": "^2"
   }
 }

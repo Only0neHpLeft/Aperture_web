@@ -10,8 +10,6 @@
 
 # Dependencies
 node_modules
-.venv/
-__pycache__/
 
 # Build
 dist
