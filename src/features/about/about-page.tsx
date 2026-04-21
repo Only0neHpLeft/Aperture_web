@@ -4,6 +4,7 @@ import { Aperture, ArrowRight } from "lucide-react";
 import { BlurFade } from "@/shared/ui/blur-fade";
 import { GlowCard } from "@/shared/components/glow-card";
 import { milestones } from "@/shared/data/models";
+import { RepoStats } from "@/features/about/components/repo-stats";
 
 const principles = [
   {
@@ -139,6 +140,13 @@ export function AboutPage() {
               </div>
             </div>
           </GlowCard>
+        </BlurFade>
+
+        {/* Live GitHub stats */}
+        <BlurFade delay={0.45} inView>
+          <div className="mt-4">
+            <RepoStats />
+          </div>
         </BlurFade>
 
         {/* CTA */}

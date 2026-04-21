@@ -11,6 +11,7 @@ import {
   aperture1BLossCurve, meridianLossCurve,
   costComparison, scalingData,
 } from "@/features/benchmarks/data/benchmarks";
+import { PeerModels } from "@/features/benchmarks/components/peer-models";
 
 type LossTab = "aperture" | "meridian";
 
@@ -262,6 +263,26 @@ export function BenchmarksPage() {
                 </div>
               </GlowCard>
             ))}
+          </div>
+        </BlurFade>
+
+        {/* Peer models — fetched from HuggingFace Hub */}
+        <BlurFade delay={0.4} inView>
+          <div className="mt-16">
+            <div className="mb-6">
+              <p className="mb-2 text-sm font-medium uppercase tracking-widest text-foreground/30">
+                Peer landscape
+              </p>
+              <h2 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                Meridian vs the neighborhood
+              </h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-foreground/40">
+                Live adoption signals from the HuggingFace Hub API. Meridian is our
+                frontier reference — we hold it against Bonsai (1-bit compressed),
+                SmolLM (same parameter class), and the 1B-class public baselines.
+              </p>
+            </div>
+            <PeerModels />
           </div>
         </BlurFade>
       </div>
