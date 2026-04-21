@@ -7,6 +7,8 @@ import {
   ImagePlus,
   ArrowUp,
   Square,
+  Share2,
+  Check,
 } from "lucide-react";
 import { usePlayground } from "@/features/playground/lib/store";
 import { useTextareaHeight } from "@/features/playground/hooks/use-textarea-height";
@@ -15,6 +17,9 @@ import { ModelSelector } from "./model-selector";
 interface ChatInputProps {
   readonly onSend: (text: string) => void;
   readonly onStop: () => void;
+  readonly onShare?: () => void;
+  readonly canShare?: boolean;
+  readonly shareStatus?: "idle" | "copied" | "too-large";
 }
 
 const MAX_TEXTAREA_HEIGHT = 200;
@@ -49,7 +54,7 @@ function buildFooterSummary(
   return parts.join(" · ");
 }
 
-export function ChatInput({ onSend, onStop }: ChatInputProps) {
+export function ChatInput({ onSend, onStop, onShare, canShare, shareStatus }: ChatInputProps) {
   const {
     settings,
     generating,
@@ -192,6 +197,32 @@ export function ChatInput({ onSend, onStop }: ChatInputProps) {
         )}
 
         <div className="flex-1" />
+
+        {canShare && onShare && (
+          <button
+            type="button"
+            onClick={onShare}
+            disabled={generating}
+            title={
+              shareStatus === "too-large"
+                ? "Conversation too long to share via URL"
+                : shareStatus === "copied"
+                  ? "Link copied"
+                  : "Copy a read-only link to this conversation"
+            }
+            className={`flex items-center gap-1 rounded-md px-1.5 py-1.5 text-xs transition-colors disabled:cursor-not-allowed disabled:opacity-30 ${
+              shareStatus === "copied"
+                ? "text-emerald-400/80"
+                : shareStatus === "too-large"
+                  ? "text-rose-400/60"
+                  : "text-foreground/40 hover:bg-foreground/6 hover:text-foreground/60"
+            }`}
+            aria-label="Share conversation"
+          >
+            {shareStatus === "copied" ? <Check className="size-3.5" /> : <Share2 className="size-3.5" />}
+            <span className="font-mono">{shareStatus === "copied" ? "copied" : "share"}</span>
+          </button>
+        )}
 
         {generating ? (
           <button
