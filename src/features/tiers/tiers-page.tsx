@@ -1,4 +1,4 @@
-import { Check, X, Sparkles, Crown, Eye, Brain, Cpu, Image, Mic } from "lucide-react";
+import { Check, X, Sparkles, Crown, Eye } from "lucide-react";
 
 // ── Tier data ──────────────────────────────────────────────────────
 
@@ -76,35 +76,6 @@ const tiers: Tier[] = [
       { text: "Dedicated compute allocation", included: true },
     ],
     cta: "Go Max",
-  },
-];
-
-// ── Models reference ───────────────────────────────────────────────
-
-const models = [
-  {
-    name: "Aperture",
-    desc: "1B+ text generation. Reasoning, tool use, long context. GPU-accelerated.",
-    icon: Brain,
-    params: "1B+",
-  },
-  {
-    name: "Meridian",
-    desc: "Aperture on CPU. Same architecture, optimized for local inference without GPU.",
-    icon: Cpu,
-    params: "1B+",
-  },
-  {
-    name: "Dantian",
-    desc: "Vision generation. Face synthesis, image creation, visual understanding.",
-    icon: Image,
-    params: "80M–1.2B",
-  },
-  {
-    name: "Qi",
-    desc: "Voice — TTS + ASR. Ultra-low parameter speech with recursive depth.",
-    icon: Mic,
-    params: "52M",
   },
 ];
 
@@ -191,47 +162,7 @@ export function TiersPage() {
         })}
       </div>
 
-      {/* Models section */}
-      <div className="py-32">
-        <div className="text-center">
-          <p className="mb-4 font-mono text-sm text-foreground/30">
-            THE FAMILY
-          </p>
-          <h2 className="text-3xl font-bold tracking-tight text-foreground">
-            Four models, one architecture
-          </h2>
-          <p className="mx-auto mt-4 max-w-lg text-base text-foreground/35">
-            Every model shares the same diffusion foundation — a single
-            architecture, purpose-built heads. Different tasks, same spine.
-          </p>
-        </div>
-
-        <div className="mt-16 grid grid-cols-2 gap-3">
-          {models.map((m, i) => {
-            const Icon = m.icon;
-            return (
-              <div
-                key={m.name}
-                className="flex flex-col items-center justify-center rounded-xl border border-foreground/[0.04] bg-foreground/[0.02] p-5 text-center transition-colors hover:border-foreground/10 animate-[fade-up_0.6s_cubic-bezier(0.16,1,0.3,1)_both]"
-                style={{ animationDelay: `${i * 80 + 600}ms` }}
-              >
-                <Icon className="mb-3 h-5 w-5 text-foreground/25" />
-                <h3 className="text-base font-semibold text-foreground">
-                  {m.name}
-                </h3>
-                <span className="mt-0.5 font-mono text-[11px] text-foreground/25">
-                  {m.params}
-                </span>
-                <p className="mt-2 text-sm leading-relaxed text-foreground/35">
-                  {m.desc}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* FAQ / bottom note */}
+      {/* Footer / bottom note */}
       <div className="py-16 text-center">
         <p className="text-sm text-foreground/20">
           All tiers include access to the Playground. Models are served via shared
