@@ -1,56 +1,22 @@
 import { motion, useScroll, useTransform } from "motion/react";
-import { useRef, useState, Suspense, lazy } from "react";
-import { Aperture, Cpu, Eye, Mic, ArrowRight, ChevronDown, ArrowUpRight, Check } from "lucide-react";
+import { useRef, Suspense, lazy } from "react";
+import { Aperture, Cpu, Eye, Mic, ArrowRight, ChevronDown } from "lucide-react";
 import { BlurFade } from "@/shared/ui/blur-fade";
 import { BorderBeam } from "@/shared/ui/border-beam";
 import { AnimatedCounter } from "@/features/landing/components/animated-counter";
 import { GlowCard } from "@/shared/components/glow-card";
+import { WaitlistForm } from "@/shared/components/waitlist-form";
 
 const ParticleFormation = lazy(() =>
   import("@/features/landing/components/particle-formation").then((m) => ({ default: m.ParticleFormation }))
 );
+const LiveDemo = lazy(() =>
+  import("@/features/landing/components/live-demo").then((m) => ({ default: m.LiveDemo }))
+);
+const DfmCanvas = lazy(() =>
+  import("@/features/landing/components/dfm-canvas").then((m) => ({ default: m.DfmCanvas }))
+);
 import { milestones, provenResults } from "@/shared/data/models";
-
-function WaitlistForm() {
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
-
-  function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    if (!email.trim()) return;
-    // TODO: Wire to backend when ready
-    setSubmitted(true);
-  }
-
-  if (submitted) {
-    return (
-      <div className="flex items-center justify-center gap-2 rounded-full border border-foreground/10 bg-foreground/[0.03] px-6 py-3">
-        <Check className="h-4 w-4 text-foreground/40" />
-        <span className="text-sm text-foreground/40">You're on the list.</span>
-      </div>
-    );
-  }
-
-  return (
-    <form onSubmit={handleSubmit} className="flex gap-2">
-      <input
-        type="email"
-        required
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-        placeholder="your@email.com"
-        className="flex-1 rounded-full border border-foreground/10 bg-foreground/[0.03] px-5 py-3 text-sm text-foreground placeholder:text-foreground/25 focus:border-foreground/20 focus:outline-none"
-      />
-      <button
-        type="submit"
-        className="flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-all hover:bg-foreground/90 hover:shadow-lg hover:shadow-foreground/10"
-      >
-        Notify me
-        <ArrowUpRight className="h-3.5 w-3.5" />
-      </button>
-    </form>
-  );
-}
 
 export function LandingPage() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -236,6 +202,84 @@ export function LandingPage() {
                 </div>
               </GlowCard>
             </div>
+          </BlurFade>
+        </div>
+      </section>
+
+      {/* ── Divider ── */}
+      <div className="mx-auto max-w-6xl px-6">
+        <motion.div
+          className="h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        />
+      </div>
+
+      {/* ── DFM in motion — interactive visualizer ────────── */}
+      <section id="dfm-visual" className="px-6 py-32">
+        <div className="mx-auto max-w-6xl">
+          <BlurFade delay={0.1} inView>
+            <motion.p
+              className="mb-3 text-sm font-medium uppercase tracking-widest text-foreground/30"
+              initial={{ x: -20 }}
+              whileInView={{ x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              Watch the process
+            </motion.p>
+            <h2 className="mb-6 text-3xl font-bold tracking-tight text-foreground sm:text-5xl">
+              Noise to meaning, step by step
+            </h2>
+            <p className="mb-12 max-w-2xl text-lg leading-relaxed text-foreground/35">
+              Hit play. Every cell is one token position — noise resolves to coherent
+              output as the denoising steps progress. The whole sequence moves at once.
+            </p>
+          </BlurFade>
+
+          <BlurFade delay={0.2} inView>
+            <Suspense fallback={<div className="h-[420px] rounded-2xl border border-foreground/[0.04] bg-foreground/[0.01]" />}>
+              <DfmCanvas />
+            </Suspense>
+          </BlurFade>
+        </div>
+      </section>
+
+      {/* ── Divider ── */}
+      <div className="mx-auto max-w-6xl px-6">
+        <motion.div
+          className="h-px bg-gradient-to-r from-transparent via-foreground/10 to-transparent"
+          initial={{ scaleX: 0 }}
+          whileInView={{ scaleX: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        />
+      </div>
+
+      {/* ── Live demo — unauthenticated single-shot ────────── */}
+      <section id="try-it" className="px-6 py-32">
+        <div className="mx-auto max-w-6xl">
+          <BlurFade delay={0.1} inView>
+            <motion.p
+              className="mb-3 text-sm font-medium uppercase tracking-widest text-foreground/30"
+              initial={{ x: -20 }}
+              whileInView={{ x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              Try it — no sign-up
+            </motion.p>
+            <h2 className="mb-12 text-3xl font-bold tracking-tight text-foreground sm:mb-16 sm:text-5xl">
+              See it run
+            </h2>
+          </BlurFade>
+
+          <BlurFade delay={0.2} inView>
+            <Suspense fallback={<div className="h-[420px] rounded-2xl border border-foreground/[0.04] bg-foreground/[0.01]" />}>
+              <LiveDemo />
+            </Suspense>
           </BlurFade>
         </div>
       </section>
@@ -519,45 +563,87 @@ export function LandingPage() {
               </GlowCard>
             </BlurFade>
 
-            {/* Them */}
+            {/* Them — Named peers */}
             <BlurFade delay={0.2} inView>
               <GlowCard>
                 <div className="flex h-full flex-col p-8 lg:p-10">
                   <p className="mb-6 text-xs font-semibold uppercase tracking-widest text-foreground/40">
-                    Typical 1B training
+                    Peer training runs
                   </p>
-                  <div className="mb-8">
-                    <p className="text-4xl font-bold tracking-tighter text-foreground sm:text-6xl/20">
-                      $10K+
-                    </p>
-                  </div>
-                  <div className="flex flex-1 flex-col gap-3">
-                    {[
-                      "Multi-GPU cluster required",
-                      "Weeks of iteration to find hyperparams",
-                      "Full backprop memory overhead",
-                      "Cloud-locked — can't train locally",
-                      "Framework-specific, hard to port",
-                      "Separate vision and language codebases",
-                      "Hyperparameter sweeps alone cost more",
-                    ].map((item, i) => (
+                  <div className="flex flex-1 flex-col gap-0">
+                    {([
+                      { name: "TinyLlama 1.1B", cost: "~$1.5K", hw: "16× A100", note: "Authors' public figure" },
+                      { name: "OLMo 1B",        cost: "~$10-20K", hw: "64× A100", note: "AI2, full training logs" },
+                      { name: "Pythia 1B",      cost: "Undisclosed", hw: "Cluster", note: "EleutherAI academic ref." },
+                      { name: "Llama 3.2 1B",   cost: "Undisclosed", hw: "Meta-scale", note: "Part of Llama 3 sweep" },
+                    ]).map((peer, i) => (
                       <motion.div
-                        key={item}
-                        className="flex items-start gap-2"
+                        key={peer.name}
+                        className={`flex items-baseline justify-between gap-4 py-3.5 ${i > 0 ? "border-t border-foreground/[0.04]" : ""}`}
                         initial={{ opacity: 0, x: -10 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
-                        transition={{ delay: 0.25 + i * 0.04, duration: 0.3 }}
+                        transition={{ delay: 0.25 + i * 0.06, duration: 0.3 }}
                       >
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-foreground/15" />
-                        <span className="text-sm text-foreground/20">{item}</span>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium text-foreground/60">{peer.name}</p>
+                          <p className="mt-0.5 text-[11px] text-foreground/25">{peer.note}</p>
+                        </div>
+                        <div className="text-right">
+                          <p className="font-mono text-sm font-semibold text-foreground/50">{peer.cost}</p>
+                          <p className="mt-0.5 font-mono text-[11px] text-foreground/25">{peer.hw}</p>
+                        </div>
                       </motion.div>
                     ))}
                   </div>
+
+                  <p className="mt-6 text-xs leading-relaxed text-foreground/30">
+                    Even the cheapest published peer runs ~6× our cost. Half of them never disclosed the number.
+                  </p>
                 </div>
               </GlowCard>
             </BlurFade>
           </div>
+
+          {/* Peer footnote — same-scale neighbors for Qi and compressed-LLM work */}
+          <BlurFade delay={0.3} inView>
+            <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
+              <GlowCard>
+                <div className="flex items-start gap-4 p-6">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-foreground/[0.06] bg-foreground/[0.03]">
+                    <Mic className="h-4 w-4 text-foreground/40" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-foreground/30">
+                      Voice neighborhood
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-foreground/50">
+                      <span className="font-medium text-foreground/70">Qi 52M</span> sits next to
+                      {" "}<span className="font-medium text-foreground/70">Kokoro 82M</span> — both targeting laptop-scale TTS.
+                      Qi adds ASR from the same backbone.
+                    </p>
+                  </div>
+                </div>
+              </GlowCard>
+              <GlowCard>
+                <div className="flex items-start gap-4 p-6">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-foreground/[0.06] bg-foreground/[0.03]">
+                    <Cpu className="h-4 w-4 text-foreground/40" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-widest text-foreground/30">
+                      Efficiency neighborhood
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-foreground/50">
+                      Next to <span className="font-medium text-foreground/70">Bonsai</span>'s 1-bit quantized route and
+                      {" "}<span className="font-medium text-foreground/70">TinyLlama</span>'s compute-budget route —
+                      Aperture takes the architectural route. Diffusion, not quantization.
+                    </p>
+                  </div>
+                </div>
+              </GlowCard>
+            </div>
+          </BlurFade>
         </div>
       </section>
 
@@ -927,6 +1013,7 @@ export function LandingPage() {
                 </p>
                 <ul className="flex flex-col gap-2.5">
                   <FooterLink href="/benchmarks">Benchmarks</FooterLink>
+                  <FooterLink href="/blog">Blog</FooterLink>
                   <FooterLink href="/#roadmap">Roadmap</FooterLink>
                   <FooterLink href="/changelog">Changelog</FooterLink>
                   <FooterLink href="/faq">FAQ</FooterLink>

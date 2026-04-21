@@ -18,6 +18,24 @@ function delay(ms: number, signal?: AbortSignal): Promise<void> {
   });
 }
 
+async function streamContent(
+  text: string,
+  onContent: (text: string) => void,
+  onTokens: (count: number) => void,
+  signal?: AbortSignal,
+): Promise<void> {
+  // Word-boundary split preserves whitespace so the stream reads natural.
+  const chunks = text.split(/(\s+)/).filter((c) => c.length > 0);
+  let built = "";
+  for (const chunk of chunks) {
+    built += chunk;
+    onContent(built);
+    onTokens(Math.ceil(built.length / 4));
+    // Slightly variable cadence so it doesn't feel metronomic.
+    await delay(18 + Math.random() * 32, signal);
+  }
+}
+
 interface MockCallbacks {
   readonly signal?: AbortSignal;
   readonly onGenerationProgress: (step: number, total: number) => void;
@@ -99,8 +117,7 @@ async function simulateAperture(
   }
 
   const response = MOCK_APERTURE_RESPONSES[Math.floor(Math.random() * MOCK_APERTURE_RESPONSES.length)];
-  callbacks.onContent(response);
-  callbacks.onTokens(Math.floor(response.length / 4) + Math.floor(Math.random() * 50));
+  await streamContent(response, callbacks.onContent, callbacks.onTokens, signal);
   callbacks.onDone();
 }
 
@@ -118,8 +135,7 @@ async function simulateMeridian(
   }
 
   const response = MOCK_MERIDIAN_RESPONSES[Math.floor(Math.random() * MOCK_MERIDIAN_RESPONSES.length)];
-  callbacks.onContent(response);
-  callbacks.onTokens(Math.floor(response.length / 4) + Math.floor(Math.random() * 30));
+  await streamContent(response, callbacks.onContent, callbacks.onTokens, signal);
   callbacks.onDone();
 }
 
