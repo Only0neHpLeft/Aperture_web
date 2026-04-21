@@ -1,73 +1,73 @@
-# React + TypeScript + Vite
+# Aperture Web
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Marketing and research site for the Aperture family of Diffusion Foundation Models.
 
-Currently, two official plugins are available:
+Four models, one architecture:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Aperture** — language model, 1B+ parameters
+- **Meridian** — Apple Silicon variant of Aperture
+- **Dantian** — vision generation (face + image synthesis)
+- **Qi** — voice (TTS + ASR), dual pipeline
 
-## React Compiler
+## Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Vite 8 + React 19 + TypeScript
+- TanStack Router (file-based routes, lazy chunks)
+- Tailwind CSS v4 + shadcn/ui preset
+- Framer Motion, Recharts, Lucide icons
+- Clerk (lazy, scoped to `/playground` only)
+- Zustand for playground state
 
-## Expanding the ESLint configuration
+Pure frontend. No backend. Playground runs an in-browser mock engine — swap `src/features/playground/lib/inference-client.ts` when a real inference endpoint is ready.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Routes
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Path          | Purpose                                                |
+|---------------|--------------------------------------------------------|
+| `/`           | Landing — hero, models, comparison, roadmap, results   |
+| `/playground` | Auth-gated chat UI, all models (mock responses today)  |
+| `/benchmarks` | Loss curves, cost comparison, scaling charts           |
+| `/changelog`  | Research log                                           |
+| `/blog`       | Long-form technical writeups                           |
+| `/docs`       | Model cards, API reference (sidebar layout)            |
+| `/tiers`      | Pricing                                                |
+| `/status`     | Availability                                           |
+| `/about`      | Team + mission                                         |
+| `/faq`        | Common questions                                       |
+| `/privacy` `/terms` `/cookies` | Legal                                 |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Development
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+bun install
+bun run dev         # http://localhost:5173
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Other scripts:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+bun run build       # typecheck + production build
+bun run preview     # serve the production build on :4173
+bun run lint        # eslint
+bun run test        # vitest watch
+bun run test:run    # vitest single run
+bun run lighthouse  # lighthouse report against the preview server
 ```
+
+## Environment
+
+Copy `.env.example` to `.env.local` and fill in:
+
+- `VITE_CLERK_PUBLISHABLE_KEY` — required for the playground auth gate
+- `VITE_WAITLIST_ENDPOINT` — POST endpoint that accepts `{ "email": string }` (Resend broadcast, Loops, ConvertKit, Formspree)
+
+## Conventions
+
+- Package manager: **bun** (never npm)
+- Icons: **Lucide** only — no emojis anywhere
+- Many small files. High cohesion, low coupling.
+- Immutable data — spread, don't mutate.
+
+## License
+
+Proprietary. All rights reserved.
